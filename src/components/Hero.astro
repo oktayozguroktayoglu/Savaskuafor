@@ -4,14 +4,14 @@ import hero from '../assets/img/hero.jpg';
 import { site, waLink, telLink } from '../data/site';
 ---
 <section class="hero">
-  <div class="hero-bg"><Image src={hero} alt="Erkek Kuaförü Savaş Yel salonu" widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="hero-bg"><Image src={hero} alt="Erkek Kuaförü Savaş Yel dükkânının akşam görünümü" widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
   <div class="wrap">
-    <span class="eyebrow">Merdivenköy · Kadıköy</span>
-    <h1>Özenli kesim, <em>usta</em> eller.</h1>
-    <p class="lead">Erkek Kuaförü Savaş Yel'de saç ve sakalınız, işini seven bir ustanın elinde. Randevunuzu telefonla ya da WhatsApp'tan alın.</p>
+    <span class="eyebrow">Kadıköy · İstanbul{site.since && ` · ${site.since}'den beri`}</span>
+    <h1><small>Merdivenköy'ün</small>Erkek kuaförü <em>Savaş Yel</em></h1>
+    <p class="lead">İşini seven bir ustanın elinde özenli saç ve sakal kesimi. Randevunuzu telefonla ya da WhatsApp'tan alın.</p>
     <div class="hero-actions">
       <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>{site.phoneDisplay}</a>
-      <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan Yaz</a>
+      <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
     </div>
     <div class="hero-meta">
       <div><b>{site.rating.value} <span class="stars">★</span></b>Google puanı</div>
@@ -20,3 +20,8 @@ import { site, waLink, telLink } from '../data/site';
     </div>
   </div>
 </section>
+<div class="strip" aria-hidden="true"><div class="track">
+  {[0,1].map(() => <>
+    <span>Saç kesimi</span><span>Sakal tıraşı</span><span>Usta paketi</span><span>Çocuk tıraşı</span><span>Cilt bakımı</span><span>Damat tıraşı</span>
+  </>)}
+</div></div>

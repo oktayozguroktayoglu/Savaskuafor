@@ -18,6 +18,8 @@ export const site = {
   geo: { lat: 40.9819469, lng: 29.0723851 },
   googleMapsUrl: 'https://maps.google.com/?cid=15688444772463406154',
   rating: { value: '4,6', count: 31 },
+  // Savaş Bey'in mesleğe/dükkâna başladığı yıl. Öğrenilince yazın (örn. 1998); boşken rozet gizlenir.
+  since: '',
   areas: ['Merdivenköy', 'Göztepe', 'Erenköy', 'Kozyatağı', 'Bostancı', 'Kadıköy'],
 };
 
@@ -35,16 +37,17 @@ export const hours = [
   { day: 0, label: 'Pazar', schema: 'Sunday', open: '12:00', close: '17:00' },
 ];
 
-// FİYATLAR GEÇİCİDİR — Savaş Bey onaylayınca güncellenecek.
+// FİYATLAR VE SÜRELER GEÇİCİDİR — Savaş Bey onaylayınca güncellenecek.
+// featured: true olan hizmet koyu kartla "En çok tercih edilen" olarak öne çıkar.
 export const services = [
-  { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', price: '600 ₺' },
-  { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', price: '350 ₺' },
-  { name: 'Saç + Sakal', desc: 'Komple bakım paketi', price: '850 ₺' },
-  { name: 'Çocuk Saç Kesimi', desc: '12 yaş altı', price: '450 ₺' },
-  { name: 'Saç Yıkama & Fön', desc: 'Şekillendirme ürünleriyle', price: '200 ₺' },
-  { name: 'Cilt Bakımı', desc: 'Temizlik ve maske', price: '400 ₺' },
-  { name: 'Kaş & Kulak Ağda', desc: 'Hızlı bakım', price: '150 ₺' },
-  { name: 'Damat Tıraşı', desc: 'Özel gün paketi, randevu ile', price: '2.000 ₺' },
+  { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', time: '30 dk', price: '600 ₺' },
+  { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', time: '20 dk', price: '350 ₺' },
+  { name: 'Usta Paketi', desc: 'Saç + sakal + yıkama, komple bakım', time: '50 dk', price: '850 ₺', featured: true },
+  { name: 'Çocuk Saç Kesimi', desc: '12 yaş altı', time: '20 dk', price: '450 ₺' },
+  { name: 'Saç Yıkama & Fön', desc: 'Şekillendirme ürünleriyle', time: '15 dk', price: '200 ₺' },
+  { name: 'Cilt Bakımı', desc: 'Temizlik ve maske', time: '25 dk', price: '400 ₺' },
+  { name: 'Kaş & Kulak Ağda', desc: 'Hızlı bakım', time: '10 dk', price: '150 ₺' },
+  { name: 'Damat Paketi', desc: 'Özel gün bakımı, randevu ile', time: '90 dk', price: '2.000 ₺' },
 ];
 
 // Google yorumlarından. Nihat U.'nun yorumu Google'daki Türkçe aslıyla değiştirilecek.
