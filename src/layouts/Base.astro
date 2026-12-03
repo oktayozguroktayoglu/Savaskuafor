@@ -65,7 +65,7 @@ const schema = {
 
   <header id="top">
     <div class="wrap nav">
-      <a href={`${base}/`} class="logo"><b>Savaş Yel</b><span>Erkek kuaförü</span></a>
+      <a href={`${base}/`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>Erkek kuaförü</span></span></a>
       <ul>
         <li><a href="#hizmetler">Hizmetler</a></li>
         <li><a href="#hakkimizda">Hakkımızda</a></li>
@@ -90,17 +90,9 @@ const schema = {
     <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>Ara</a>
     <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   </div>
+  <div class="wa-nudge" role="status"><span>Randevu için WhatsApp'tan yazın</span><button aria-label="Kapat">×</button></div>
   <a class="fab" href={waLink} target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg><use href="#i-wa"/></svg></a>
 
-  <script>
-    const h = document.querySelector('header')!;
-    addEventListener('scroll', () => h.classList.toggle('scrolled', scrollY > 40), { passive: true });
-    const t = document.querySelector(`#hours tr[data-d="${new Date().getDay()}"]`);
-    t?.classList.add('today');
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-  </script>
+  <script>import "../scripts/site.ts";</script>
 </body>
 </html>

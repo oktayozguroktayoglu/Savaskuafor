@@ -2,19 +2,22 @@
 import { Image } from 'astro:assets';
 import hero from '../assets/img/hero.jpg';
 import { site, waLink, telLink } from '../data/site';
+import OpenBadge from './OpenBadge.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="hero">
-  <div class="hero-bg"><Image src={hero} alt="Erkek Kuaförü Savaş Yel dükkânının akşam görünümü" widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="hero-bg"><div class="kb"><Image src={hero} alt="Erkek Kuaförü Savaş Yel dükkânının akşam görünümü" widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />{site.heroVideo && <video src={`${base}/${site.heroVideo}`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>}</div><span class="glow g1"></span><span class="glow g2"></span></div>
   <div class="wrap">
     <span class="eyebrow">Kadıköy · İstanbul{site.since && ` · ${site.since}'den beri`}</span>
-    <h1><small>Merdivenköy'ün</small>Erkek kuaförü <em>Savaş Yel</em></h1>
+    <h1><small>Merdivenköy'ün</small>Erkek kuaförü <em class="neon">Savaş Yel</em></h1>
+    <OpenBadge />
     <p class="lead">İşini seven bir ustanın elinde özenli saç ve sakal kesimi. Randevunuzu telefonla ya da WhatsApp'tan alın.</p>
     <div class="hero-actions">
       <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>{site.phoneDisplay}</a>
       <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
     </div>
     <div class="hero-meta">
-      <div><b>{site.rating.value} <span class="stars">★</span></b>Google puanı</div>
+      <div><b><span data-count={site.rating.value.replace(',', '.')}>0</span> <span class="stars">★</span></b>Google puanı</div>
       <div><b>09–20</b>Pazartesi – Cumartesi</div>
       <div><b>12–17</b>Pazar</div>
     </div>

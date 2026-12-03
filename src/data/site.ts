@@ -20,6 +20,8 @@ export const site = {
   rating: { value: '4,6', count: 31 },
   // Savaş Bey'in mesleğe/dükkâna başladığı yıl. Öğrenilince yazın (örn. 1998); boşken rozet gizlenir.
   since: '',
+  // Giriş arka plan videosu: public/video/ klasörüne koyup adını yazın (örn. 'video/hero.mp4'). Boşken fotoğraf görünür.
+  heroVideo: '',
   areas: ['Merdivenköy', 'Göztepe', 'Erenköy', 'Kozyatağı', 'Bostancı', 'Kadıköy'],
 };
 
@@ -62,3 +64,6 @@ export const reviews = [
   },
   { text: 'Çok iyi bir kuaför. Hizmet de kalite de güzel. Tavsiye ederim.', author: 'Mehmet P.' },
 ];
+
+// Önce / sonra karşılaştırması. Görselleri src/assets/img/ba/ klasörüne koyun:
+// ba/1-once.jpg + ba/1-sonra.jpg, ba/2-once.jpg + ba/2-sonra.jpg ... Klasör boşken bölüm görünmez.

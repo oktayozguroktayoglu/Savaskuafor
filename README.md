@@ -16,3 +16,9 @@ Astro ile yapılmış statik site, GitHub Pages'te yayınlanır.
 ## Yayın
 `main` dalına her push'ta `.github/workflows/deploy.yml` siteyi derleyip GitHub Pages'e yükler.
 Repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçilmeli.
+
+## Sonradan eklenecek içerik
+- **Kuruluş yılı:** `src/data/site.ts` → `since: '1998'` gibi. Girişte "...'den beri" ve usta fotoğrafında rozet çıkar.
+- **Giriş videosu:** Videoyu `public/video/hero.mp4` olarak koyun (5–8 sn, sessiz, ~2 MB altı), `site.ts` → `heroVideo: 'video/hero.mp4'`.
+- **Önce / sonra:** `src/assets/img/ba/1-once.jpg` + `1-sonra.jpg` (2, 3…). Dosyalar varsa bölüm kendiliğinden görünür.
+- **Galeri:** `src/assets/img/` içine `g9.jpg`, `g10.jpg`… eklemek yeterli; kırpılmadan gösterilir.

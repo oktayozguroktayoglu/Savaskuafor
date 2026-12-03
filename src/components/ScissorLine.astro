@@ -1,0 +1,8 @@
+---
+interface Props { tone?: 'dark' | 'light' }
+const { tone = 'dark' } = Astro.props;
+---
+<div class={`scissor-line ${tone}`} aria-hidden="true">
+  <div class="sl-track"><div class="sl-cut"></div></div>
+  <svg class="sl-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7"/></g></svg>
+</div>

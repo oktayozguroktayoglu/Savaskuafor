@@ -1,0 +1,5 @@
+---
+import { hours } from '../data/site';
+const data = JSON.stringify(hours.map((h) => ({ d: h.day, o: h.open, c: h.close })));
+---
+<span class="open-badge" data-hours={data} hidden><i></i><span class="ob-text"></span></span>

@@ -10,9 +10,9 @@ import { services } from '../data/site';
       </div>
       <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır.</p>
     </div>
-    <div class="price-grid reveal">
-      {services.map((s) => (
-        <div class={`price${s.featured ? ' featured' : ''}`}>
+    <div class="price-grid stagger">
+      {services.map((s, i) => (
+        <div class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`}>
           <h3>{s.name}{s.featured && <span class="tag">En çok tercih edilen</span>}</h3>
           <span class="tl">{s.price}</span>
           <small><i>{s.time}</i>{s.desc}</small>

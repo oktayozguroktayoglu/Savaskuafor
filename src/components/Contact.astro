@@ -1,5 +1,6 @@
 ---
 import { site, hours, waLink, telLink } from '../data/site';
+import OpenBadge from './OpenBadge.astro';
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.name + ', ' + site.address.street + ', Kadıköy')}&ll=${site.geo.lat},${site.geo.lng}&z=17&output=embed`;
 ---
 <section class="contact" id="iletisim">
@@ -21,7 +22,8 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.name + '
         <a href={`https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`} target="_blank" rel="noopener" style="color:var(--brass);font-weight:600;display:inline-block;margin-top:.5rem">Yol tarifi al →</a>
       </div>
       <div class="c-block">
-        <h3>Çalışma Saatleri</h3>
+        <h3>Çalışma saatleri</h3>
+        <OpenBadge />
         <table class="hours" id="hours">
           {hours.map((h) => <tr data-d={h.day}><td>{h.label}</td><td>{h.open} – {h.close}</td></tr>)}
         </table>

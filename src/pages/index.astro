@@ -6,6 +6,8 @@ import About from '../components/About.astro';
 import Gallery from '../components/Gallery.astro';
 import Reviews from '../components/Reviews.astro';
 import Contact from '../components/Contact.astro';
+import ScissorLine from '../components/ScissorLine.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 ---
 <Base
   title="Erkek Kuaförü Savaş Yel | Merdivenköy, Kadıköy Erkek Kuaförü"
@@ -13,8 +15,13 @@ import Contact from '../components/Contact.astro';
 >
   <Hero />
   <Services />
+  <ScissorLine tone="light" />
   <About />
+  <ScissorLine />
   <Gallery />
+  <BeforeAfter />
+  <ScissorLine />
   <Reviews />
+  <ScissorLine />
   <Contact />
 </Base>

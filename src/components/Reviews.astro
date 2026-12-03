@@ -6,13 +6,13 @@ import { site, reviews } from '../data/site';
     <div class="reveal">
       <span class="eyebrow">Müşteri yorumları</span>
       <div class="r-top">
-        <span class="score">{site.rating.value}</span>
-        <div><div class="stars" style="font-size:1.3rem">★★★★★</div><span>Google'da {site.rating.count} değerlendirme</span></div>
+        <span class="score" data-count={site.rating.value.replace(',', '.')}>0</span>
+        <div><div class="stars" style="font-size:1.3rem">★★★★★</div><span>Google'da <b data-count={site.rating.count}>0</b> değerlendirme</span></div>
       </div>
     </div>
-    <div class="r-grid reveal">
-      {reviews.map((r) => (
-        <figure class="review">
+    <div class="r-grid stagger">
+      {reviews.map((r, i) => (
+        <figure class="review reveal" style={`--i:${i}`}>
           <div class="stars">★★★★★</div>
           <p>“{r.text}”</p>
           <cite>{r.author} · Google yorumu</cite>

@@ -1,0 +1,31 @@
+---
+import { getImage } from 'astro:assets';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/ba/*.{jpg,jpeg,png,webp}', { eager: true });
+const byKey: Record<string, { once?: ImageMetadata; sonra?: ImageMetadata }> = {};
+for (const [path, m] of Object.entries(files)) {
+  const mt = path.match(/\/(\d+)-(once|sonra)\./);
+  if (mt) (byKey[mt[1]] ??= {})[mt[2] as 'once' | 'sonra'] = m.default;
+}
+const pairs = await Promise.all(Object.keys(byKey).sort().filter((k) => byKey[k].once && byKey[k].sonra).map(async (k) => ({
+  once: await getImage({ src: byKey[k].once!, width: 900, format: 'webp' }),
+  sonra: await getImage({ src: byKey[k].sonra!, width: 900, format: 'webp' }),
+})));
+---
+{pairs.length > 0 && (
+<section class="ba" id="once-sonra">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Önce / sonra</span><h2>Farkı <em>görün</em></h2></div>
+    <div class="ba-grid">
+      {pairs.map((p) => (
+        <div class="ba-item reveal" style="--pos:50%">
+          <img src={p.once.src} alt="Kesimden önce" loading="lazy" />
+          <div class="ba-after"><img src={p.sonra.src} alt="Kesimden sonra" loading="lazy" /></div>
+          <span class="ba-label l">Önce</span><span class="ba-label r">Sonra</span>
+          <div class="ba-handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma kaydırıcısı" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+)}

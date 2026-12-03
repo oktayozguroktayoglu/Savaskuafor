@@ -1,0 +1,143 @@
+// Sitedeki tüm etkileşimler. Hareket azaltma tercih edilmişse animasyonlar atlanır.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ——— Menü arka planı ———
+const header = document.querySelector('header');
+const onScroll = () => header?.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ——— Sırayla belirme ———
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// ——— Sayaç ———
+const countIO = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    countIO.unobserve(e.target);
+    const el = e.target as HTMLElement;
+    const to = parseFloat(el.dataset.count || '0');
+    const dec = (el.dataset.count || '').includes('.') ? 1 : 0;
+    const fmt = (v: number) => v.toFixed(dec).replace('.', ',');
+    if (reduce) { el.textContent = fmt(to); continue; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
+
+// ——— Bugünün satırı + Şu an açık / kapalı ———
+const nowIst = () => {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value || '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  return { day, min: +get('hour') * 60 + +get('minute') };
+};
+const toMin = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const dayNames = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+function updateOpen() {
+  const { day, min } = nowIst();
+  document.querySelector(`#hours tr[data-d="${day}"]`)?.classList.add('today');
+  document.querySelectorAll<HTMLElement>('.open-badge').forEach((b) => {
+    const hrs: { d: number; o: string; c: string }[] = JSON.parse(b.dataset.hours || '[]');
+    const today = hrs.find((h) => h.d === day);
+    let open = false, text = '';
+    if (today && min >= toMin(today.o) && min < toMin(today.c)) {
+      open = true;
+      const left = toMin(today.c) - min;
+      text = left <= 60 ? `Şu an açık · ${left} dk sonra kapanıyor` : `Şu an açık · ${today.c}'de kapanıyor`;
+    } else if (today && min < toMin(today.o)) {
+      text = `Şu an kapalı · bugün ${today.o}'da açılıyor`;
+    } else {
+      for (let i = 1; i <= 7; i++) {
+        const n = hrs.find((h) => h.d === (day + i) % 7);
+        if (n) { text = `Şu an kapalı · ${i === 1 ? 'yarın' : dayNames[n.d]} ${n.o}'da açılıyor`; break; }
+      }
+    }
+    b.classList.toggle('is-open', open);
+    b.querySelector('.ob-text')!.textContent = text;
+    b.hidden = false;
+  });
+}
+updateOpen();
+setInterval(updateOpen, 60_000);
+
+// ——— Makas çizgisi: kaydırdıkça keser ———
+const lines = [...document.querySelectorAll<HTMLElement>('.scissor-line')];
+if (lines.length) {
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    for (const l of lines) {
+      const r = l.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) continue;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+      l.style.setProperty('--p', String(reduce ? 1 : p));
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+// ——— Galeri büyütme ———
+const lb = document.querySelector<HTMLDialogElement>('.lightbox');
+const items = [...document.querySelectorAll<HTMLButtonElement>('.m-item')];
+if (lb && items.length) {
+  const img = lb.querySelector('img')!;
+  const count = lb.querySelector('.lb-count')!;
+  let idx = 0;
+  const show = (i: number) => {
+    idx = (i + items.length) % items.length;
+    img.src = items[idx].dataset.full!;
+    img.alt = items[idx].querySelector('img')!.alt;
+    count.textContent = `${idx + 1} / ${items.length}`;
+  };
+  items.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); }));
+  lb.querySelector('.lb-close')!.addEventListener('click', () => lb.close());
+  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lb-next')!.addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let x0: number | null = null;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+}
+
+// ——— Önce / sonra kaydırıcısı ———
+document.querySelectorAll<HTMLElement>('.ba-item').forEach((el) => {
+  const r = el.querySelector('input')!;
+  r.addEventListener('input', () => el.style.setProperty('--pos', r.value + '%'));
+});
+
+// ——— WhatsApp dürtmesi: 12 sn sonra bir kez ———
+const nudge = document.querySelector<HTMLElement>('.wa-nudge');
+let seen = false;
+try { seen = sessionStorage.getItem('waNudge') === '1'; } catch {}
+if (nudge && !seen) {
+  setTimeout(() => {
+    document.body.classList.add('nudge');
+    try { sessionStorage.setItem('waNudge', '1'); } catch {}
+    setTimeout(() => document.body.classList.remove('nudge'), 7000);
+  }, 12_000);
+  nudge.querySelector('button')?.addEventListener('click', () => document.body.classList.remove('nudge'));
+}
