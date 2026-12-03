@@ -40,9 +40,12 @@ const countIO = new IntersectionObserver((entries) => {
     const dec = (el.dataset.count || '').includes('.') ? 1 : 0;
     const fmt = (v: number) => v.toFixed(dec).replace('.', ',');
     if (reduce) { el.textContent = fmt(to); continue; }
-    const t0 = performance.now(), dur = 1400;
+    el.textContent = fmt(0);
+    let t0 = 0;
+    const dur = 1400;
     const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
+      if (!t0) t0 = t;
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
       el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(step);
     };

@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
     </div>
     <div class="hero-meta">
-      <div><b><span data-count={site.rating.value.replace(',', '.')}>0</span> <span class="stars">★</span></b>Google puanı</div>
+      <div><b><span data-count={site.rating.value.replace(',', '.')}>{site.rating.value}</span> <span class="stars">★</span></b>Google puanı</div>
       <div><b>09–20</b>Pazartesi – Cumartesi</div>
       <div><b>12–17</b>Pazar</div>
     </div>
