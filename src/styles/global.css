@@ -392,3 +392,19 @@ footer,footer .f-bottom a{color:#8d93a3}
 }
 @media(max-width:860px){section[id]{scroll-margin-top:66px}}
 @media(min-width:861px){section[id]{scroll-margin-top:0}}
+
+/* Ray okları: devamı olduğunu gösterir */
+.rail{position:relative}
+.rail-arrow{display:none}
+@media(max-width:860px){
+  .rail-track{mask-image:none;padding-right:44px}
+  .rail-arrow{display:grid;place-items:center;position:absolute;top:0;bottom:0;width:44px;border:0;cursor:pointer;
+    font-size:1.6rem;line-height:1;color:var(--lamp);opacity:0;pointer-events:none;transition:opacity .25s}
+  .rail-arrow.r{right:0;background:linear-gradient(90deg,rgba(15,20,32,0),var(--night) 55%);justify-items:end;padding-right:12px}
+  .rail-arrow.l{left:0;background:linear-gradient(270deg,rgba(15,20,32,0),var(--night) 55%);justify-items:start;padding-left:10px}
+  .rail.can-r .rail-arrow.r,.rail.can-l .rail-arrow.l{opacity:1;pointer-events:auto}
+}
+@media(max-width:860px) and (prefers-reduced-motion:no-preference){
+  .rail.can-r .rail-arrow.r{animation:nudge-r 1.4s ease-in-out 1s 3}
+}
+@keyframes nudge-r{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}

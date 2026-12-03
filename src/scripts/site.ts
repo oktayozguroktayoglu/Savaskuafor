@@ -34,6 +34,22 @@ let spyTick = false;
 addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; spy(); }); } }, { passive: true });
 spy();
 
+// ——— Ray okları: kaydırılabilecek yön varsa ok görünür ———
+const rail = document.querySelector<HTMLElement>('.rail');
+if (rail && railTrack) {
+  const upd = () => {
+    const max = railTrack.scrollWidth - railTrack.clientWidth;
+    rail.classList.toggle('can-l', railTrack.scrollLeft > 4);
+    rail.classList.toggle('can-r', railTrack.scrollLeft < max - 4);
+  };
+  railTrack.addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+  const by = (d: number) => railTrack.scrollBy({ left: d * railTrack.clientWidth * 0.6, behavior: reduce ? 'auto' : 'smooth' });
+  rail.querySelector('.rail-arrow.l')?.addEventListener('click', () => by(-1));
+  rail.querySelector('.rail-arrow.r')?.addEventListener('click', () => by(1));
+}
+
 // ——— Sırayla belirme ———
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
