@@ -138,3 +138,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
   .hero-meta b{font-size:1.35rem}
   section{padding:72px 0}
 }
+/* hero: masaüstünde fotoğraf sağda, metin solda koyu zeminde */
+@media(min-width:900px){
+  .hero-bg{left:34%;transform:none}
+  .hero::after{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 34%,rgba(21,20,18,.55) 46%,rgba(21,20,18,.05) 70%),linear-gradient(180deg,transparent 60%,rgba(21,20,18,.85) 100%)}
+  .hero .wrap{padding-right:40%}
+}
+@media(max-width:899px){.hero-bg img{object-position:62% center}}
+@media(max-width:899px){.hero::after{background:linear-gradient(180deg,rgba(21,20,18,.72) 0%,rgba(21,20,18,.6) 45%,rgba(21,20,18,.95) 100%)}}
