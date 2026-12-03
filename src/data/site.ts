@@ -6,7 +6,7 @@ export const site = {
   phone: '+905321131298',
   phoneDisplay: '0532 113 12 98',
   whatsapp: '905321131298',
-  whatsappText: 'Merhaba, randevu almak istiyorum.',
+  whatsappText: 'Merhaba Savaş Bey, randevu almak istiyorum.\nGün/saat: \nHizmet: ',
   address: {
     street: 'Merdivenköy Mah., Dolmabahçe Sokağı, Birlik Apt. No:7',
     line1: 'Merdivenköy Mah., Dolmabahçe Sokağı',
@@ -26,6 +26,9 @@ export const site = {
 };
 
 export const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}`;
+// Belirli bir hizmet için hazır mesajlı WhatsApp linki
+export const waFor = (service: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Merhaba Savaş Bey, ${service} için randevu almak istiyorum.\nGün/saat: `)}`;
 export const telLink = `tel:${site.phone}`;
 
 // day: 0 = Pazar, 1 = Pazartesi ... (JS getDay ile aynı)
@@ -67,3 +70,15 @@ export const reviews = [
 
 // Önce / sonra karşılaştırması. Görselleri src/assets/img/ba/ klasörüne koyun:
 // ba/1-once.jpg + ba/1-sonra.jpg, ba/2-once.jpg + ba/2-sonra.jpg ... Klasör boşken bölüm görünmez.
+
+// Galeri fotoğraflarının açıklamaları (ekran okuyucular ve Google Görseller için). Sıra: g1, g2, ...
+export const galleryAlts = [
+  'Akşam ışıklı tabelasıyla Erkek Kuaförü Savaş Yel dükkânı',
+  'Salonda aydınlatmalı ayna, lavabo ve kuaför koltuğu',
+  'Saç kesimi sırasında müşterinin arkadan görünümü',
+  'Salon içi: kuaför koltukları, aynalar ve ekipman',
+  'Aydınlatmalı ayna ve bakım ürünleri',
+  'Saç kesimi sonrası arkadan görünüm',
+  'Akşam dükkân önü: kırmızı halı ve bekleme koltukları',
+  'Gündüz Erkek Kuaförü Savaş Yel tabelası ve vitrin',
+];

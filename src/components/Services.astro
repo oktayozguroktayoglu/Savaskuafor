@@ -1,5 +1,5 @@
 ---
-import { services } from '../data/site';
+import { services, waFor } from '../data/site';
 ---
 <section class="services" id="hizmetler">
   <div class="wrap">
@@ -8,15 +8,16 @@ import { services } from '../data/site';
         <span class="eyebrow">Hizmetler &amp; fiyatlar</span>
         <h2>Ne <em>istersiniz?</em></h2>
       </div>
-      <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır.</p>
+      <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır. Bir hizmete dokunun, WhatsApp'tan o hizmet için randevu mesajı hazır gelsin.</p>
     </div>
     <div class="price-grid stagger">
       {services.map((s, i) => (
-        <div class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`}>
+        <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(s.name)} target="_blank" rel="noopener" aria-label={`${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`}>
           <h3>{s.name}{s.featured && <span class="tag">En çok tercih edilen</span>}</h3>
           <span class="tl">{s.price}</span>
           <small><i>{s.time}</i>{s.desc}</small>
-        </div>
+          <span class="book" aria-hidden="true">Randevu al →</span>
+        </a>
       ))}
     </div>
     <p class="note">Fiyatlar bilgi amaçlıdır, güncel fiyat için bizi arayabilirsiniz.</p>

@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import { galleryAlts } from '../data/site';
 // img/ klasöründeki g*.jpg dosyaları otomatik alınır (dosya adı sırasıyla). Fotoğraflar kırpılmadan, kendi oranında gösterilir.
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
 const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
@@ -7,7 +8,7 @@ const imgs = await Promise.all(metas.map(async (src, i) => ({
   thumb: await getImage({ src, width: 520, format: 'webp' }),
   full: await getImage({ src, width: 1600, format: 'webp' }),
   w: src.width, h: src.height,
-  alt: `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
+  alt: galleryAlts[i] ?? `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
 })));
 ---
 <section class="gallery" id="galeri">

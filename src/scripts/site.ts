@@ -7,6 +7,21 @@ const onScroll = () => header?.classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+// ——— Mobil menü ———
+const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+const mmenu = document.getElementById('mmenu');
+if (menuBtn && mmenu) {
+  const set = (open: boolean) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    mmenu.hidden = !open;
+    header?.classList.toggle('menu-open', open);
+  };
+  menuBtn.addEventListener('click', () => set(mmenu.hidden));
+  mmenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mmenu.hidden) { set(false); menuBtn.focus(); } });
+}
+
 // ——— Sırayla belirme ———
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
