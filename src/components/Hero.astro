@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import hero from '../assets/img/hero.jpg';
+import day from '../assets/img/g8.jpg';
+import inside from '../assets/img/g2.jpg';
 import { site, waLink, waLinkEn, telLink } from '../data/site';
 import { t, type Lang } from '../data/i18n';
 import OpenBadge from './OpenBadge.astro';
@@ -12,7 +14,17 @@ const wa = en ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="hero">
-  <div class="hero-bg"><div class="kb"><Image src={hero} alt={en ? 'Savaş Yel barber shop at night' : 'Erkek Kuaförü Savaş Yel dükkânının akşam görünümü'} widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />{site.heroVideo && <video src={`${base}/${site.heroVideo}`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>}</div><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="hero-bg">
+    <div class="kb slide active" data-cap={en ? 'Evening · Merdivenköy' : 'Akşam · Merdivenköy'}><Image src={hero} alt={en ? 'Savaş Yel barber shop at night' : 'Erkek Kuaförü Savaş Yel dükkânının akşam görünümü'} widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />{site.heroVideo && <video src={`${base}/${site.heroVideo}`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>}<span class="glow g1"></span><span class="glow g2"></span></div>
+    <div class="kb slide s-day" data-cap={en ? 'By day · Dolmabahçe Sk. No:7' : 'Gündüz · Dolmabahçe Sk. No:7'}><Image src={day} alt={en ? 'Savaş Yel shop front by day' : 'Gündüz Savaş Yel dükkân önü ve tabela'} widths={[640, 1024, 1600]} sizes="100vw" loading="lazy" /></div>
+    <div class="kb slide s-in" data-cap={en ? 'Inside the shop' : 'Salonun içi'}><Image src={inside} alt={en ? 'Inside the shop: mirror and station' : 'Salonun içi: ayna ve çalışma tezgâhı'} widths={[640, 1024, 1600]} sizes="100vw" loading="lazy" /></div>
+  </div>
+  <div class="slide-ctrl" aria-label={en ? 'Photos' : 'Fotoğraflar'}>
+    <span class="slide-cap">{en ? 'Evening · Merdivenköy' : 'Akşam · Merdivenköy'}</span>
+    <span class="slide-num"><b>1</b> / 3</span>
+    <button class="slide-prev" aria-label={en ? 'Previous photo' : 'Önceki fotoğraf'}>‹</button>
+    <button class="slide-next" aria-label={en ? 'Next photo' : 'Sonraki fotoğraf'}>›</button>
+  </div>
   <div class="wrap">
     <span class="eyebrow">Kadıköy · {en ? 'Istanbul' : 'İstanbul'}{site.since && (en ? ` · since ${site.since}` : ` · ${site.since}'den beri`)}</span>
     {en
@@ -36,8 +48,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </section>
 <div class="strip" aria-hidden="true"><div class="track">
   {[0,1].map(() => en ? <>
-    <span>Haircut</span><span>Beard trim</span><span>Full grooming</span><span>Kids' cut</span><span>Facial care</span><span>Groom package</span>
+    <span>Careful cuts</span><span>Clean shop</span><span>Fair prices</span><span>Your style, your way</span><span>Book by phone or WhatsApp</span>
   </> : <>
-    <span>Saç kesimi</span><span>Sakal tıraşı</span><span>Komple bakım</span><span>Çocuk tıraşı</span><span>Cilt bakımı</span><span>Damat tıraşı</span>
+    <span>Özenli kesim</span><span>Temiz salon</span><span>Uygun fiyat</span><span>Size uygun stil</span><span>Telefonla ya da WhatsApp'tan randevu</span>
   </>)}
 </div></div>

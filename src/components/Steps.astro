@@ -1,0 +1,25 @@
+---
+// Randevu nasıl geçer: üç adım (rakip sitelerden esinlenen "süreç" bölümü)
+const steps = [
+  { n: '01', t: 'Önce dinler', d: 'Koltuğa oturduğunuzda ne istediğinizi, saçınızı nasıl taşıdığınızı konuşursunuz.' },
+  { n: '02', t: 'Birlikte karar verirsiniz', d: 'Yüz hattınıza ve tarzınıza uyan kesim, sakal şekli ve uzunluk birlikte belirlenir.' },
+  { n: '03', t: 'Özenle bitirir', d: 'Ense, favori ve kontür detayları tamamlanır; aynada son kontrolü siz yaparsınız.' },
+];
+---
+<section class="steps" id="nasil">
+  <div class="wrap">
+    <div class="reveal steps-head">
+      <span class="eyebrow">Randevunuz nasıl geçer</span>
+      <h2>Bir koltuk, <em>biraz sohbet,</em><br>yeni bir görünüm.</h2>
+    </div>
+    <ol class="steps-list stagger">
+      {steps.map((s, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <span class="st-n">{s.n}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

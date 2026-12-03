@@ -19,6 +19,10 @@ import { site, reviews } from '../data/site';
         </figure>
       ))}
     </div>
-    <a class="r-link" href={site.googleMapsUrl} target="_blank" rel="noopener">Tüm yorumları Google'da gör →</a>
+    <div class="r-actions">
+      <a class="r-link" href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="yorumlar">Tüm yorumları Google'da gör →</a>
+      <a class="chip" href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="yorum-yaz"><span class="stars">★</span>Google'da yorum yazın</a>
+    </div>
+    <p class="r-hint">Memnun kaldıysanız Google'da birkaç kelime yazmanız, mahalledeki komşularınızın bizi bulmasına çok yardımcı olur.</p>
   </div>
 </section>

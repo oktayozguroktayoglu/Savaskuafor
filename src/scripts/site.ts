@@ -281,3 +281,23 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register((document.body.dataset.base || '') + '/sw.js').catch(() => {});
   });
 }
+
+// ——— Giriş fotoğraf gösterisi ———
+const slides = [...document.querySelectorAll<HTMLElement>('.hero-bg .slide')];
+if (slides.length > 1) {
+  const cap = document.querySelector('.slide-cap');
+  const num = document.querySelector('.slide-num b');
+  let cur = 0, timer = 0;
+  const go = (i: number) => {
+    slides[cur].classList.remove('active');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    if (cap) cap.textContent = slides[cur].dataset.cap || '';
+    if (num) num.textContent = String(cur + 1);
+  };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = window.setInterval(() => go(cur + 1), 6500); };
+  document.querySelector('.slide-prev')?.addEventListener('click', () => { go(cur - 1); auto(); });
+  document.querySelector('.slide-next')?.addEventListener('click', () => { go(cur + 1); auto(); });
+  document.addEventListener('visibilitychange', () => { document.hidden ? clearInterval(timer) : auto(); });
+  auto();
+}
