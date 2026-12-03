@@ -7,20 +7,32 @@ const onScroll = () => header?.classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// ——— Mobil menü ———
-const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
-const mmenu = document.getElementById('mmenu');
-if (menuBtn && mmenu) {
-  const set = (open: boolean) => {
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-    mmenu.hidden = !open;
-    header?.classList.toggle('menu-open', open);
-  };
-  menuBtn.addEventListener('click', () => set(mmenu.hidden));
-  mmenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mmenu.hidden) { set(false); menuBtn.focus(); } });
-}
+// ——— Bölüm rayı + aktif bölüm vurgusu (masaüstü menüde de) ———
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.rail a, .desk-nav a')];
+const sections = [...new Set(navLinks.map((a) => a.hash))].map((h) => document.querySelector<HTMLElement>(h)).filter(Boolean) as HTMLElement[];
+const railTrack = document.querySelector<HTMLElement>('.rail-track');
+let activeId = '';
+const setActive = (id: string) => {
+  if (id === activeId) return;
+  activeId = id;
+  for (const a of navLinks) {
+    const on = a.hash === '#' + id;
+    a.classList.toggle('active', on);
+    on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+    if (on && railTrack && a.closest('.rail')) {
+      railTrack.scrollTo({ left: a.offsetLeft - (railTrack.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+};
+const spy = () => {
+  const line = innerHeight * 0.35;
+  let cur = '';
+  for (const sec of sections) if (sec.getBoundingClientRect().top <= line) cur = sec.id;
+  setActive(cur);
+};
+let spyTick = false;
+addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; spy(); }); } }, { passive: true });
+spy();
 
 // ——— Sırayla belirme ———
 const io = new IntersectionObserver((entries) => {

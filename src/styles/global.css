@@ -366,3 +366,29 @@ footer .wrap:not(.f-bottom){border-top:0;padding-top:0}
 footer,footer .f-bottom a{color:#8d93a3}
 .logo-wrap{min-height:44px}
 @media(max-width:760px){.price .book{max-height:2em;opacity:1;margin-top:.3rem;font-size:.72rem}}
+
+/* ═══════════ Bölüm rayı (telefon) ═══════════ */
+.menu-btn,.mmenu{display:none!important}
+.rail{display:none}
+@media(max-width:860px){
+  .rail{display:block;border-top:1px solid var(--line);background:rgba(15,20,32,.55);backdrop-filter:blur(8px)}
+  header.scrolled .rail{background:transparent}
+  .rail-track{display:flex;gap:.4rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.55rem 4vw;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,transparent 0,#000 4vw,#000 calc(100% - 28px),transparent 100%)}
+  .rail-track::-webkit-scrollbar{display:none}
+  .rail a{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;min-height:36px;padding:0 1rem;border:1px solid var(--line);
+    text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#cfcac0;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+  .rail a.active{background:var(--lamp);border-color:var(--lamp);color:var(--night);font-weight:500}
+  .nav{height:64px}
+  .hero{padding-top:150px}
+  section[id]{scroll-margin-top:118px}
+}
+@media(min-width:861px){
+  section[id]{scroll-margin-top:76px}
+  .desk-nav a{position:relative}
+  .desk-nav a.active{color:var(--lamp);opacity:1}
+  .desk-nav a::after{content:"";position:absolute;left:0;right:0;bottom:.55rem;height:2px;background:var(--lamp);transform:scaleX(0);transition:transform .3s}
+  .desk-nav a.active::after{transform:scaleX(1)}
+}
+@media(max-width:860px){section[id]{scroll-margin-top:66px}}
+@media(min-width:861px){section[id]{scroll-margin-top:0}}

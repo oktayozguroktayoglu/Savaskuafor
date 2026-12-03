@@ -68,7 +68,7 @@ const schema = {
   <header id="top">
     <div class="wrap nav">
       <a href={`${base}/`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>Erkek kuaförü</span></span></a>
-      <ul>
+      <ul class="desk-nav">
         <li><a href="#hizmetler">Hizmetler</a></li>
         <li><a href="#hakkimizda">Hakkımızda</a></li>
         <li><a href="#galeri">Galeri</a></li>
@@ -77,18 +77,15 @@ const schema = {
       </ul>
       <div class="nav-right">
         <a class="btn btn-brass nav-call" href={telLink}><svg><use href="#i-phone"/></svg>Ara</a>
-        <button class="menu-btn" aria-expanded="false" aria-controls="mmenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
       </div>
     </div>
-    <nav id="mmenu" class="mmenu" aria-label="Mobil menü" hidden>
-      <a href="#hizmetler">Hizmetler &amp; fiyatlar</a>
-      <a href="#hakkimizda">Hakkımızda</a>
-      <a href="#galeri">Galeri</a>
-      <a href="#yorumlar">Yorumlar</a>
-      <a href="#iletisim">Adres &amp; saatler</a>
-      <div class="mmenu-cta">
-        <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>Ara</a>
-        <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    <nav class="rail" aria-label="Bölümler">
+      <div class="rail-track">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#iletisim">İletişim</a>
       </div>
     </nav>
   </header>
