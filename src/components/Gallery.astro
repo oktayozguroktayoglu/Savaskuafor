@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+// img/ klasöründeki g*.jpg dosyaları otomatik alınır (dosya adı sırasıyla).
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
+const imgs = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
+// 4 sütunluk ızgarada boşluk kalmaması için 8'li desen
+const pattern = ['tall', 'wide', '', '', 'tall', '', 'wide', ''];
+---
+<section class="gallery" id="galeri">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Galeri</span>
+      <h2>Salonumuzdan</h2>
+    </div>
+    <div class="g-grid reveal">
+      {imgs.map((src, i) => (
+        <figure class={pattern[i % pattern.length]}>
+          <Image src={src} alt={`Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`} widths={[400, 800]} sizes="(max-width:760px) 46vw, 25vw" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

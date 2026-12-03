@@ -1,0 +1,35 @@
+---
+import { site, hours, waLink, telLink } from '../data/site';
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.name + ', ' + site.address.street + ', Kadıköy')}&ll=${site.geo.lat},${site.geo.lng}&z=17&output=embed`;
+---
+<section class="contact" id="iletisim">
+  <div class="wrap c-grid">
+    <div class="reveal">
+      <span class="eyebrow">İletişim &amp; Randevu</span>
+      <h2>Bize ulaşın</h2>
+      <div class="c-block">
+        <h3>Telefon / WhatsApp</h3>
+        <a class="big" href={telLink}>{site.phoneDisplay}</a>
+        <div class="hero-actions" style="margin-top:1rem">
+          <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>Hemen Ara</a>
+          <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+      <div class="c-block">
+        <h3>Adres</h3>
+        <address style="font-style:normal">{site.address.line1}<br>{site.address.line2}</address>
+        <a href={`https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`} target="_blank" rel="noopener" style="color:var(--brass);font-weight:600;display:inline-block;margin-top:.5rem">Yol tarifi al →</a>
+      </div>
+      <div class="c-block">
+        <h3>Çalışma Saatleri</h3>
+        <table class="hours" id="hours">
+          {hours.map((h) => <tr data-d={h.day}><td>{h.label}</td><td>{h.open} – {h.close}</td></tr>)}
+        </table>
+      </div>
+      <p class="areas">{site.areas.slice(0, -1).join(', ')} ve {site.areas.at(-1)}'den kolayca ulaşabilirsiniz.</p>
+    </div>
+    <div class="reveal">
+      <iframe class="map" title={`${site.name} konumu`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={mapSrc}></iframe>
+    </div>
+  </div>
+</section>

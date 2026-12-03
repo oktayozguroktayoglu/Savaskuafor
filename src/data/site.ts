@@ -1,0 +1,61 @@
+// Sitedeki tüm işletme bilgileri burada. Fiyat, saat, telefon değişince sadece bu dosyayı düzenleyin.
+
+export const site = {
+  name: 'Erkek Kuaförü Savaş Yel',
+  shortName: 'Savaş Yel',
+  phone: '+905321131298',
+  phoneDisplay: '0532 113 12 98',
+  whatsapp: '905321131298',
+  whatsappText: 'Merhaba, randevu almak istiyorum.',
+  address: {
+    street: 'Merdivenköy Mah., Dolmabahçe Sokağı, Birlik Apt. No:7',
+    line1: 'Merdivenköy Mah., Dolmabahçe Sokağı',
+    line2: 'Birlik Apt. No:7, 34734 Kadıköy / İstanbul',
+    district: 'Kadıköy',
+    city: 'İstanbul',
+    postalCode: '34734',
+  },
+  geo: { lat: 40.9819469, lng: 29.0723851 },
+  googleMapsUrl: 'https://maps.google.com/?cid=15688444772463406154',
+  rating: { value: '4,6', count: 31 },
+  areas: ['Merdivenköy', 'Göztepe', 'Erenköy', 'Kozyatağı', 'Bostancı', 'Kadıköy'],
+};
+
+export const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}`;
+export const telLink = `tel:${site.phone}`;
+
+// day: 0 = Pazar, 1 = Pazartesi ... (JS getDay ile aynı)
+export const hours = [
+  { day: 1, label: 'Pazartesi', schema: 'Monday', open: '09:00', close: '20:00' },
+  { day: 2, label: 'Salı', schema: 'Tuesday', open: '09:00', close: '20:00' },
+  { day: 3, label: 'Çarşamba', schema: 'Wednesday', open: '09:00', close: '20:00' },
+  { day: 4, label: 'Perşembe', schema: 'Thursday', open: '09:00', close: '20:00' },
+  { day: 5, label: 'Cuma', schema: 'Friday', open: '09:00', close: '20:00' },
+  { day: 6, label: 'Cumartesi', schema: 'Saturday', open: '09:00', close: '20:00' },
+  { day: 0, label: 'Pazar', schema: 'Sunday', open: '12:00', close: '17:00' },
+];
+
+// FİYATLAR GEÇİCİDİR — Savaş Bey onaylayınca güncellenecek.
+export const services = [
+  { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', price: '600 ₺' },
+  { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', price: '350 ₺' },
+  { name: 'Saç + Sakal', desc: 'Komple bakım paketi', price: '850 ₺' },
+  { name: 'Çocuk Saç Kesimi', desc: '12 yaş altı', price: '450 ₺' },
+  { name: 'Saç Yıkama & Fön', desc: 'Şekillendirme ürünleriyle', price: '200 ₺' },
+  { name: 'Cilt Bakımı', desc: 'Temizlik ve maske', price: '400 ₺' },
+  { name: 'Kaş & Kulak Ağda', desc: 'Hızlı bakım', price: '150 ₺' },
+  { name: 'Damat Tıraşı', desc: 'Özel gün paketi, randevu ile', price: '2.000 ₺' },
+];
+
+// Google yorumlarından. Nihat U.'nun yorumu Google'daki Türkçe aslıyla değiştirilecek.
+export const reviews = [
+  {
+    text: 'Kuaför konusunda çok seçiciyimdir. İstanbul\'da yaşamama rağmen yıllarca İzmir\'deki kuaförüme gidip geldim, ta ki Savaş Bey\'le tanışana kadar. Gerçekten profesyonel ve çok yetenekli.',
+    author: 'Nihat U.',
+  },
+  {
+    text: 'Uygun fiyata harika bir saç kesimi. Usta çok profesyonel, işini severek yaptığı ve kaliteli hizmetle gurur duyduğu belli. Kesinlikle tavsiye ederim.',
+    author: 'Michael F.',
+  },
+  { text: 'Çok iyi bir kuaför. Hizmet de kalite de güzel. Tavsiye ederim.', author: 'Mehmet P.' },
+];

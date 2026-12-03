@@ -1,0 +1,24 @@
+---
+import { site, reviews } from '../data/site';
+---
+<section class="reviews" id="yorumlar">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Müşteri Yorumları</span>
+      <div class="r-top">
+        <span class="score">{site.rating.value}</span>
+        <div><div class="stars" style="font-size:1.3rem">★★★★★</div><span style="color:#6d665b">Google'da {site.rating.count} değerlendirme</span></div>
+      </div>
+    </div>
+    <div class="r-grid reveal">
+      {reviews.map((r) => (
+        <figure class="review">
+          <div class="stars">★★★★★</div>
+          <p>“{r.text}”</p>
+          <cite>{r.author} · Google yorumu</cite>
+        </figure>
+      ))}
+    </div>
+    <a class="r-link" href={site.googleMapsUrl} target="_blank" rel="noopener">Tüm yorumları Google'da gör →</a>
+  </div>
+</section>

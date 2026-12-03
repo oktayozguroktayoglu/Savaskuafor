@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import about from '../assets/img/about.jpg';
+import { site } from '../data/site';
+---
+<section class="about" id="hakkimizda">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <Image src={about} alt="Savaş Yel kuaför salonu içi" widths={[400, 800]} sizes="(max-width:860px) 92vw, 540px" />
+      <div class="badge"><b>{site.rating.value} ★</b>Google'da {site.rating.count} yorum</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Hakkımızda</span>
+      <h2>Mahallenin kuaförü,<br>işinin ustası.</h2>
+      <p>Savaş Yel, Merdivenköy'deki salonunda yılların deneyimiyle erkek saç ve sakal bakımı yapıyor. Müşterilerimizin en çok söylediği şey: “İşini severek yapıyor.”</p>
+      <p>Her müşteriye acele etmeden, ne istediğini dinleyerek ve temiz bir ortamda hizmet veriyoruz. Göztepe, Erenköy ve Kozyatağı'ndan gelen düzenli müşterilerimiz de var.</p>
+      <ul class="features">
+        <li>Temiz ve hijyenik salon</li>
+        <li>Tek kullanımlık ustura bıçağı</li>
+        <li>Uygun ve şeffaf fiyat</li>
+        <li>Telefon ve WhatsApp ile randevu</li>
+      </ul>
+    </div>
+  </div>
+</section>

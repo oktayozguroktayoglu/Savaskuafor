@@ -1,0 +1,20 @@
+---
+import { services } from '../data/site';
+---
+<section class="services" id="hizmetler">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow">Hizmetler &amp; Fiyatlar</span>
+        <h2>Neler yapıyoruz?</h2>
+      </div>
+      <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz.</p>
+    </div>
+    <div class="price-grid reveal">
+      {services.map((s) => (
+        <div class="price"><h3>{s.name}<small>{s.desc}</small></h3><span class="dots"></span><span class="tl">{s.price}</span></div>
+      ))}
+    </div>
+    <p class="note">Fiyatlar bilgi amaçlıdır, güncel fiyat için bizi arayabilirsiniz.</p>
+  </div>
+</section>

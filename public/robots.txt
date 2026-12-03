@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://savasyelkuafor.com/sitemap-index.xml
