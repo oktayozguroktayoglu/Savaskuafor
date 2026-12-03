@@ -129,15 +129,28 @@ document.querySelectorAll<HTMLElement>('.ba-item').forEach((el) => {
   r.addEventListener('input', () => el.style.setProperty('--pos', r.value + '%'));
 });
 
+// ——— Sabit butonlar: sayfadaki butonlar görünmüyorsa alta yerleşir ———
+const ctaGroups = [...document.querySelectorAll('.hero-actions')];
+if (ctaGroups.length) {
+  const visible = new Set<Element>();
+  const ctaIO = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    document.body.classList.toggle('cta-dock', visible.size === 0);
+  }, { threshold: 0 });
+  ctaGroups.forEach((g) => ctaIO.observe(g));
+} else document.body.classList.add('cta-dock');
+
 // ——— WhatsApp dürtmesi: 12 sn sonra bir kez ———
 const nudge = document.querySelector<HTMLElement>('.wa-nudge');
 let seen = false;
 try { seen = sessionStorage.getItem('waNudge') === '1'; } catch {}
 if (nudge && !seen) {
-  setTimeout(() => {
+  const fire = () => {
+    if (!document.body.classList.contains('cta-dock')) { setTimeout(fire, 2000); return; }
     document.body.classList.add('nudge');
     try { sessionStorage.setItem('waNudge', '1'); } catch {}
     setTimeout(() => document.body.classList.remove('nudge'), 7000);
-  }, 12_000);
+  };
+  setTimeout(fire, 12_000);
   nudge.querySelector('button')?.addEventListener('click', () => document.body.classList.remove('nudge'));
 }

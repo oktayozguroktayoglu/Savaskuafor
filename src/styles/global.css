@@ -287,3 +287,18 @@ body.nudge .wa-nudge{opacity:1;transform:none;pointer-events:auto}
 .ba-label{position:absolute;top:12px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(15,20,32,.75);padding:.35rem .6rem}
 .ba-label.l{left:12px}.ba-label.r{right:12px}
 .r-top .score{color:var(--lamp)}
+
+/* Sabit butonlar: sayfadaki Ara/WhatsApp butonları ekrandan çıkınca alttan kayarak gelir */
+.mbar{transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar a{transform:translateY(30px)!important;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.mbar a+a{transition-delay:.06s}
+body.cta-dock .mbar{transform:none}
+body.cta-dock .mbar a{transform:none!important;opacity:1}
+.fab{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+body.cta-dock .fab{transform:scale(1)}
+body:not(.cta-dock) .wa-nudge{opacity:0!important;pointer-events:none!important}
+footer{padding-bottom:60px}
+body.cta-dock footer{padding-bottom:110px}
+@media(min-width:861px){body.cta-dock footer{padding-bottom:60px}}
+@media(prefers-reduced-motion:reduce){.mbar,.mbar a,.fab{transition:none}}
+@media(max-width:860px){.nav-call{transition:opacity .3s,transform .3s}body.cta-dock .nav-call{opacity:0;transform:translateY(-8px);pointer-events:none}}
