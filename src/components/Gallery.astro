@@ -1,14 +1,18 @@
 ---
+// Galeri: 21st.dev "Hover Expand Gallery" (kedhareswer) bileşeninden uyarlandı —
+// https://21st.dev/r/kedhareswer/hover-expand-gallery — React/Tailwind yerine Astro + sitenin CSS'i.
+// Masaüstünde ince dikey etiketli şeritler, üzerine gelinen panel genişler; 1024px altında dikey akordeon.
+// Açık panele tıklayınca fotoğraf kırpılmadan tam ekran açılır.
 import { getImage } from 'astro:assets';
-import { galleryAlts } from '../data/site';
-// img/ klasöründeki g*.jpg dosyaları otomatik alınır (dosya adı sırasıyla). Fotoğraflar kırpılmadan, kendi oranında gösterilir.
+import { galleryAlts, galleryLabels } from '../data/site';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
 const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
 const imgs = await Promise.all(metas.map(async (src, i) => ({
-  thumb: await getImage({ src, width: 520, format: 'webp' }),
+  panel: await getImage({ src, width: 900, format: 'webp' }),
   full: await getImage({ src, width: 1600, format: 'webp' }),
-  w: src.width, h: src.height,
   alt: galleryAlts[i] ?? `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
+  title: galleryLabels[i]?.title ?? `Fotoğraf ${i + 1}`,
+  meta: galleryLabels[i]?.meta ?? '',
 })));
 ---
 <section class="gallery" id="galeri">
@@ -17,14 +21,23 @@ const imgs = await Promise.all(metas.map(async (src, i) => ({
       <span class="eyebrow">Salondan gerçek kareler</span>
       <h2>Gelmeden <em>bir göz atın</em></h2>
     </div>
-    <div class="masonry stagger">
+    <ul class="hx reveal" style={`--hx-n:${imgs.length}`}>
       {imgs.map((im, i) => (
-        <button class="m-item reveal" style={`--i:${i}`} data-full={im.full.src} data-index={i} aria-label={`${im.alt} — büyüt`}>
-          <img src={im.thumb.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
-          <span class="m-zoom" aria-hidden="true">+</span>
-        </button>
+        <li class={`hx-item${i === 0 ? ' is-active' : ''}`}>
+          <button type="button" class="m-item hx-btn" data-index={i} data-full={im.full.src} aria-expanded={i === 0 ? 'true' : 'false'} aria-label={`${im.title}: ${im.alt}`}>
+            <span class="hx-img">
+              <img src={im.panel.src} alt={im.alt} loading="lazy" decoding="async" draggable="false" />
+              <span class="hx-zoom" aria-hidden="true">Büyüt ↗</span>
+            </span>
+            <span class="hx-label">
+              <span class="hx-title">{im.title}</span>
+              <span class="hx-meta">{im.meta}</span>
+            </span>
+          </button>
+        </li>
       ))}
-    </div>
+    </ul>
+    <p class="hx-hint">Fotoğrafların üzerinde gezinin; açık olana dokununca tam boy açılır.</p>
   </div>
   <dialog class="lightbox" aria-label="Fotoğraf görüntüleyici">
     <button class="lb-close" aria-label="Kapat">×</button>

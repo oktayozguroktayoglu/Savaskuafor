@@ -1,5 +1,9 @@
 ---
+// Yorumlar: 21st.dev "Testimonials with Marquee" (serafimcloud) bileşeninden uyarlandı —
+// https://21st.dev/r/serafimcloud/testimonials-with-marquee — sonsuz kayan kartlar, üzerine gelince durur, kenarlarda solma.
 import { site, reviews } from '../data/site';
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const sets = [0, 1];
 ---
 <section class="reviews" id="yorumlar">
   <div class="wrap">
@@ -10,15 +14,24 @@ import { site, reviews } from '../data/site';
         <div><div class="stars" style="font-size:1.3rem">★★★★★</div><span>Google'da <b data-count={site.rating.count}>{site.rating.count}</b> değerlendirme</span></div>
       </div>
     </div>
-    <div class="r-grid stagger">
-      {reviews.map((r, i) => (
-        <figure class="review reveal" style={`--i:${i}`}>
-          <div class="stars">★★★★★</div>
-          <p>“{r.text}”</p>
-          <cite>{r.author} · Google yorumu</cite>
-        </figure>
-      ))}
-    </div>
+  </div>
+  <div class="mq reveal" role="region" aria-label="Google yorumları" tabindex="0">
+    {[0, 1].map((g) => (
+      <ul class="mq-group" aria-hidden={g === 1 ? 'true' : undefined}>
+        {sets.map(() => reviews.map((r) => (
+          <li class="mq-card">
+            <div class="mq-head">
+              <span class="mq-av" aria-hidden="true">{initials(r.author)}</span>
+              <span><b>{r.author}</b><small>Google yorumu</small></span>
+              <span class="stars" aria-label="5 yıldız">★★★★★</span>
+            </div>
+            <p>“{r.text}”</p>
+          </li>
+        )))}
+      </ul>
+    ))}
+  </div>
+  <div class="wrap">
     <div class="r-actions">
       <a class="r-link" href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="yorumlar">Tüm yorumları Google'da gör →</a>
       <a class="chip" href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="yorum-yaz"><span class="stars">★</span>Google'da yorum yazın</a>

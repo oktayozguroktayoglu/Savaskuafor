@@ -33,3 +33,7 @@ Repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçilmeli.
 - **Noir** (airrived.ai esinli): siyah, beyaz, gri, mercan vurgu; Michroma başlıklar, ortalanmış bölümler, açılış ekranı.
 - Önizleme: adresin sonuna `?tema=noir` ya da `?tema=gece`. Önizlemede sol altta tema düğmesi çıkar.
 - Varsayılanı değiştirmek: `src/data/site.ts` → `theme: 'noir'`.
+
+## 21st.dev'den uyarlanan bileşenler
+- Galeri: [Hover Expand Gallery](https://21st.dev/r/kedhareswer/hover-expand-gallery) (kedhareswer) — React/Tailwind'den Astro + site CSS'ine çevrildi (`src/components/Gallery.astro`).
+- Yorumlar: [Testimonials with Marquee](https://21st.dev/r/serafimcloud/testimonials-with-marquee) (serafimcloud) — Astro + CSS animasyonuna çevrildi (`src/components/Reviews.astro`).

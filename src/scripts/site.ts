@@ -200,7 +200,15 @@ if (lb && items.length) {
     img.alt = items[idx].querySelector('img')!.alt;
     count.textContent = `${idx + 1} / ${items.length}`;
   };
-  items.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); }));
+  items.forEach((b, i) => b.addEventListener('click', () => {
+    // Akordeon galeride: kapalı panele ilk dokunuş paneli açar, açık panele dokunuş tam ekranı açar.
+    if (b.classList.contains('hx-btn')) {
+      const was = b.dataset.was ?? b.getAttribute('aria-expanded');
+      delete b.dataset.was;
+      if (was !== 'true') return;
+    }
+    show(i); lb.showModal();
+  }));
   lb.querySelector('.lb-close')!.addEventListener('click', () => lb.close());
   lb.querySelector('.lb-prev')!.addEventListener('click', () => show(idx - 1));
   lb.querySelector('.lb-next')!.addEventListener('click', () => show(idx + 1));
@@ -358,4 +366,21 @@ if (again) {
       try { localStorage.removeItem(AGAIN_KEY); } catch {}
     });
   }
+}
+
+// ——— Galeri akordeonu (21st "Hover Expand Gallery" uyarlaması) ———
+const hxItems = [...document.querySelectorAll<HTMLElement>('.hx-item')];
+if (hxItems.length) {
+  const openHx = (i: number) => hxItems.forEach((li, k) => {
+    const on = k === i;
+    li.classList.toggle('is-active', on);
+    li.querySelector('.hx-btn')?.setAttribute('aria-expanded', String(on));
+  });
+  hxItems.forEach((li, i) => {
+    const btn = li.querySelector<HTMLButtonElement>('.hx-btn')!;
+    btn.addEventListener('pointerdown', () => { btn.dataset.was = btn.getAttribute('aria-expanded') || 'false'; });
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openHx(i); });
+    btn.addEventListener('focus', () => openHx(i));
+    btn.addEventListener('click', () => openHx(i));
+  });
 }

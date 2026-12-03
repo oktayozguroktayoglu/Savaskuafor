@@ -109,3 +109,15 @@ export const galleryAlts = [
   'Akşam dükkân önü: kırmızı halı ve bekleme koltukları',
   'Gündüz Erkek Kuaförü Savaş Yel tabelası ve vitrin',
 ];
+
+// Galeri paneli başlıkları (21st "Hover Expand Gallery" düzeni için kısa etiket + üst bilgi). Sıra: g1, g2, ...
+export const galleryLabels = [
+  { title: 'Akşam vitrini', meta: 'Dükkân' },
+  { title: 'Ayna ve tezgâh', meta: 'Salon' },
+  { title: 'Kesim anı', meta: 'İş' },
+  { title: 'Salonun içi', meta: 'Salon' },
+  { title: 'Bakım köşesi', meta: 'Salon' },
+  { title: 'Kesim sonrası', meta: 'İş' },
+  { title: 'Kapı önü', meta: 'Dükkân' },
+  { title: 'Gündüz tabela', meta: 'Dükkân' },
+];
