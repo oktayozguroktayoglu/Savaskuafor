@@ -6,6 +6,7 @@ import { site, hours, waLink, telLink } from '../data/site';
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
@@ -14,7 +15,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
   name: site.name,
-  url: Astro.site?.toString(),
+  url: new URL(base + '/', Astro.site).toString(),
   image: ogUrl.toString(),
   telephone: site.phone,
   priceRange: '₺₺',
@@ -43,8 +44,8 @@ const schema = {
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
   <meta name="theme-color" content="#151412">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
+  <link rel="sitemap" href={`${base}/sitemap-index.xml`}>
   <meta property="og:type" content="website">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
@@ -64,13 +65,13 @@ const schema = {
 
   <header id="top">
     <div class="wrap nav">
-      <a href="/" class="logo">Savaş <span>Yel</span></a>
+      <a href={`${base}/`} class="logo">Savaş <span>Yel</span></a>
       <ul>
-        <li><a href="/#hizmetler">Hizmetler</a></li>
-        <li><a href="/#hakkimizda">Hakkımızda</a></li>
-        <li><a href="/#galeri">Galeri</a></li>
-        <li><a href="/#yorumlar">Yorumlar</a></li>
-        <li><a href="/#iletisim">İletişim</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#yorumlar">Yorumlar</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
       </ul>
       <a class="btn btn-brass nav-call" href={telLink}><svg><use href="#i-phone"/></svg>Ara</a>
     </div>
