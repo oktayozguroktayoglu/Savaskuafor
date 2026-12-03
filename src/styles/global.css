@@ -449,3 +449,18 @@ footer .wrap.f-actions{border-top:0;padding-top:0}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* İngilizce sayfada not linki */
 .note a{color:inherit;font-weight:500}
+
+/* Geniş ekran düzeltmesi: giriş yazısı sabit genişlikte, fotoğraf yazının bittiği yerden başlar */
+@media(min-width:900px){
+  .hero{--split:calc(50vw - min(580px,46vw) + 560px)}
+  .hero .wrap{padding-right:0}
+  .hero .wrap>*{max-width:540px}
+  .hero .hero-meta{max-width:560px}
+  .hero-bg{left:calc(var(--split) - 120px)}
+  .hero::after{background:
+    linear-gradient(90deg,var(--night) 0,var(--night) calc(var(--split) - 120px),rgba(15,20,32,.55) calc(var(--split) + 40px),rgba(15,20,32,0) calc(var(--split) + 300px)),
+    linear-gradient(180deg,transparent 55%,rgba(15,20,32,.9) 100%)}
+  .glow.g1{left:56%}.glow.g2{left:82%}
+}
+@media(min-width:1800px){.hero h1{font-size:5rem}}
+.about-img img{height:auto;object-position:center}
