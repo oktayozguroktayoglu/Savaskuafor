@@ -1,5 +1,6 @@
 ---
-import { services, waFor, site } from '../data/site';
+import { services, waFor, site, pricesUpdated } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba, hizmetleriniz ve güncel fiyatlar hakkında bilgi alabilir miyim?')}`;
 ---
 <section class="services" id="hizmetler">
@@ -22,7 +23,7 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba
       ))}
     </div>
     <div class="svc-foot">
-      <p class="note">Fiyatlar bilgi amaçlıdır. Hizmet detayları ve güncel fiyatlar için bize yazın.</p>
+      <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a></p>
       <a class="btn btn-wa" href={waAsk} target="_blank" rel="noopener" data-track="fiyat-sor"><svg><use href="#i-wa"/></svg>WhatsApp'tan sorun</a>
     </div>
   </div>

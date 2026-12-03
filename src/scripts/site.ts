@@ -301,3 +301,28 @@ if (slides.length > 1) {
   document.addEventListener('visibilitychange', () => { document.hidden ? clearInterval(timer) : auto(); });
   auto();
 }
+
+// ——— "Yine aynısı mı?": son seçilen hizmeti bu cihazda hatırla ———
+const AGAIN_KEY = 'sy:lastService';
+document.querySelectorAll<HTMLAnchorElement>('a.price').forEach((a) => a.addEventListener('click', () => {
+  const name = (a.querySelector('h3')?.firstChild?.textContent || '').trim();
+  try { localStorage.setItem(AGAIN_KEY, JSON.stringify({ name, href: a.href, lang: document.documentElement.lang, at: Date.now() })); } catch {}
+}));
+const again = document.querySelector<HTMLElement>('.again');
+if (again) {
+  let last: { name: string; href: string; lang: string; at: number } | null = null;
+  try { last = JSON.parse(localStorage.getItem(AGAIN_KEY) || 'null'); } catch {}
+  const fresh = last && last.lang === document.documentElement.lang && Date.now() - last.at < 1000 * 60 * 60 * 24 * 180;
+  if (last && fresh) {
+    const link = again.querySelector('a')!;
+    link.href = last.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    again.querySelector('.again-name')!.textContent = last.name + (document.documentElement.lang === 'en' ? '' : ' için randevu');
+    again.hidden = false;
+    again.querySelector('button')?.addEventListener('click', () => {
+      again.hidden = true;
+      try { localStorage.removeItem(AGAIN_KEY); } catch {}
+    });
+  }
+}

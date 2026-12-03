@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Contact from '../../components/Contact.astro';
 import about from '../../assets/img/about.jpg';
-import { site, services, servicesEn } from '../../data/site';
+import { site, services, servicesEn, pricesUpdated } from '../../data/site';
 const waFor = (s: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I'd like to book: ${s}.\nDay/time: `)}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -34,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </a>
         ))}
       </div>
-      <p class="note">Prices are indicative; call or message for current prices. <a href={`${base}/`} hreflang="tr" lang="tr">Türkçe sayfa →</a></p>
+      <p class="note"><b class="p-date">Prices as of {pricesUpdated.en}.</b> Prices are indicative; call or message for current prices. <a href={`${base}/`} hreflang="tr" lang="tr">Türkçe sayfa →</a></p>
     </div>
   </section>
 

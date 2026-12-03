@@ -9,8 +9,8 @@ import { site, hours, waLink, waLinkEn, telLink } from '../data/site';
 import { t, type Lang } from '../data/i18n';
 import OpenBadge from '../components/OpenBadge.astro';
 
-interface Props { title: string; description: string; lang?: Lang; }
-const { title, description, lang = 'tr' } = Astro.props;
+interface Props { title: string; description: string; lang?: Lang; noindex?: boolean; }
+const { title, description, lang = 'tr', noindex = false } = Astro.props;
 const L = t[lang];
 const wa = lang === 'en' ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -48,6 +48,9 @@ const schema = {
   })),
 };
 const firstSection = L.nav[0][0];
+const homePath = base + (lang === 'en' ? '/en/' : '/');
+const isHome = Astro.url.pathname === homePath || Astro.url.pathname === homePath.replace(/\/$/, '');
+const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -56,7 +59,7 @@ const firstSection = L.nav[0][0];
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <link rel="canonical" href={canonical}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
   <link rel="alternate" hreflang="tr" href={trUrl}>
   <link rel="alternate" hreflang="en" href={enUrl}>
   <link rel="alternate" hreflang="x-default" href={trUrl}>
@@ -79,7 +82,7 @@ const firstSection = L.nav[0][0];
   {site.goatcounter && <script data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
 </head>
 <body data-base={base} data-copied={L.copied} data-share-text={L.shareText}>
-  <a class="skip" href={`#${firstSection}`}>{L.skip}</a>
+  <a class="skip" href={isHome ? `#${firstSection}` : '#main'}>{L.skip}</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></symbol>
@@ -97,7 +100,7 @@ const firstSection = L.nav[0][0];
     <div class="wrap nav">
       <a href={`${base}${lang === 'en' ? '/en/' : '/'}`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>{L.tagline}</span></span></a>
       <ul class="desk-nav">
-        {L.nav.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        {L.nav.map(([id, label]) => <li><a href={sec(id)}>{label}</a></li>)}
       </ul>
       <div class="nav-right">
         <a class="lang-switch" href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
@@ -106,14 +109,14 @@ const firstSection = L.nav[0][0];
     </div>
     <nav class="rail" aria-label={L.railLabel}>
       <div class="rail-track">
-        {L.nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        {L.nav.map(([id, label]) => <a href={sec(id)}>{label}</a>)}
       </div>
       <button class="rail-arrow l" tabindex="-1" aria-hidden="true">‹</button>
       <button class="rail-arrow r" tabindex="-1" aria-hidden="true">›</button>
     </nav>
   </header>
 
-  <main><slot /></main>
+  <main id="main"><slot /></main>
 
   <footer>
     <div class="wrap f-grid">

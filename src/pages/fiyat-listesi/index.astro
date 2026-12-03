@@ -1,0 +1,90 @@
+---
+// Fiyat kartı: telefon ekranına sığan, ekran görüntüsü alınıp paylaşılmaya ve yazdırılmaya uygun sade sayfa.
+import '@fontsource/oswald/500.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import { site, services, hours, pricesUpdated, waLink, telLink } from '../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = new URL(base + '/', Astro.site).toString().replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiyat listesi | Erkek Kuaförü Savaş Yel</title>
+  <meta name="description" content="Erkek Kuaförü Savaş Yel güncel fiyat listesi, Merdivenköy / Kadıköy.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1420">
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
+  <style>
+    :root{--night:#0f1420;--lamp:#e8b04a;--carpet:#c8102e;--cream:#f4efe6;--ink:#2a2e3a;--mute:#5e6270}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,sans-serif;background:#d9d2c5;color:var(--night);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 30px}
+    @media(min-width:460px){body{padding-top:24px}}
+    .card{width:100%;max-width:420px;background:var(--cream);box-shadow:0 18px 50px rgba(15,20,32,.25)}
+    .top{background:var(--night);color:var(--cream);padding:16px 22px 14px;position:relative}
+    .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(-45deg,var(--carpet) 0 8px,var(--cream) 8px 16px,var(--night) 16px 24px,var(--cream) 24px 32px)}
+    .brand{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.9rem;line-height:1;letter-spacing:.04em}
+    .brand span{color:var(--lamp)}
+    .sub{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lamp);margin-top:6px}
+    .title{display:flex;justify-content:space-between;align-items:baseline;padding:12px 22px 2px}
+    .title h1{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;font-size:1.15rem;letter-spacing:.08em}
+    .title small{font-size:.72rem;color:var(--mute)}
+    ul{list-style:none;padding:4px 22px 6px}
+    li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:6px 0;border-bottom:1px dashed #cbbfa9}
+    li:last-child{border-bottom:0}
+    li b{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;font-size:1.02rem;letter-spacing:.02em}
+    li em{font-style:normal;font-family:Oswald,sans-serif;font-size:1.08rem;white-space:nowrap}
+    li span{grid-column:1/-1;font-size:.74rem;color:var(--mute)}
+    li span i{font-style:normal;color:#7a520a;font-weight:500;margin-right:6px}
+    li.feat{background:var(--night);color:var(--cream);margin:3px -22px;padding:8px 22px;border:0}
+    li.feat span{color:#c9c4ba} li.feat span i{color:var(--lamp)}
+    li.feat b::after{content:"En çok tercih edilen";font-family:Inter,sans-serif;font-size:.58rem;letter-spacing:.12em;background:var(--carpet);color:#fff;padding:2px 5px;margin-left:8px;vertical-align:3px}
+    .info{background:var(--night);color:var(--cream);padding:12px 22px 14px;font-size:.8rem;line-height:1.5;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+    .info h2{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp);font-weight:500;margin-bottom:3px}
+    .info .tel{font-family:Oswald,sans-serif;font-size:1.25rem;letter-spacing:.02em;color:var(--cream);text-decoration:none}
+    .info .full{grid-column:1/-1}
+    .url{font-size:.72rem;color:#d7d2c8;word-break:break-all}
+    .actions{display:flex;gap:8px;margin-top:16px;width:100%;max-width:420px;flex-wrap:wrap}
+    .actions a,.actions button{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 .82rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
+    .b-print{background:var(--night);color:var(--cream)}
+    .b-wa{background:var(--carpet);color:#fff}
+    .b-back{background:transparent;color:var(--night);box-shadow:inset 0 0 0 1.5px var(--night)}
+    .hint{font-size:.78rem;color:#4a4e5c;margin-top:10px;max-width:420px;text-align:center}
+    :focus-visible{outline:2px solid var(--carpet);outline-offset:3px}
+    @media print{
+      @page{size:A5;margin:8mm}
+      body{background:#fff;padding:0;display:block}
+      .card{max-width:none;box-shadow:none}
+      .actions,.hint{display:none}
+      .top,.info,li.feat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <div class="brand">Savaş <span>Yel</span></div>
+      <div class="sub">Erkek kuaförü · Merdivenköy</div>
+    </div>
+    <div class="title"><h1>Fiyat listesi</h1><small>{pricesUpdated.tr} itibarıyla</small></div>
+    <ul>
+      {services.map((s) => (
+        <li class={s.featured ? 'feat' : ''}><b>{s.name}</b><em>{s.price}</em><span><i>{s.time}</i>{s.desc}</span></li>
+      ))}
+    </ul>
+    <div class="info">
+      <div class="full"><h2>Randevu · Telefon / WhatsApp</h2><a class="tel" href={telLink}>{site.phoneDisplay}</a></div>
+      <div class="full"><h2>Adres</h2>Dolmabahçe Sk. Birlik Apt. No:7, Merdivenköy, Kadıköy / İstanbul</div>
+      <div><h2>Saatler</h2>Pzt–Cmt {hours[0].open}–{hours[0].close}<br>Pazar {hours[6].open}–{hours[6].close}</div><div><h2>Web</h2><span class="url">{siteUrl}</span></div>
+    </div>
+  </main>
+  <div class="actions">
+    <button class="b-print" type="button" onclick="window.print()">Yazdır / PDF</button>
+    <a class="b-wa" href={waLink} target="_blank" rel="noopener">WhatsApp</a>
+    <a class="b-back" href={`${base}/#hizmetler`}>Siteye dön</a>
+  </div>
+  <p class="hint">Kartın ekran görüntüsünü alıp paylaşabilirsiniz; telefon ekranına tek seferde sığar.</p>
+</body>
+</html>

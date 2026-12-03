@@ -7,5 +7,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://oktayozguroktayoglu.github.io',
   base: '/Savaskuafor',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (p) => !p.includes('404') && !p.includes('fiyat-listesi') })],
 });

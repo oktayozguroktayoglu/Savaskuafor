@@ -500,3 +500,44 @@ footer .wrap.f-actions{border-top:0;padding-top:0}
 .r-hint{color:var(--mute);font-size:.88rem;margin-top:.8rem;max-width:60ch}
 .steps-head h2{max-width:24ch}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,20,32,.75),rgba(15,20,32,0))}
+
+/* ═══════════ 404, fiyat tarihi, tekrar randevu, yazdırma ═══════════ */
+.nf{min-height:100svh;display:flex;align-items:center;padding-top:140px}
+.nf h1{font-size:clamp(2.6rem,7vw,5rem);margin:1rem 0 1.2rem}
+.nf .lead{max-width:44ch;color:#d7d2c8;margin-bottom:1.4rem}
+.nf .open-badge{margin:0 0 1.4rem}
+.nf-links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2.4rem}
+.nf-links a{color:var(--lamp);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.p-date{color:var(--night);font-weight:500}
+.p-card-link{color:#7a520a;font-weight:500;white-space:nowrap;display:inline-flex;min-height:44px;align-items:center}
+/* yine aynısı mı */
+.again{display:flex;align-items:center;gap:.4rem;margin:-.6rem 0 1.4rem;max-width:540px}
+.again[hidden]{display:none}
+.again a{flex:1;display:flex;align-items:center;gap:.8rem;min-height:52px;padding:.6rem 1rem;background:rgba(232,176,74,.12);border:1px solid rgba(232,176,74,.5);color:var(--cream);text-decoration:none;font-size:.92rem;line-height:1.35;transition:background .2s}
+.again a:hover{background:rgba(232,176,74,.22)}
+.again a b{color:var(--lamp);font-weight:500}
+.again a svg{width:22px;height:22px;color:var(--lamp);flex:none}
+.again a .arr{margin-left:auto;color:var(--lamp);font-size:1.1rem}
+.again button{width:44px;height:52px;flex:none;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:1.2rem;cursor:pointer}
+.again button:hover{color:var(--cream);border-color:var(--cream)}
+/* ana sayfa yazdırma: sade, açık zemin */
+@media print{
+  header,.mbar,.dock-desktop,.toast,.strip,.scissor-line,.slide-ctrl,.hero-bg,.glow,.gallery,.lightbox,.steps,.map-ph,.chip,.again,.svc-foot .btn,.f-actions,.skip,.announce{display:none!important}
+  body{background:#fff;color:#111}
+  section{padding:18px 0!important;background:#fff!important;color:#111!important;min-height:0!important}
+  .hero{min-height:0;padding:0!important}.hero::after,.hero::before{display:none}
+  .hero .wrap{padding:0}.hero h1{font-size:28pt}.hero-actions,.hero-meta,.open-badge,.closed-note{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  h1,h2,h3,p,li,td,span,b,cite,address,a{color:#111!important}
+  .price.featured{background:#f1ece2!important;color:#111!important;margin:0;padding:1rem}
+  .about-img,.r-actions,.r-hint{display:none}
+  .about-grid,.c-grid{display:block}
+  a{text-decoration:none}
+  footer{padding:12px 0!important;background:#fff;color:#111}
+}
+@media print{
+  .price.featured small,.price.featured small i{color:#333!important}
+  .hero h1 small{color:#444!important;opacity:1}
+  .eyebrow{color:#7a520a!important}
+  .neon{animation:none!important;text-shadow:none!important;opacity:1!important}
+}

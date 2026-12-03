@@ -51,6 +51,9 @@ export const hours = [
   { day: 0, label: 'Pazar', schema: 'Sunday', open: '12:00', close: '17:00' },
 ];
 
+// Fiyat listesinin geçerlilik tarihi (fiyat listesinde ve fiyat kartında görünür). Fiyatlar her güncellendiğinde değiştirin.
+export const pricesUpdated = { tr: 'Aralık 2026', en: 'December 2026' };
+
 // FİYATLAR VE SÜRELER GEÇİCİDİR — Savaş Bey onaylayınca güncellenecek.
 // featured: true olan hizmet koyu kartla "En çok tercih edilen" olarak öne çıkar.
 // İngilizce sayfa için hizmet adları (fiyat ve süre yukarıdaki listeden gelir, aynı sırada).
