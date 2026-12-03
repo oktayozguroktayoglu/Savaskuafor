@@ -66,7 +66,7 @@ const countIO = new IntersectionObserver((entries) => {
     const el = e.target as HTMLElement;
     const to = parseFloat(el.dataset.count || '0');
     const dec = (el.dataset.count || '').includes('.') ? 1 : 0;
-    const fmt = (v: number) => v.toFixed(dec).replace('.', ',');
+    const fmt = (v: number) => { const x = v.toFixed(dec); return document.documentElement.lang === 'en' ? x : x.replace('.', ','); };
     if (reduce) { el.textContent = fmt(to); continue; }
     el.textContent = fmt(0);
     let t0 = 0;
@@ -90,11 +90,20 @@ const nowIst = () => {
   return { day, min: +get('hour') * 60 + +get('minute') };
 };
 const toMin = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
-const dayNames = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const EN = document.documentElement.lang === 'en';
+const dayNames = EN
+  ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  : ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const T = EN
+  ? { openNow: 'Open now', closesIn: (m: number) => `closes in ${m} min`, closesAt: (c: string) => `closes at ${c}`,
+      closedNow: 'Closed now', opensToday: (o: string) => `opens today at ${o}`, opensOn: (d: string, o: string) => `opens ${d} at ${o}`, tomorrow: 'tomorrow' }
+  : { openNow: 'Şu an açık', closesIn: (m: number) => `${m} dk sonra kapanıyor`, closesAt: (c: string) => `${c}'de kapanıyor`,
+      closedNow: 'Şu an kapalı', opensToday: (o: string) => `bugün ${o}'da açılıyor`, opensOn: (d: string, o: string) => `${d} ${o}'da açılıyor`, tomorrow: 'yarın' };
 
 function updateOpen() {
   const { day, min } = nowIst();
   document.querySelector(`#hours tr[data-d="${day}"]`)?.classList.add('today');
+  let anyOpen: boolean | null = null;
   document.querySelectorAll<HTMLElement>('.open-badge').forEach((b) => {
     const hrs: { d: number; o: string; c: string }[] = JSON.parse(b.dataset.hours || '[]');
     const today = hrs.find((h) => h.d === day);
@@ -102,19 +111,27 @@ function updateOpen() {
     if (today && min >= toMin(today.o) && min < toMin(today.c)) {
       open = true;
       const left = toMin(today.c) - min;
-      text = left <= 60 ? `Şu an açık · ${left} dk sonra kapanıyor` : `Şu an açık · ${today.c}'de kapanıyor`;
+      text = `${T.openNow} · ${left <= 60 ? T.closesIn(left) : T.closesAt(today.c)}`;
     } else if (today && min < toMin(today.o)) {
-      text = `Şu an kapalı · bugün ${today.o}'da açılıyor`;
+      text = `${T.closedNow} · ${T.opensToday(today.o)}`;
     } else {
       for (let i = 1; i <= 7; i++) {
         const n = hrs.find((h) => h.d === (day + i) % 7);
-        if (n) { text = `Şu an kapalı · ${i === 1 ? 'yarın' : dayNames[n.d]} ${n.o}'da açılıyor`; break; }
+        if (n) { text = `${T.closedNow} · ${T.opensOn(i === 1 ? T.tomorrow : dayNames[n.d], n.o)}`; break; }
       }
     }
+    anyOpen = open;
     b.classList.toggle('is-open', open);
     b.querySelector('.ob-text')!.textContent = text;
     b.hidden = false;
   });
+  // Kapalıyken: WhatsApp butonları "Mesaj bırakın", telefon butonlarında "kapalı" işareti
+  const closed = anyOpen === false;
+  document.body.classList.toggle('is-closed', closed);
+  document.querySelectorAll<HTMLElement>('[data-cta="wa"] .lbl[data-closed]').forEach((l) => {
+    l.textContent = (closed ? l.dataset.closed : l.dataset.open) || l.textContent;
+  });
+  document.querySelectorAll<HTMLElement>('.closed-note').forEach((n) => { n.hidden = !closed; });
 }
 updateOpen();
 setInterval(updateOpen, 60_000);
@@ -199,4 +216,68 @@ if (nudge && !seen) {
   };
   setTimeout(fire, 12_000);
   nudge.querySelector('button')?.addEventListener('click', () => document.body.classList.remove('nudge'));
+}
+
+// ——— Duyuru bandını kapat ———
+const ann = document.querySelector<HTMLElement>('.announce');
+if (ann) {
+  const key = 'ann:' + (ann.textContent || '').trim().slice(0, 40);
+  try { if (sessionStorage.getItem(key)) ann.remove(); } catch {}
+  ann.querySelector('.announce-x')?.addEventListener('click', () => {
+    ann.remove();
+    try { sessionStorage.setItem(key, '1'); } catch {}
+  });
+}
+
+// ——— Harita: dokununca yüklenir ———
+document.querySelectorAll<HTMLElement>('.map-ph').forEach((ph) => {
+  ph.querySelector('.map-load')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.className = 'map';
+    f.title = ph.dataset.title || '';
+    f.src = ph.dataset.src || '';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.setAttribute('allowfullscreen', '');
+    ph.replaceWith(f);
+    track('harita-yukle');
+  });
+});
+
+// ——— Yol tarifi: iPhone/iPad'de Apple Haritalar ———
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (isApple) document.querySelectorAll<HTMLAnchorElement>('a[data-dir][data-apple]').forEach((a) => { a.href = a.dataset.apple!; });
+
+// ——— Paylaş ———
+const toast = document.querySelector<HTMLElement>('.toast');
+const showToast = (msg: string) => {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+};
+document.querySelectorAll<HTMLButtonElement>('.share-btn').forEach((b) => b.addEventListener('click', async () => {
+  const url = location.origin + (document.body.dataset.base || '') + (EN ? '/en/' : '/');
+  const data = { title: document.title, text: document.body.dataset.shareText || '', url };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+  } catch { return; }
+  try { await navigator.clipboard.writeText(url); showToast(document.body.dataset.copied || ''); } catch {}
+}));
+
+// ——— Tıklama sayacı (GoatCounter açıksa) ———
+function track(name: string) {
+  const gc = (window as any).goatcounter;
+  if (gc && typeof gc.count === 'function') gc.count({ path: 'tik-' + name, title: name, event: true });
+}
+document.addEventListener('click', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track], a.price');
+  if (!el) return;
+  track(el.dataset.track || 'hizmet-' + (el.querySelector('h3')?.firstChild?.textContent || '').trim().toLowerCase().replace(/\s+/g, '-'));
+});
+
+// ——— Ana ekrana ekle: service worker ———
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => {
+    navigator.serviceWorker.register((document.body.dataset.base || '') + '/sw.js').catch(() => {});
+  });
 }

@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Contact from '../../components/Contact.astro';
+import about from '../../assets/img/about.jpg';
+import { site, services, servicesEn } from '../../data/site';
+const waFor = (s: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I'd like to book: ${s}.\nDay/time: `)}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base
+  lang="en"
+  title="Savaş Yel Men's Barber | Merdivenköy, Kadıköy, Istanbul"
+  description="Men's barber in Merdivenköy, Kadıköy (Istanbul). Haircuts, beard trims, kids' cuts. Rated 4.6 on Google. Book by phone or WhatsApp: +90 532 113 12 98."
+>
+  <Hero lang="en" />
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="services-head reveal">
+        <div>
+          <span class="eyebrow">Services &amp; prices</span>
+          <h2>What can we <em>do for you?</em></h2>
+        </div>
+        <p>Prices in Turkish lira, times are approximate. Tap a service to book it on WhatsApp — we speak basic English, and messages are easiest.</p>
+      </div>
+      <div class="price-grid stagger">
+        {services.map((s, i) => (
+          <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(servicesEn[i].name)} target="_blank" rel="noopener" aria-label={`${servicesEn[i].name}, ${s.price}, ${s.time} — book on WhatsApp`} data-track={`en-${i}`}>
+            <h3>{servicesEn[i].name}{s.featured && <span class="tag">Most popular</span>}</h3>
+            <span class="tl">{s.price}</span>
+            <small><i>{s.time.replace('dk', 'min')}</i>{servicesEn[i].desc}</small>
+            <span class="book" aria-hidden="true">Book →</span>
+          </a>
+        ))}
+      </div>
+      <p class="note">Prices are indicative; call or message for current prices. <a href={`${base}/`} hreflang="tr" lang="tr">Türkçe sayfa →</a></p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-img reveal">
+        <Image src={about} alt="Savaş Yel barber shop by day" widths={[400, 800]} sizes="(max-width:860px) 92vw, 540px" />
+        <div class="badge"><b>{site.rating.value.replace(',', '.')} ★</b>{site.rating.count} Google reviews</div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">About</span>
+        <h2>Savaş <em>Yel</em></h2>
+        <p>A neighbourhood men's barber in Merdivenköy, on the Asian side of Istanbul. Savaş listens to what you want, takes his time and works in a clean, tidy shop.</p>
+        <blockquote>“I received a great haircut at a fair price. The barber is very professional and you can tell he enjoys the work.”<cite>Michael F. · Google review</cite></blockquote>
+        <ul class="features">
+          <li>Clean, tidy shop</li>
+          <li>Rated {site.rating.value.replace(',', '.')} on Google</li>
+          <li>Fair, clear prices</li>
+          <li>Book by phone or WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Contact lang="en" id="find-us" />
+</Base>

@@ -1,37 +1,62 @@
 ---
-import { site, hours, waLink, telLink } from '../data/site';
+import { site, hours, waLink, waLinkEn, telLink, googleDirUrl, appleMapsUrl, yandexDirUrl } from '../data/site';
+import { t, type Lang } from '../data/i18n';
 import OpenBadge from './OpenBadge.astro';
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.name + ', ' + site.address.street + ', Kadıköy')}&ll=${site.geo.lat},${site.geo.lng}&z=17&output=embed`;
+interface Props { lang?: Lang; id?: string }
+const { lang = 'tr', id = 'iletisim' } = Astro.props;
+const en = lang === 'en';
+const L = t[lang];
+const wa = en ? waLinkEn : waLink;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.name + ', ' + site.address.street + ', Kadıköy')}&ll=${site.geo.lat},${site.geo.lng}&z=17&output=embed${en ? '&hl=en' : '&hl=tr'}`;
+const dayEn: Record<string, string> = { Pazartesi: 'Monday', Salı: 'Tuesday', Çarşamba: 'Wednesday', Perşembe: 'Thursday', Cuma: 'Friday', Cumartesi: 'Saturday', Pazar: 'Sunday' };
 ---
-<section class="contact" id="iletisim">
+<section class="contact" id={id}>
   <div class="wrap c-grid">
     <div class="reveal">
-      <span class="eyebrow">İletişim &amp; randevu</span>
-      <h2>Randevu <em>alın</em></h2>
+      <span class="eyebrow">{en ? 'Contact & booking' : 'İletişim & randevu'}</span>
+      <h2>{en ? <>Book a <em>visit</em></> : <>Randevu <em>alın</em></>}</h2>
       <div class="c-block">
-        <h3>Telefon / WhatsApp</h3>
-        <a class="big" href={telLink}>{site.phoneDisplay}</a>
+        <h3>{en ? 'Phone / WhatsApp' : 'Telefon / WhatsApp'}</h3>
+        <a class="big" href={telLink} data-track="ara">{site.phoneDisplay}</a>
         <div class="hero-actions" style="margin-top:1rem">
-          <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>Hemen Ara</a>
-          <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn btn-brass" href={telLink} data-cta="tel" data-track="ara"><svg><use href="#i-phone"/></svg><span class="lbl">{en ? 'Call now' : 'Hemen ara'}</span></a>
+          <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="wa" data-track="whatsapp"><svg><use href="#i-wa"/></svg><span class="lbl" data-open="WhatsApp" data-closed={L.waClosed}>WhatsApp</span></a>
+        </div>
+        <p class="closed-note" hidden>{en ? 'Closed now — WhatsApp messages are answered when we open.' : 'Şu an kapalıyız; WhatsApp mesajlarına açılınca dönüyoruz.'}</p>
+        <a class="chip" href={`${base}/savas-yel.vcf`} download="Savas-Yel-Kuafor.vcf" data-track="rehber"><svg><use href="#i-user"/></svg>{L.saveContact}</a>
+      </div>
+      <div class="c-block">
+        <h3>{en ? 'Address' : 'Adres'}</h3>
+        <address style="font-style:normal"><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="harita">{site.address.line1}<br>{site.address.line2}</a></address>
+        <a href={googleDirUrl} target="_blank" rel="noopener" class="dir-link" data-dir data-apple={appleMapsUrl} data-track="yol-tarifi"><svg><use href="#i-pin"/></svg>{en ? 'Get directions' : 'Yol tarifi al'} →</a>
+        <div class="dir-alt">{en ? 'Open in:' : 'Şununla aç:'}
+          <a href={googleDirUrl} target="_blank" rel="noopener" data-track="yol-google">Google</a>
+          <a href={appleMapsUrl} target="_blank" rel="noopener" data-track="yol-apple">Apple</a>
+          <a href={yandexDirUrl} target="_blank" rel="noopener" data-track="yol-yandex">Yandex</a>
         </div>
       </div>
       <div class="c-block">
-        <h3>Adres</h3>
-        <address style="font-style:normal"><a href={site.googleMapsUrl} target="_blank" rel="noopener">{site.address.line1}<br>{site.address.line2}</a></address>
-        <a href={`https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`} target="_blank" rel="noopener" class="dir-link">Yol tarifi al →</a>
-      </div>
-      <div class="c-block">
-        <h3>Çalışma saatleri</h3>
+        <h3>{en ? 'Opening hours' : 'Çalışma saatleri'}</h3>
         <OpenBadge />
         <table class="hours" id="hours">
-          {hours.map((h) => <tr data-d={h.day}><td>{h.label}</td><td>{h.open} – {h.close}</td></tr>)}
+          {hours.map((h) => <tr data-d={h.day}><td>{en ? dayEn[h.label] : h.label}</td><td>{h.open} – {h.close}</td></tr>)}
         </table>
       </div>
-      <p class="areas">{site.areas.slice(0, -1).join(', ')} ve {site.areas.at(-1)}'den kolayca ulaşabilirsiniz.</p>
+      <p class="areas">{en
+        ? `Easy to reach from ${site.areas.join(', ')}.`
+        : `${site.areas.slice(0, -1).join(', ')} ve ${site.areas.at(-1)}'den kolayca ulaşabilirsiniz.`}</p>
     </div>
     <div class="reveal">
-      <iframe class="map" title={`${site.name} konumu`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={mapSrc}></iframe>
+      <div class="map-ph" data-src={mapSrc} data-title={`${site.name} ${en ? 'location' : 'konumu'}`}>
+        <div class="map-ph-in">
+          <svg class="map-pin"><use href="#i-pin"/></svg>
+          <b>{site.address.line1}</b>
+          <span>{site.address.line2}</span>
+          <button type="button" class="btn btn-brass map-load">{en ? 'Show map' : 'Haritayı göster'}</button>
+          <small>{en ? 'The map loads from Google when you tap.' : 'Harita, dokununca Google\'dan yüklenir.'}</small>
+        </div>
+      </div>
     </div>
   </div>
 </section>

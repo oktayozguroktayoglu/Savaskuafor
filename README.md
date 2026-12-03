@@ -22,3 +22,8 @@ Repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçilmeli.
 - **Giriş videosu:** Videoyu `public/video/hero.mp4` olarak koyun (5–8 sn, sessiz, ~2 MB altı), `site.ts` → `heroVideo: 'video/hero.mp4'`.
 - **Önce / sonra:** `src/assets/img/ba/1-once.jpg` + `1-sonra.jpg` (2, 3…). Dosyalar varsa bölüm kendiliğinden görünür.
 - **Galeri:** `src/assets/img/` içine `g9.jpg`, `g10.jpg`… eklemek yeterli; kırpılmadan gösterilir.
+
+## Yönetim kısayolları (`src/data/site.ts`)
+- **Duyuru bandı:** `announcement: { tr: 'Bayramın 1. günü kapalıyız', en: '...', until: '2027-03-21' }` — tarih geçince kendiliğinden kalkar (yeniden derleme gerekir; her push derler).
+- **Tıklama sayacı:** goatcounter.com'da ücretsiz hesap açın, `goatcounter: 'kodunuz'` yazın. Ara, WhatsApp, yol tarifi, rehber, paylaş ve hizmet tıklamaları ayrı ayrı sayılır.
+- **İngilizce sayfa:** `/en/` — hizmet adları `servicesEn` listesinde; fiyat ve süreler Türkçe listeden gelir.

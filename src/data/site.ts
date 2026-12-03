@@ -22,10 +22,19 @@ export const site = {
   since: '',
   // Giriş arka plan videosu: public/video/ klasörüne koyup adını yazın (örn. 'video/hero.mp4'). Boşken fotoğraf görünür.
   heroVideo: '',
+  // Duyuru bandı: metin yazılınca sitenin en üstünde görünür. 'until' tarihinden sonra kendiliğinden kalkar (YYYY-AA-GG).
+  // Örn: { tr: 'Bayramın 1. günü kapalıyız', en: 'Closed on the first day of Eid', until: '2027-03-21' }
+  announcement: { tr: '', en: '', until: '' },
+  // Tıklama sayacı (GoatCounter, ücretsiz, çerezsiz): goatcounter.com'da hesap açıp kodu yazın (örn. 'savasyel'). Boşken kapalı.
+  goatcounter: '',
   areas: ['Merdivenköy', 'Göztepe', 'Erenköy', 'Kozyatağı', 'Bostancı', 'Kadıköy'],
 };
 
 export const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}`;
+export const waLinkEn = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to book an appointment.\nDay/time: \nService: ')}`;
+export const appleMapsUrl = `https://maps.apple.com/?daddr=${site.geo.lat},${site.geo.lng}&q=${encodeURIComponent(site.name)}`;
+export const googleDirUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`;
+export const yandexDirUrl = `https://yandex.com.tr/maps/?rtext=~${site.geo.lat},${site.geo.lng}&rtt=auto`;
 // Belirli bir hizmet için hazır mesajlı WhatsApp linki
 export const waFor = (service: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Merhaba Savaş Bey, ${service} için randevu almak istiyorum.\nGün/saat: `)}`;
@@ -44,6 +53,18 @@ export const hours = [
 
 // FİYATLAR VE SÜRELER GEÇİCİDİR — Savaş Bey onaylayınca güncellenecek.
 // featured: true olan hizmet koyu kartla "En çok tercih edilen" olarak öne çıkar.
+// İngilizce sayfa için hizmet adları (fiyat ve süre yukarıdaki listeden gelir, aynı sırada).
+export const servicesEn = [
+  { name: 'Haircut', desc: 'Wash and styling included' },
+  { name: 'Beard trim', desc: 'Straight-razor line-up, hot towel' },
+  { name: 'Full grooming', desc: 'Haircut + beard + wash' },
+  { name: "Kids' haircut", desc: 'Under 12' },
+  { name: 'Wash & blow-dry', desc: 'With styling products' },
+  { name: 'Facial care', desc: 'Cleansing and mask' },
+  { name: 'Brow & ear wax', desc: 'Quick tidy-up' },
+  { name: 'Groom package', desc: 'Special-day grooming, by appointment' },
+];
+
 export const services = [
   { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', time: '30 dk', price: '600 ₺' },
   { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', time: '20 dk', price: '350 ₺' },

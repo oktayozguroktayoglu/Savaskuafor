@@ -408,3 +408,44 @@ footer,footer .f-bottom a{color:#8d93a3}
   .rail.can-r .rail-arrow.r{animation:nudge-r 1.4s ease-in-out 1s 3}
 }
 @keyframes nudge-r{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* ═══════════ Yeni özellikler ═══════════ */
+/* duyuru bandı */
+.announce{background:var(--carpet);color:#fff;font-size:.88rem;font-weight:500}
+.announce .wrap{display:flex;align-items:center;justify-content:center;gap:1rem;min-height:38px;text-align:center}
+.announce-x{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;width:36px;height:36px;flex:none;margin-left:auto}
+/* dil geçişi */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);text-decoration:none;font-size:.78rem;letter-spacing:.14em;color:var(--cream)}
+.lang-switch:hover{border-color:var(--lamp);color:var(--lamp)}
+/* kapalıyken */
+body.is-closed [data-cta="tel"]{position:relative}
+.closed-note{font-size:.88rem;color:#d9b36d;margin:.9rem 0 0;max-width:46ch}
+.closed-note[hidden]{display:none}
+body.is-closed .btn-brass[data-cta="tel"]{background:transparent;color:var(--lamp);box-shadow:inset 0 0 0 1.5px var(--lamp)}
+body.is-closed .mbar .btn-brass[data-cta="tel"]{background:var(--night-3);box-shadow:none}
+/* çipler: rehber, paylaş */
+.chip{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;border:1px solid var(--line);background:transparent;color:var(--cream);font:500 .85rem var(--sans);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s}
+.chip svg{width:18px;height:18px}
+.chip:hover{border-color:var(--lamp);color:var(--lamp)}
+.c-block .chip{margin-top:1rem}
+.f-actions{display:flex;flex-wrap:wrap;gap:.6rem;padding-bottom:28px}
+footer .wrap.f-actions{border-top:0;padding-top:0}
+/* yol tarifi */
+.dir-link{gap:.45rem}.dir-link svg{width:18px;height:18px}
+.dir-alt{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .9rem;font-size:.82rem;color:var(--mute)}
+.dir-alt a{color:#cfcac0;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.dir-alt a:hover{color:var(--lamp)}
+/* harita yer tutucu */
+.map-ph{min-height:440px;height:100%;background:var(--night-3) repeating-linear-gradient(45deg,transparent 0 22px,rgba(244,239,230,.03) 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(244,239,230,.03) 22px 23px);display:grid;place-items:center;text-align:center;border:1px solid var(--line)}
+.map-ph-in{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:2rem}
+.map-pin{width:44px;height:44px;color:var(--carpet);margin-bottom:.4rem}
+.map-ph b{font-family:var(--head);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:1.2rem}
+.map-ph span{color:#c9c6bf;font-size:.92rem}
+.map-ph .btn{margin-top:1rem}
+.map-ph small{color:var(--mute);font-size:.78rem;margin-top:.4rem}
+@media(max-width:860px){.map-ph{min-height:320px}}
+/* bildirim */
+.toast{position:fixed;left:50%;bottom:96px;z-index:80;transform:translate(-50%,20px);background:var(--cream);color:var(--night);padding:.75rem 1.1rem;font-weight:500;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* İngilizce sayfada not linki */
+.note a{color:inherit;font-weight:500}

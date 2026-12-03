@@ -1,22 +1,34 @@
 ---
+import '@fontsource/oswald/500.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/img/hero.jpg';
-import { site, hours, waLink, telLink } from '../data/site';
+import { site, hours, waLink, waLinkEn, telLink } from '../data/site';
+import { t, type Lang } from '../data/i18n';
 import OpenBadge from '../components/OpenBadge.astro';
 
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; lang?: Lang; }
+const { title, description, lang = 'tr' } = Astro.props;
+const L = t[lang];
+const wa = lang === 'en' ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const trUrl = new URL(base + '/', Astro.site);
+const enUrl = new URL(base + '/en/', Astro.site);
 const og = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
+
+const ann = site.announcement;
+const annText = ann[lang];
+const annActive = annText && (!ann.until || new Date() <= new Date(ann.until + 'T23:59:59+03:00'));
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
   name: site.name,
-  url: new URL(base + '/', Astro.site).toString(),
+  url: trUrl.toString(),
   image: ogUrl.toString(),
   telephone: site.phone,
   priceRange: '₺₺',
@@ -35,57 +47,66 @@ const schema = {
     '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.open, closes: h.close,
   })),
 };
+const firstSection = L.nav[0][0];
 ---
 <!DOCTYPE html>
-<html lang="tr">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="tr" href={trUrl}>
+  <link rel="alternate" hreflang="en" href={enUrl}>
+  <link rel="alternate" hreflang="x-default" href={trUrl}>
   <meta name="theme-color" content="#0f1420">
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
+  <link rel="icon" href={`${base}/icons/icon-192.png`} type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`}>
+  <link rel="manifest" href={`${base}/manifest.webmanifest`}>
+  <meta name="apple-mobile-web-app-title" content="Savaş Yel">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="sitemap" href={`${base}/sitemap-index.xml`}>
   <meta property="og:type" content="website">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogUrl}>
-  <meta property="og:locale" content="tr_TR">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'tr_TR'}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {site.goatcounter && <script data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
 </head>
-<body>
-  <a class="skip" href="#hizmetler">İçeriğe geç</a>
+<body data-base={base} data-copied={L.copied} data-share-text={L.shareText}>
+  <a class="skip" href={`#${firstSection}`}>{L.skip}</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5zM19 5h2v2h2v2h-2v2h-2V9h-2V7h2z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-3.6a3 3 0 0 0 0-1.8l7-3.6A3 3 0 1 0 15 6c0 .3 0 .6.1.9l-7 3.6a3 3 0 1 0 0 3l7 3.6A3 3 0 1 0 18 16z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
   </svg>
 
   <header id="top">
+    {annActive && (
+      <div class="announce" role="status">
+        <div class="wrap"><span>{annText}</span><button class="announce-x" aria-label={L.dismiss}>×</button></div>
+      </div>
+    )}
     <div class="wrap nav">
-      <a href={`${base}/`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>Erkek kuaförü</span></span></a>
+      <a href={`${base}${lang === 'en' ? '/en/' : '/'}`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>{L.tagline}</span></span></a>
       <ul class="desk-nav">
-        <li><a href="#hizmetler">Hizmetler</a></li>
-        <li><a href="#hakkimizda">Hakkımızda</a></li>
-        <li><a href="#galeri">Galeri</a></li>
-        <li><a href="#yorumlar">Yorumlar</a></li>
-        <li><a href="#iletisim">İletişim</a></li>
+        {L.nav.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
       </ul>
       <div class="nav-right">
-        <a class="btn btn-brass nav-call" href={telLink}><svg><use href="#i-phone"/></svg>Ara</a>
+        <a class="lang-switch" href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
+        <a class="btn btn-brass nav-call" href={telLink} data-cta="tel"><svg><use href="#i-phone"/></svg><span class="lbl">{L.call}</span></a>
       </div>
     </div>
-    <nav class="rail" aria-label="Bölümler">
+    <nav class="rail" aria-label={L.railLabel}>
       <div class="rail-track">
-        <a href="#hizmetler">Hizmetler</a>
-        <a href="#hakkimizda">Hakkımızda</a>
-        <a href="#galeri">Galeri</a>
-        <a href="#yorumlar">Yorumlar</a>
-        <a href="#iletisim">İletişim</a>
+        {L.nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
       </div>
       <button class="rail-arrow l" tabindex="-1" aria-hidden="true">‹</button>
       <button class="rail-arrow r" tabindex="-1" aria-hidden="true">›</button>
@@ -96,25 +117,30 @@ const schema = {
 
   <footer>
     <div class="wrap f-grid">
-      <div><b class="f-logo">Savaş Yel</b><p>Merdivenköy'ün erkek kuaförü</p><OpenBadge /></div>
-      <div><h3>Adres</h3><p>{site.address.line1}<br>{site.address.line2}</p></div>
-      <div><h3>Randevu</h3><p><a href={telLink}>{site.phoneDisplay}</a><br><a href={waLink} target="_blank" rel="noopener">WhatsApp'tan yazın</a></p></div>
-      <div><h3>Saatler</h3><p>Pzt–Cmt 09:00–20:00<br>Pazar 12:00–17:00</p></div>
+      <div><b class="f-logo">Savaş Yel</b><p>{L.footerTag}</p><OpenBadge /></div>
+      <div><h3>{L.address}</h3><p><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="harita">{site.address.line1}<br>{site.address.line2}</a></p></div>
+      <div><h3>{L.booking}</h3><p><a href={telLink} data-track="ara">{site.phoneDisplay}</a><br><a href={wa} target="_blank" rel="noopener" data-track="whatsapp">{L.waLong}</a></p></div>
+      <div><h3>{L.hoursTitle}</h3><p>{L.hoursShort[0]}<br>{L.hoursShort[1]}</p></div>
+    </div>
+    <div class="wrap f-actions">
+      <a class="chip" href={`${base}/savas-yel.vcf`} download="Savas-Yel-Kuafor.vcf" data-track="rehber"><svg><use href="#i-user"/></svg>{L.saveContact}</a>
+      <button class="chip share-btn" type="button" data-track="paylas"><svg><use href="#i-share"/></svg>{L.share}</button>
     </div>
     <div class="wrap f-bottom">
       <span>© {new Date().getFullYear()} {site.name}</span>
-      <a href="#top">Yukarı çık ↑</a>
+      <a href="#top">{L.toTop}</a>
     </div>
   </footer>
 
-  <nav class="mbar" aria-label="Hızlı iletişim">
-    <a class="btn btn-brass" href={telLink}><svg><use href="#i-phone"/></svg>Ara</a>
-    <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <nav class="mbar" aria-label={L.quick}>
+    <a class="btn btn-brass" href={telLink} data-cta="tel" data-track="ara"><svg><use href="#i-phone"/></svg><span class="lbl">{L.call}</span></a>
+    <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="wa" data-track="whatsapp"><svg><use href="#i-wa"/></svg><span class="lbl" data-open={L.wa} data-closed={L.waClosed}>{L.wa}</span></a>
   </nav>
-  <aside class="dock-desktop" aria-label="WhatsApp ile iletişim">
-  <div class="wa-nudge" role="status"><span>Randevu için WhatsApp'tan yazın</span><button aria-label="Kapat">×</button></div>
-  <a class="fab" href={waLink} target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg><use href="#i-wa"/></svg></a>
+  <aside class="dock-desktop" aria-label={L.waAria}>
+    <div class="wa-nudge" role="status"><span>{L.nudge}</span><button aria-label={L.close}>×</button></div>
+    <a class="fab" href={wa} target="_blank" rel="noopener" aria-label={L.waAria} data-track="whatsapp"><svg><use href="#i-wa"/></svg></a>
   </aside>
+  <div class="toast" role="status" aria-live="polite"></div>
 
   <script>import "../scripts/site.ts";</script>
 </body>
