@@ -47,7 +47,7 @@ export const hours = [
 export const services = [
   { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', time: '30 dk', price: '600 ₺' },
   { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', time: '20 dk', price: '350 ₺' },
-  { name: 'Usta Paketi', desc: 'Saç + sakal + yıkama, komple bakım', time: '50 dk', price: '850 ₺', featured: true },
+  { name: 'Komple Bakım', desc: 'Saç + sakal + yıkama', time: '50 dk', price: '850 ₺', featured: true },
   { name: 'Çocuk Saç Kesimi', desc: '12 yaş altı', time: '20 dk', price: '450 ₺' },
   { name: 'Saç Yıkama & Fön', desc: 'Şekillendirme ürünleriyle', time: '15 dk', price: '200 ₺' },
   { name: 'Cilt Bakımı', desc: 'Temizlik ve maske', time: '25 dk', price: '400 ₺' },
@@ -62,7 +62,7 @@ export const reviews = [
     author: 'Nihat U.',
   },
   {
-    text: 'Uygun fiyata harika bir saç kesimi. Usta çok profesyonel, işini severek yaptığı ve kaliteli hizmetle gurur duyduğu belli. Kesinlikle tavsiye ederim.',
+    text: 'Uygun fiyata harika bir saç kesimi. Kuaför çok profesyonel, işini severek yaptığı ve kaliteli hizmetle gurur duyduğu belli. Kesinlikle tavsiye ederim.',
     author: 'Michael F.',
   },
   { text: 'Çok iyi bir kuaför. Hizmet de kalite de güzel. Tavsiye ederim.', author: 'Mehmet P.' },
