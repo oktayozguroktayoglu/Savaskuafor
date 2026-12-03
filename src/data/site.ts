@@ -22,6 +22,9 @@ export const site = {
   since: '',
   // Giriş arka plan videosu: public/video/ klasörüne koyup adını yazın (örn. 'video/hero.mp4'). Boşken fotoğraf görünür.
   heroVideo: '',
+  // Varsayılan tema: 'gece' (lacivert, lamba sarısı) veya 'noir' (siyah, beyaz, mercan; airrived.ai esinli).
+  // Önizleme: adresin sonuna ?tema=noir veya ?tema=gece eklenir.
+  theme: 'gece' as 'gece' | 'noir',
   // Duyuru bandı: metin yazılınca sitenin en üstünde görünür. 'until' tarihinden sonra kendiliğinden kalkar (YYYY-AA-GG).
   // Örn: { tr: 'Bayramın 1. günü kapalıyız', en: 'Closed on the first day of Eid', until: '2027-03-21' }
   announcement: { tr: '', en: '', until: '' },

@@ -1,3 +1,36 @@
+// ——— Tema: önizleme düğmesi ve noir açılış ekranı ———
+document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
+  b.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === b.dataset.setTheme));
+  b.addEventListener('click', () => {
+    const t = b.dataset.setTheme!;
+    document.documentElement.dataset.theme = t;
+    try { sessionStorage.setItem('sy:tema', t); } catch {}
+    document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'noir' ? '#000000' : '#0f1420');
+  });
+});
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('preloading')) return;
+  const num = document.querySelector<HTMLElement>('.pl-num');
+  const bar = document.querySelector<HTMLElement>('.pl-bar i');
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur = fast ? 200 : 1500;
+  const t0 = performance.now();
+  const tick = (t: number) => {
+    const p = Math.min(1, (t - t0) / dur);
+    if (num) num.textContent = Math.round(p * 100) + '%';
+    if (bar) bar.style.transform = `scaleX(${p})`;
+    if (p < 1) requestAnimationFrame(tick);
+    else {
+      root.classList.add('loaded');
+      setTimeout(() => root.classList.remove('preloading', 'loaded'), 700);
+      try { sessionStorage.setItem('sy:loaded', '1'); } catch {}
+    }
+  };
+  requestAnimationFrame(tick);
+})();
+
 // Sitedeki tüm etkileşimler. Hareket azaltma tercih edilmişse animasyonlar atlanır.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

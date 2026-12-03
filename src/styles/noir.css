@@ -1,0 +1,233 @@
+/* ════════════════════════════════════════════════════════════════
+   Noir teması — airrived.ai esinli: saf siyah, beyaz, gri ve tek bir
+   mercan kırmızısı vurgu; geniş fütüristik başlıklar (Michroma),
+   ortalanmış sakin bölümler, beyaz ana buton.
+   Etkinleştirme: <html data-theme="noir">
+   ════════════════════════════════════════════════════════════════ */
+
+/* her iki temada: önizleme düğmesi ve açılış ekranı varsayılan gizli */
+.preloader{display:none}
+.theme-switch{display:none}
+html[data-preview="1"] .theme-switch{display:flex;position:fixed;left:12px;bottom:12px;z-index:90;align-items:center;gap:4px;padding:4px;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font:500 11px/1 Inter,sans-serif;color:#aab;letter-spacing:.06em}
+html[data-preview="1"] .theme-switch span{padding:0 6px;text-transform:uppercase}
+html[data-preview="1"] .theme-switch button{min-height:32px;padding:0 10px;background:transparent;color:#fff;border:1px solid transparent;cursor:pointer;font:inherit;border-radius:3px}
+html[data-preview="1"] .theme-switch button[aria-pressed="true"]{background:#fff;color:#000}
+@media(max-width:860px){html[data-preview="1"] .theme-switch{bottom:auto;top:auto;left:8px;bottom:84px}}
+@media print{.theme-switch,.preloader{display:none!important}}
+
+html[data-theme="noir"]{
+  --night:#000;
+  --night-2:#060607;
+  --night-3:#0e0f11;
+  --lamp:#ff5268;          /* tek vurgu rengi */
+  --lamp-2:#ff7183;
+  --carpet:#ff5268;
+  --carpet-2:#e8435a;
+  --cream:#ffffff;
+  --cream-2:#e6e7ea;
+  --mute:#99a1af;
+  --line:rgba(255,255,255,.12);
+  --head:"Michroma","Arial",sans-serif;
+  color-scheme:dark;
+}
+html[data-theme="noir"] body{background:#000;color:#fff}
+
+/* ——— açılış ekranı (oturum başına bir kez, ~1,5 sn) ——— */
+html[data-theme="noir"].preloading .preloader{display:flex}
+html[data-theme="noir"] .preloader{position:fixed;inset:0;z-index:200;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .6s ease,visibility .6s}
+html[data-theme="noir"].loaded .preloader{opacity:0;visibility:hidden}
+html[data-theme="noir"] .pl-text{font:400 clamp(.9rem,2.6vw,1.35rem)/1.4 var(--head);letter-spacing:.06em;text-align:center;max-width:90vw}
+html[data-theme="noir"] .pl-text span{opacity:0;display:inline-block;animation:pl-in .5s ease forwards;animation-delay:calc(var(--d)*28ms)}
+@keyframes pl-in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+html[data-theme="noir"] .pl-bar{width:min(320px,70vw);height:1px;background:rgba(255,255,255,.15)}
+html[data-theme="noir"] .pl-bar i{display:block;height:100%;background:var(--lamp);transform:scaleX(0);transform-origin:left}
+html[data-theme="noir"] .pl-num{font:400 .8rem var(--head);color:var(--mute);letter-spacing:.1em}
+html[data-theme="noir"].preloading body{overflow:hidden}
+
+/* ——— tipografi ——— */
+html[data-theme="noir"] h1,html[data-theme="noir"] h2,html[data-theme="noir"] h3{font-family:var(--head);font-weight:400;letter-spacing:.01em;text-transform:none}
+html[data-theme="noir"] h2{font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.18;margin:.7rem 0 1.1rem}
+html[data-theme="noir"] h2 em,html[data-theme="noir"] h1 em{color:var(--mute)}
+html[data-theme="noir"] .eyebrow{font-family:var(--sans);font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--mute);font-weight:500}
+html[data-theme="noir"] .eyebrow::before{display:none}
+html[data-theme="noir"] p{color:var(--mute)}
+html[data-theme="noir"] section{padding:130px 0}
+
+/* ——— butonlar: beyaz ana, çerçeveli ikincil, 3px köşe ——— */
+html[data-theme="noir"] .btn{border-radius:3px;text-transform:none;letter-spacing:.01em;font-size:.95rem;padding:.95rem 1.5rem}
+html[data-theme="noir"] .btn-wa{background:#fff;color:#000}
+html[data-theme="noir"] .btn-wa:hover{background:#e6e7ea}
+html[data-theme="noir"] .btn-brass{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+html[data-theme="noir"] .btn-brass:hover{background:rgba(255,255,255,.08)}
+html[data-theme="noir"] body.is-closed .btn-brass[data-cta="tel"]{color:var(--mute);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+html[data-theme="noir"] .mbar{background:#000;border-top:1px solid var(--line);padding:8px;gap:8px}
+html[data-theme="noir"] .mbar .btn{border-radius:3px}
+html[data-theme="noir"] .fab{background:#fff;color:#000;border-radius:3px}
+html[data-theme="noir"] .chip{border-radius:3px}
+html[data-theme="noir"] .lang-switch{border-radius:3px}
+
+/* ——— menü ——— */
+html[data-theme="noir"] header.scrolled{background:rgba(0,0,0,.82)}
+html[data-theme="noir"] .logo b{font-family:var(--head);font-size:1rem;letter-spacing:.12em;text-transform:uppercase}
+html[data-theme="noir"] .logo span{color:var(--mute);letter-spacing:.3em}
+html[data-theme="noir"] .pole{border-color:rgba(255,255,255,.6);border-radius:3px}
+html[data-theme="noir"] .pole i{background:repeating-linear-gradient(-45deg,var(--lamp) 0 6px,#fff 6px 12px,#000 12px 18px,#fff 18px 24px)}
+html[data-theme="noir"] .pole::before,html[data-theme="noir"] .pole::after{background:#fff}
+html[data-theme="noir"] .nav ul{text-transform:none;letter-spacing:.02em;font-size:.9rem}
+html[data-theme="noir"] .desk-nav a.active{color:#fff}
+html[data-theme="noir"] .desk-nav a::after{background:var(--lamp);height:1px}
+html[data-theme="noir"] .rail a{border-radius:3px;text-transform:none;letter-spacing:.02em;font-size:.85rem}
+html[data-theme="noir"] .rail a.active{background:#fff;border-color:#fff;color:#000}
+html[data-theme="noir"] .rail-arrow{color:#fff}
+html[data-theme="noir"] .rail-arrow.r{background:linear-gradient(90deg,rgba(0,0,0,0),#000 55%)}
+html[data-theme="noir"] .rail-arrow.l{background:linear-gradient(270deg,rgba(0,0,0,0),#000 55%)}
+
+/* ——— giriş: tam ekran, ortalanmış, fotoğraf derin karanlıkta ——— */
+html[data-theme="noir"] .hero{align-items:center;text-align:center;padding:120px 0 120px}
+html[data-theme="noir"] .hero-bg{left:0!important}
+html[data-theme="noir"] .hero::after{background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(0,0,0,.55) 0%,rgba(0,0,0,.82) 60%,#000 100%)!important}
+html[data-theme="noir"] .hero::before{height:120px;background:linear-gradient(180deg,#000,rgba(0,0,0,0))}
+html[data-theme="noir"] .hero .wrap{padding-right:0!important;display:flex;flex-direction:column;align-items:center}
+html[data-theme="noir"] .hero .wrap>*{max-width:820px!important}
+html[data-theme="noir"] .hero .eyebrow{font-size:1rem}
+html[data-theme="noir"] .hero h1{font-size:clamp(1.9rem,5vw,4rem)!important;line-height:1.12;margin:.9rem 0 1.2rem}
+html[data-theme="noir"] .hero h1 small{font-family:var(--sans);font-size:clamp(.95rem,1.6vw,1.15rem);letter-spacing:.02em;color:var(--mute);opacity:1;margin-bottom:1rem;font-weight:500}
+html[data-theme="noir"] .hero h1 em{color:#fff;background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--lamp) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="noir"] .hero p.lead{color:var(--mute);margin-left:auto;margin-right:auto;max-width:52ch!important}
+html[data-theme="noir"] .hero-actions{justify-content:center}
+html[data-theme="noir"] .hero .open-badge{margin:0 auto 1.3rem;border-radius:999px;background:rgba(255,255,255,.04)}
+html[data-theme="noir"] .again{margin-left:auto;margin-right:auto}
+html[data-theme="noir"] .again a{border-radius:3px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+html[data-theme="noir"] .again a b,html[data-theme="noir"] .again a svg,html[data-theme="noir"] .again a .arr{color:#fff}
+html[data-theme="noir"] .closed-note{color:var(--lamp);margin-left:auto;margin-right:auto}
+html[data-theme="noir"] .hero-meta{justify-content:center;border-top-color:var(--line);max-width:720px!important;width:100%}
+html[data-theme="noir"] .hero-meta b{font-family:var(--head);font-size:1.35rem;font-weight:400}
+html[data-theme="noir"] .hero-meta b .stars,html[data-theme="noir"] .stars{color:#fff}
+html[data-theme="noir"] .glow{display:none}
+html[data-theme="noir"] .kb img,html[data-theme="noir"] .kb video{filter:grayscale(.35) contrast(1.05)}
+html[data-theme="noir"] .slide-ctrl{right:50%;transform:translateX(50%);bottom:26px;color:var(--mute)}
+html[data-theme="noir"] .slide-ctrl b{color:#fff}
+html[data-theme="noir"] .slide-ctrl button{border-radius:3px;background:transparent}
+html[data-theme="noir"] .slide-ctrl button:hover{background:#fff;color:#000;border-color:#fff}
+@media(max-width:899px){
+  html[data-theme="noir"] .slide-ctrl{top:auto;bottom:18px}
+  html[data-theme="noir"] .hero{padding:150px 0 90px}
+}
+/* tabela yanma efekti: noir'da beyaz ışık */
+@media(prefers-reduced-motion:no-preference){
+  html[data-theme="noir"] .neon{animation:noir-in 1.2s ease .2s both}
+  html[data-theme="noir"] .hero h1 em.neon{animation:noir-in 1.4s ease .5s both}
+}
+@keyframes noir-in{from{opacity:0;filter:blur(10px);letter-spacing:.25em}to{opacity:1;filter:none}}
+
+/* ince ışıltılı ızgara (giriş ve adımlar) */
+html[data-theme="noir"] .hero .wrap::before,html[data-theme="noir"] .steps::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,#000 0%,transparent 75%)}
+html[data-theme="noir"] .hero .wrap::before{inset:-20vh -10vw;z-index:-1}
+
+/* değer şeridi: siyah, ince çizgili, gri */
+html[data-theme="noir"] .strip{background:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mute)}
+html[data-theme="noir"] .strip .track{font-family:var(--head);font-size:.8rem;letter-spacing:.14em;text-transform:none}
+html[data-theme="noir"] .strip .track span::after{color:var(--lamp);content:"·"}
+
+/* bölüm başlıkları ortalanmış */
+html[data-theme="noir"] .services-head,html[data-theme="noir"] .steps-head,html[data-theme="noir"] .gallery .wrap>.reveal:first-child,html[data-theme="noir"] .reviews .wrap>.reveal:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
+html[data-theme="noir"] .services-head>div{display:flex;flex-direction:column;align-items:center}
+html[data-theme="noir"] .services-head p{text-align:center;margin:0 auto}
+html[data-theme="noir"] .steps-head h2{margin-left:auto;margin-right:auto}
+
+/* hizmetler: krem yerine siyah */
+html[data-theme="noir"] .services{background:#000;color:#fff}
+html[data-theme="noir"] .services .eyebrow{color:var(--mute)}
+html[data-theme="noir"] .services h2 em{color:var(--mute)}
+html[data-theme="noir"] .services-head p{color:var(--mute)}
+html[data-theme="noir"] .price{border-bottom-color:var(--line)}
+html[data-theme="noir"] .price h3{font-size:1rem;letter-spacing:.02em}
+html[data-theme="noir"] .price .tl{font-family:var(--head);font-weight:400;font-size:1.1rem}
+html[data-theme="noir"] .price small{color:var(--mute)}
+html[data-theme="noir"] .price small i{color:#fff}
+html[data-theme="noir"] a.price:not(.featured):hover{background:rgba(255,255,255,.04)}
+html[data-theme="noir"] .price .book{color:var(--lamp)}
+html[data-theme="noir"] .price.featured{background:linear-gradient(135deg,rgba(255,82,104,.16),rgba(255,82,104,.03));box-shadow:inset 0 0 0 1px rgba(255,82,104,.45);border-radius:3px}
+html[data-theme="noir"] .price.featured small i{color:var(--lamp)}
+html[data-theme="noir"] .price .tag{background:var(--lamp);border-radius:2px}
+html[data-theme="noir"] .note{color:var(--mute)}
+html[data-theme="noir"] .p-date{color:#fff}
+html[data-theme="noir"] .p-card-link{color:#fff}
+html[data-theme="noir"] .services :focus-visible{outline-color:#fff}
+
+/* hakkımızda */
+html[data-theme="noir"] .about{background:var(--night-2)}
+html[data-theme="noir"] .about-img::before{border:1px solid rgba(255,255,255,.25)}
+html[data-theme="noir"] .about-img img{border-radius:3px;filter:grayscale(.2)}
+html[data-theme="noir"] .about-img .badge{background:#fff;color:#000;border-radius:3px}
+html[data-theme="noir"] .about-img .badge b{font-family:var(--head);font-weight:400;font-size:1.5rem}
+html[data-theme="noir"] .about blockquote{font-family:var(--head);text-transform:none;font-size:1.05rem;line-height:1.55;border-left-color:var(--lamp);color:#fff}
+html[data-theme="noir"] .features li::before{background:var(--lamp);border-radius:50%;width:6px;height:6px}
+
+/* adımlar */
+html[data-theme="noir"] .steps{background:#000;position:relative}
+html[data-theme="noir"] .steps-list li{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));border-color:var(--line);border-radius:3px}
+html[data-theme="noir"] .st-n{font-family:var(--head);-webkit-text-stroke:0;color:var(--lamp);font-size:1rem;letter-spacing:.2em}
+html[data-theme="noir"] .steps-list h3{font-size:1.05rem}
+html[data-theme="noir"] .steps-list li::after{background:var(--lamp);height:1px}
+
+/* galeri */
+html[data-theme="noir"] .gallery{background:#000}
+html[data-theme="noir"] .m-item{border-radius:3px}
+html[data-theme="noir"] .m-item img{filter:grayscale(.25)}
+html[data-theme="noir"] .m-item:hover img{filter:none}
+html[data-theme="noir"] .m-zoom{background:#fff;color:#000;border-radius:3px}
+
+/* yorumlar */
+html[data-theme="noir"] .reviews{background:var(--night-2)}
+html[data-theme="noir"] .r-top{justify-content:center}
+html[data-theme="noir"] .score{font-family:var(--head);font-weight:400;color:#fff!important;font-size:3.6rem}
+html[data-theme="noir"] .review{background:rgba(255,255,255,.03);border:1px solid var(--line);border-top:1px solid var(--lamp);border-radius:3px}
+html[data-theme="noir"] .review p{color:#e6e7ea}
+html[data-theme="noir"] .r-actions{justify-content:center}
+html[data-theme="noir"] .r-hint{text-align:center;margin-left:auto;margin-right:auto}
+html[data-theme="noir"] .r-link{color:#fff}
+
+/* makas çizgisi */
+html[data-theme="noir"] .scissor-line.dark,html[data-theme="noir"] .scissor-line.light{background:#000;color:rgba(255,255,255,.55)}
+html[data-theme="noir"] .scissor-line .sl-cut{background:#000}
+
+/* iletişim */
+html[data-theme="noir"] .contact{background:#000}
+html[data-theme="noir"] .c-block h3{color:var(--mute);font-family:var(--sans);letter-spacing:.06em;text-transform:none;font-size:.85rem}
+html[data-theme="noir"] .c-block .big{font-family:var(--head);font-size:1.7rem}
+html[data-theme="noir"] .hours tr.today td{color:#fff}
+html[data-theme="noir"] .dir-link{color:#fff}
+html[data-theme="noir"] .map-ph{background-color:#060607;border-radius:3px}
+html[data-theme="noir"] .map-pin{color:var(--lamp)}
+html[data-theme="noir"] .map-ph b{font-family:var(--head);font-weight:400;text-transform:none;font-size:1rem}
+html[data-theme="noir"] .map{border-radius:3px;filter:grayscale(1) invert(.92) contrast(.9)}
+
+/* duyuru, rozet, bildirim */
+html[data-theme="noir"] .announce{background:#fff;color:#000}
+html[data-theme="noir"] .announce-x{color:#000}
+html[data-theme="noir"] .open-badge.is-open i,html[data-theme="noir"] .open-badge.is-open i::after{background:#3ddc84}
+html[data-theme="noir"] .wa-nudge{background:#fff;border-radius:3px}
+html[data-theme="noir"] .wa-nudge::after{border-left-color:#fff}
+html[data-theme="noir"] .toast{background:#fff;border-radius:3px}
+
+/* altbilgi */
+html[data-theme="noir"] footer{background:#000;border-top:1px solid var(--line)}
+html[data-theme="noir"] .f-logo{font-family:var(--head);font-weight:400;font-size:1.1rem;letter-spacing:.12em}
+html[data-theme="noir"] .f-grid h3{color:var(--mute);letter-spacing:.06em;text-transform:none;font-size:.85rem}
+
+/* 404 */
+html[data-theme="noir"] .nf{text-align:center}
+html[data-theme="noir"] .nf .wrap{display:flex;flex-direction:column;align-items:center}
+html[data-theme="noir"] .nf .lead{margin-left:auto;margin-right:auto}
+html[data-theme="noir"] .nf .hero-actions,html[data-theme="noir"] .nf-links{justify-content:center}
+html[data-theme="noir"] .nf-links a{color:#fff}
+@media(max-width:860px){
+  html[data-theme="noir"] .logo b{font-size:.85rem;letter-spacing:.08em}
+  html[data-theme="noir"] .logo span{letter-spacing:.16em;font-size:.6rem;white-space:nowrap}
+  html[data-preview="1"] .theme-switch{bottom:auto;top:132px;left:auto;right:8px;font-size:10px}
+  html[data-preview="1"] .theme-switch span{display:none}
+}
+html[data-theme="noir"] .price .tag{background:#fff;color:#000}

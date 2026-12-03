@@ -2,6 +2,8 @@
 import '@fontsource/oswald/500.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
+import '@fontsource/michroma/400.css';
+import '../styles/noir.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/img/hero.jpg';
@@ -53,9 +55,18 @@ const isHome = Astro.url.pathname === homePath || Astro.url.pathname === homePat
 const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
 ---
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={lang} data-theme={site.theme}>
 <head>
   <meta charset="UTF-8">
+  <script is:inline define:vars={{ def: site.theme }}>
+    (function () {
+      var t = def, q = new URLSearchParams(location.search).get('tema');
+      try { if (q === 'noir' || q === 'gece') sessionStorage.setItem('sy:tema', q); t = sessionStorage.getItem('sy:tema') || t; } catch (e) { if (q) t = q; }
+      document.documentElement.dataset.theme = t;
+      if (q || (function(){ try { return sessionStorage.getItem('sy:tema'); } catch (e) { return null; } })()) document.documentElement.dataset.preview = '1';
+      if (t === 'noir') { try { if (!sessionStorage.getItem('sy:loaded')) document.documentElement.classList.add('preloading'); } catch (e) {} }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
@@ -63,7 +74,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
   <link rel="alternate" hreflang="tr" href={trUrl}>
   <link rel="alternate" hreflang="en" href={enUrl}>
   <link rel="alternate" hreflang="x-default" href={trUrl}>
-  <meta name="theme-color" content="#0f1420">
+  <meta name="theme-color" content={site.theme === 'noir' ? '#000000' : '#0f1420'}>
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
   <link rel="icon" href={`${base}/icons/icon-192.png`} type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`}>
@@ -82,6 +93,16 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
   {site.goatcounter && <script data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
 </head>
 <body data-base={base} data-copied={L.copied} data-share-text={L.shareText}>
+  <div class="preloader" aria-hidden="true">
+    <p class="pl-text">{(lang === 'en' ? "Your next cut is loading." : "Bir sonraki kesiminiz yükleniyor.").split('').map((c, i) => <span style={`--d:${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</p>
+    <div class="pl-bar"><i></i></div>
+    <b class="pl-num">0%</b>
+  </div>
+  <aside class="theme-switch" aria-label={lang === 'en' ? 'Design preview' : 'Tasarım önizleme'}>
+    <span>{lang === 'en' ? 'Theme' : 'Tema'}</span>
+    <button type="button" data-set-theme="gece">Gece vitrini</button>
+    <button type="button" data-set-theme="noir">Noir</button>
+  </aside>
   <a class="skip" href={isHome ? `#${firstSection}` : '#main'}>{L.skip}</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>

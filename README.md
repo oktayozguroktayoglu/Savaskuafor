@@ -27,3 +27,9 @@ Repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçilmeli.
 - **Duyuru bandı:** `announcement: { tr: 'Bayramın 1. günü kapalıyız', en: '...', until: '2027-03-21' }` — tarih geçince kendiliğinden kalkar (yeniden derleme gerekir; her push derler).
 - **Tıklama sayacı:** goatcounter.com'da ücretsiz hesap açın, `goatcounter: 'kodunuz'` yazın. Ara, WhatsApp, yol tarifi, rehber, paylaş ve hizmet tıklamaları ayrı ayrı sayılır.
 - **İngilizce sayfa:** `/en/` — hizmet adları `servicesEn` listesinde; fiyat ve süreler Türkçe listeden gelir.
+
+## Temalar
+- **Gece vitrini** (varsayılan): lacivert, lamba sarısı, halı kırmızısı.
+- **Noir** (airrived.ai esinli): siyah, beyaz, gri, mercan vurgu; Michroma başlıklar, ortalanmış bölümler, açılış ekranı.
+- Önizleme: adresin sonuna `?tema=noir` ya da `?tema=gece`. Önizlemede sol altta tema düğmesi çıkar.
+- Varsayılanı değiştirmek: `src/data/site.ts` → `theme: 'noir'`.
