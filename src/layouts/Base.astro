@@ -100,6 +100,17 @@ const crumbSchema = crumbs.length ? {
       if (t === 'noir') { try { if (!sessionStorage.getItem('sy:loaded')) document.documentElement.classList.add('preloading'); } catch (e) {} }
     })();
   </script>
+  <script is:inline>
+    // Yazı boyutu ve kontrast tercihi (bu cihazda, localStorage). Sayfa çizilmeden uygulanır.
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      try {
+        var f = localStorage.getItem('sy:fs'), h = localStorage.getItem('sy:hc');
+        if (f === '1' || f === '2') d.classList.add('fs-' + f);
+        if (h === '1' || (h === null && matchMedia('(prefers-contrast: more)').matches)) d.classList.add('hc');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
@@ -167,6 +178,18 @@ const crumbSchema = crumbs.length ? {
         {navItems.map((n) => <li><a href={n.href} data-section={n.id} class={n.active ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
       <div class="nav-right">
+        <div class="a11y">
+          <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label={L.a11y.open} title={L.a11y.title}><span aria-hidden="true">Aa</span></button>
+          <div id="a11y-panel" class="a11y-panel" role="group" aria-labelledby="a11y-h" hidden>
+            <p id="a11y-h" class="a11y-h">{L.a11y.title}</p>
+            <p id="a11y-fs" class="a11y-l">{L.a11y.size}</p>
+            <div class="a11y-row" role="group" aria-labelledby="a11y-fs">
+              {L.a11y.sizes.map((label, i) => <button type="button" data-fs={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={label}><span aria-hidden="true" style={`font-size:${[14, 17, 20][i]}px`}>{['A', 'A+', 'A++'][i]}</span></button>)}
+            </div>
+            <button type="button" class="a11y-hc" data-hc aria-pressed="false"><span class="a11y-sw" aria-hidden="true"></span>{L.a11y.contrast}</button>
+            <p class="a11y-n">{L.a11y.note}</p>
+          </div>
+        </div>
         <a class="lang-switch" href={otherHref} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
         <a class="btn btn-brass nav-call" href={telLink} data-cta="tel"><svg><use href="#i-phone"/></svg><span class="lbl">{L.call}</span></a>
       </div>
@@ -192,6 +215,7 @@ const crumbSchema = crumbs.length ? {
         <h3>{L.menu}</h3>
         <ul>
           {navItems.map((n) => <li><a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
+          <li><a href={base + L.styles.href} aria-current={relPath === L.styles.href ? 'page' : undefined}>{L.styles.label}</a></li>
           {L.howTo && <li><a href={sec('nasil')}>{L.howTo}</a></li>}
           {L.faq && <li><a href={`${base}${L.faqHref}`}>{L.faq}</a></li>}
           <li><a href={`${base}/fiyat-listesi/`} hreflang={lang === 'en' ? 'tr' : undefined}>{L.priceList}</a></li>

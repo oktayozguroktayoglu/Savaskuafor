@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Services from '../../../components/Services.astro';
 import Faq from '../../../components/Faq.astro';
+import Reminder from '../../../components/Reminder.astro';
 import TipsList from '../../../components/TipsList.astro';
 import { faqsEn } from '../../../data/faq';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -19,5 +20,6 @@ const items = faqsEn(base).filter((f) => ['booking', 'prices', 'kids', 'groom'].
   <PageHead lang="en" crumb="Services and prices" eyebrow="Merdivenköy · Kadıköy" lead="Every service with its price and approximate time. Tap a service, pick a day and time, and your WhatsApp booking message is ready to send.">Services <em>and prices</em></PageHead>
   <Services lang="en" onHome={false} />
   <Faq lang="en" items={items} title="Booking and prices" more={{ href: `${base}/en/contact/#faq`, label: 'All questions and the address →' }} />
+  <Reminder lang="en" />
   <TipsList lang="en" limit={3} more />
 </Base>

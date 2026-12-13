@@ -513,3 +513,133 @@ if (bk && typeof bk.showModal === 'function') {
   bk.addEventListener('click', (e) => { if (e.target === bk) bk.close(); });
   [go, skip].forEach((l) => l.addEventListener('click', () => setTimeout(() => bk.close(), 50)));
 }
+
+// ——— Görünüm: yazı boyutu ve yüksek kontrast (tercih bu cihazda, localStorage) ———
+(() => {
+  const root = document.documentElement;
+  const btn = document.querySelector<HTMLButtonElement>('.a11y-btn');
+  const panel = document.getElementById('a11y-panel');
+  if (!btn || !panel) return;
+  const sizeBtns = [...panel.querySelectorAll<HTMLButtonElement>('[data-fs]')];
+  const hcBtn = panel.querySelector<HTMLButtonElement>('[data-hc]');
+  const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
+  const sync = () => {
+    const fs = root.classList.contains('fs-2') ? '2' : root.classList.contains('fs-1') ? '1' : '0';
+    sizeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === fs)));
+    hcBtn?.setAttribute('aria-pressed', String(root.classList.contains('hc')));
+    btn.classList.toggle('on', fs !== '0' || root.classList.contains('hc'));
+  };
+  sync();
+  const open = (v: boolean, focusBtn = false) => {
+    // Dar ekranda panel ekrana sabitlenir; düğmenin hemen altında açılır.
+    panel.style.top = v && matchMedia('(max-width: 860px)').matches ? `${Math.round(btn.getBoundingClientRect().bottom + 8)}px` : '';
+    panel.hidden = !v;
+    btn.setAttribute('aria-expanded', String(v));
+    if (v) (sizeBtns.find((b) => b.getAttribute('aria-pressed') === 'true') ?? sizeBtns[0])?.focus();
+    else if (focusBtn) btn.focus();
+  };
+  btn.addEventListener('click', () => open(panel.hidden));
+  sizeBtns.forEach((b) => b.addEventListener('click', () => {
+    root.classList.remove('fs-1', 'fs-2');
+    if (b.dataset.fs !== '0') root.classList.add('fs-' + b.dataset.fs);
+    save('sy:fs', b.dataset.fs!);
+    sync();
+  }));
+  hcBtn?.addEventListener('click', () => {
+    const on = !root.classList.contains('hc');
+    root.classList.toggle('hc', on);
+    save('sy:hc', on ? '1' : '0');
+    sync();
+  });
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); open(false, true); } });
+  btn.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false, true); });
+  document.addEventListener('click', (e) => {
+    if (!panel.hidden && !(e.target as Element).closest('.a11y')) open(false);
+  });
+  // Klavyeyle panelden çıkınca kapanır
+  panel.addEventListener('focusout', (e) => {
+    const to = e.relatedTarget as Node | null;
+    if (to && !panel.contains(to) && to !== btn) open(false);
+  });
+})();
+
+// ——— Takvim hatırlatıcısı: .ics dosyası ve Google Takvim bağlantısı (sunucu yok) ———
+document.querySelectorAll<HTMLElement>('[data-remind]').forEach((box) => {
+  const en = box.dataset.lang === 'en';
+  const title = box.dataset.title || '';
+  const details = box.dataset.details || '';
+  const location = box.dataset.location || '';
+  const dateOut = box.querySelector<HTMLElement>('[data-remind-date]');
+  const gLink = box.querySelector<HTMLAnchorElement>('[data-remind-g]');
+  const radios = [...box.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+  const ymd = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const target = () => {
+    const w = Number(radios.find((r) => r.checked)?.value || 4);
+    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + w * 7);
+    return d;
+  };
+  const update = () => {
+    const d = target();
+    const next = new Date(d); next.setDate(d.getDate() + 1);
+    if (dateOut) dateOut.textContent = d.toLocaleDateString(en ? 'en-GB' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    if (gLink) {
+      const q = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${ymd(d)}/${ymd(next)}`, details, location });
+      gLink.href = `https://calendar.google.com/calendar/render?${q.toString()}`;
+    }
+  };
+  radios.forEach((r) => r.addEventListener('change', update));
+  update();
+  box.hidden = false;
+  const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  // 75 bayttan uzun satırlar katlanır (RFC 5545); çok baytlı harfler bölünmesin diye karakter karakter sayılır.
+  const fold = (line: string) => {
+    const enc = new TextEncoder();
+    const out: string[] = []; let cur = ''; let bytes = 0;
+    for (const ch of line) {
+      const b = enc.encode(ch).length;
+      if (bytes + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; bytes = 0; }
+      cur += ch; bytes += b;
+    }
+    out.push(cur);
+    return out.join('\r\n ');
+  };
+  box.querySelector('[data-remind-ics]')?.addEventListener('click', () => {
+    const d = target();
+    const next = new Date(d); next.setDate(d.getDate() + 1);
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Savas Yel//Hatirlatici//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@savasyel`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${ymd(d)}`,
+      `DTEND;VALUE=DATE:${ymd(next)}`,
+      `SUMMARY:${esc(title)}`,
+      `DESCRIPTION:${esc(details)}`,
+      `LOCATION:${esc(location)}`,
+      'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, 'TRIGGER:PT10H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR',
+    ];
+    const blob = new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = en ? 'savas-yel-reminder.ics' : 'savas-yel-hatirlatma.ics';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  });
+});
+
+// ——— Kesim stilleri süzgeci ———
+(() => {
+  const bar = document.querySelector<HTMLElement>('[data-st-filter]');
+  if (!bar) return;
+  const cards = [...document.querySelectorAll<HTMLElement>('.st-card')];
+  const btns = [...bar.querySelectorAll<HTMLButtonElement>('[data-f]')];
+  bar.hidden = false;
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.kind !== f; });
+  }));
+})();

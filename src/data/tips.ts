@@ -11,6 +11,8 @@ export type Tip = {
   lead: string;
   minutes: number; // okuma süresi
   service?: string; // ilgili hizmet (site.ts services içindeki Türkçe ad)
+  reminder?: 'sac' | 'sakal'; // yazı sonunda takvim hatırlatıcısı (Reminder.astro)
+  seeAlso?: { label: string; path: string }; // yazının altında site içi bağlantı (path base'siz)
   sections: TipSection[];
 };
 
@@ -19,6 +21,7 @@ export const tipsPublished = '2026-12-13';
 export const tips: Tip[] = [
   {
     slug: 'sakal-bakimi',
+    reminder: 'sakal',
     title: 'Evde sakal bakımı: günlük rutin',
     seoTitle: 'Evde Sakal Bakımı: Günlük Rutin ve İpuçları',
     description: 'Sakal nasıl yıkanır, nasıl nemlendirilir, şekli nasıl korunur? Evde uygulanabilecek kısa sakal bakımı rutini ve berbere gitme zamanı.',
@@ -59,6 +62,7 @@ export const tips: Tip[] = [
   },
   {
     slug: 'yuz-sekline-gore-sac-kesimi',
+    seeAlso: { label: 'Kesim stillerine göz atın →', path: '/stiller/' },
     title: 'Yüz şekline göre erkek saç kesimi',
     seoTitle: 'Yüz Şekline Göre Erkek Saç Kesimi Nasıl Seçilir?',
     description: 'Yuvarlak, kare, uzun ya da oval yüz: yüz şeklinizi nasıl anlarsınız ve hangi kesimler dengeli durur? Kuaföre giderken işe yarayan kısa rehber.',
@@ -100,6 +104,7 @@ export const tips: Tip[] = [
   },
   {
     slug: 'sac-kesimi-ne-siklikla',
+    reminder: 'sac',
     title: 'Saç kesimi ne sıklıkla yaptırılmalı?',
     seoTitle: 'Erkek Saç Kesimi Ne Sıklıkla Yaptırılmalı?',
     description: 'Kısa, orta ve uzun erkek saçında kesim aralığı ne olmalı? Sakal düzeltme sıklığı ve kesimler arasında formu korumanın yolları.',
@@ -223,6 +228,7 @@ export const tips: Tip[] = [
 export const tipsEn: Tip[] = [
   {
     slug: 'beard-care',
+    reminder: 'sakal',
     title: 'Beard care at home: a daily routine',
     seoTitle: 'Beard Care at Home: A Simple Daily Routine',
     description: 'How to wash, moisturise and keep the shape of your beard at home, and when it is time to see the barber again.',
@@ -263,6 +269,7 @@ export const tipsEn: Tip[] = [
   },
   {
     slug: 'haircut-for-face-shape',
+    seeAlso: { label: 'Browse haircut styles →', path: '/en/styles/' },
     title: "Men's haircuts for your face shape",
     seoTitle: "How to Choose a Men's Haircut for Your Face Shape",
     description: 'Round, square, long or oval: how to tell your face shape and which cuts look balanced. A short guide to take to the barber.',
@@ -304,6 +311,7 @@ export const tipsEn: Tip[] = [
   },
   {
     slug: 'how-often-haircut',
+    reminder: 'sac',
     title: 'How often should you get a haircut?',
     seoTitle: "How Often Should Men Get a Haircut?",
     description: "How often to cut short, medium and long men's hair, how often to tidy a beard, and how to keep a cut looking sharp between visits.",

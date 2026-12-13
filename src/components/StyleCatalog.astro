@@ -1,0 +1,78 @@
+---
+// Kesim stilleri kataloğu: süzgeç (Tümü / Saç / Sakal) + stil kartları. Veriler styles.ts'den.
+// Her kartta uzunluk çubukları, tazeleme aralığı, ürün ihtiyacı, kuaföre nasıl tarif edileceği,
+// ilgili hizmet (fiyatı site.ts'den) ve "Bu stille randevu iste" WhatsApp düğmesi var. Stil başına fiyat yazılmaz.
+// Fotoğraf yalnız src/assets/img/stiller/<slug>.(jpg|webp) varsa görünür, "örnek görsel" etiketi ve kaynak satırıyla.
+import { Image } from 'astro:assets';
+import { site, services, servicesEn } from '../data/site';
+import { styles, stylesEn, barLabels } from '../data/styles';
+import type { Lang } from '../data/i18n';
+interface Props { lang?: Lang }
+const { lang = 'tr' } = Astro.props;
+const en = lang === 'en';
+const list = en ? stylesEn : styles;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/img/stiller/*.{jpg,jpeg,webp,png}', { eager: true });
+const photoFor = (slug: string) => Object.entries(photos).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === slug)?.[1].default;
+const svcName = (tr: string) => {
+  const i = services.findIndex((s) => s.name === tr);
+  return en ? servicesEn[i]?.name ?? tr : tr;
+};
+const svcPrice = (tr: string) => services.find((s) => s.name === tr)?.price ?? '';
+const svcPage = `${base}${en ? '/en/services/' : '/hizmetler/'}`;
+const wa = (name: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(en
+  ? `Hello, I'd like to book an appointment. The style I have in mind: ${name}.\nDay/time: `
+  : `Merhaba Savaş Bey, randevu almak istiyorum. Aklımdaki stil: ${name}.\nGün/saat: `)}`;
+const lvl = en ? ['Shaved', 'Very short', 'Short', 'Medium', 'Long', 'Very long'] : ['Tıraşlı', 'Çok kısa', 'Kısa', 'Orta', 'Uzun', 'Çok uzun'];
+---
+<section class="styles-cat">
+  <div class="wrap">
+    <div class="st-filter" role="group" aria-label={en ? 'Show styles' : 'Stilleri göster'} hidden data-st-filter>
+      <button type="button" data-f="all" aria-pressed="true">{en ? 'All' : 'Tümü'}</button>
+      <button type="button" data-f="sac" aria-pressed="false">{en ? 'Hair' : 'Saç'}</button>
+      <button type="button" data-f="sakal" aria-pressed="false">{en ? 'Beard' : 'Sakal'}</button>
+    </div>
+    <ul class="st-grid">
+      {list.map((s) => {
+        const img = photoFor(s.slug);
+        const labels = barLabels[lang][s.kind];
+        return (
+          <li class="st-card" id={s.slug} data-kind={s.kind}>
+            {img && (
+              <figure class="st-photo">
+                <Image src={img} alt={en ? `Example image: ${s.name}` : `Örnek görsel: ${s.name}`} width={640} loading="lazy" />
+                <figcaption><span class="st-ex">{en ? 'Example image' : 'Örnek görsel'}</span>{s.photo && <a href={s.photo.url} target="_blank" rel="noopener">{s.photo.credit} · {s.photo.license}</a>}</figcaption>
+              </figure>
+            )}
+            <div class="st-head">
+              <span class="st-kind">{s.kind === 'sac' ? (en ? 'Hair' : 'Saç') : (en ? 'Beard' : 'Sakal')}</span>
+              <h2>{s.name}</h2>
+              {s.aka && <span class="st-aka">{s.aka}</span>}
+            </div>
+            <p class="st-desc">{s.desc}</p>
+            <dl class="st-bars" aria-label={en ? 'Length' : 'Uzunluk'}>
+              {labels.map((l, i) => (
+                <div>
+                  <dt>{l}</dt>
+                  <dd><span class="st-bar" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class={n <= s.bars[i] ? 'on' : undefined}></i>)}</span><span class="sr-only">{lvl[s.bars[i]]}</span></dd>
+                </div>
+              ))}
+            </dl>
+            <dl class="st-meta">
+              <div><dt>{en ? 'Refresh' : 'Tazeleme'}</dt><dd>{en ? `usually ${s.refresh}` : `genelde ${s.refresh}`}</dd></div>
+              <div><dt>{en ? 'Styling' : 'Şekillendirme'}</dt><dd>{s.product}</dd></div>
+            </dl>
+            <p class="st-ask"><b>{en ? 'How to ask:' : 'Kuaföre nasıl söylenir:'}</b> {s.ask}</p>
+            <div class="st-actions">
+              <a class="btn btn-wa" href={wa(s.name)} target="_blank" rel="noopener" data-cta="wa" data-track={en ? 'style-book' : 'stil-randevu'}><svg><use href="#i-wa"/></svg><span class="lbl">{en ? 'Ask for this style' : 'Bu stille randevu iste'}</span></a>
+              <a class="st-svc" href={svcPage}>{svcName(s.service)} · {svcPrice(s.service)} →</a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="st-disclaimer">{en
+      ? 'These descriptions are general information about common men\'s styles, not a list of the shop\'s own work. Prices are per service, not per style. You can ask whether a style suits your hair when you book.'
+      : 'Bu açıklamalar yaygın erkek stilleri hakkında genel bilgidir, salonun kendi çalışmalarının listesi değildir. Fiyat stile göre değil hizmete göredir. Bir stilin saçınıza uyup uymayacağını randevu alırken sorabilirsiniz.'}</p>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 // Arayüz metinleri (Türkçe / İngilizce). İçerik verisi site.ts'de.
 import { tipPairs } from './tips';
+import { stylePairs } from './styles';
 export type Lang = 'tr' | 'en';
 
 // Türkçe sayfa ↔ İngilizce karşılığı (dil düğmesi, hreflang ve site haritası için). Yeni sayfa çifti eklenince buraya yazın.
@@ -10,6 +11,7 @@ export const pagePairs: [tr: string, en: string][] = [
   ['/galeri/', '/en/gallery/'],
   ['/iletisim/', '/en/contact/'],
   ...tipPairs, // bakım ipuçları dizini ve yazıları (tips.ts)
+  ...stylePairs, // kesim stilleri kataloğu (styles.ts)
 ];
 
 export const t = {
@@ -56,6 +58,8 @@ export const t = {
     home: 'Ana sayfa',
     crumbs: 'Sayfa yolu',
     directions: 'Yol tarifi al',
+    styles: { href: '/stiller/', label: 'Kesim stilleri' },
+    a11y: { open: 'Görünüm: yazı boyutu ve kontrast', title: 'Görünüm', size: 'Yazı boyutu', sizes: ['Normal', 'Büyük', 'Daha büyük'], contrast: 'Yüksek kontrast', note: 'Tercihiniz yalnız bu cihazda saklanır.' },
   },
   en: {
     skip: 'Skip to content',
@@ -98,5 +102,7 @@ export const t = {
     home: 'Home',
     crumbs: 'Breadcrumb',
     directions: 'Get directions',
+    styles: { href: '/en/styles/', label: 'Haircut styles' },
+    a11y: { open: 'Display: text size and contrast', title: 'Display', size: 'Text size', sizes: ['Normal', 'Large', 'Larger'], contrast: 'High contrast', note: 'Your choice is saved on this device only.' },
   },
 } as const;

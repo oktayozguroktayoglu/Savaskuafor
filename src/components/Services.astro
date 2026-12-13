@@ -56,8 +56,8 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(en
     </div>
     <div class="svc-foot">
       {en
-        ? <p class="note"><b class="p-date">Prices as of {pricesUpdated.en}.</b> Prices are indicative; call or message for current prices. <a href={`${base}/fiyat-listesi/`} hreflang="tr" data-track="fiyat-karti">Printable price list (Turkish) →</a> <a href={howHref}>How your visit goes →</a></p>
-        : <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a> <a href={howHref}>Randevunuz nasıl geçer →</a></p>}
+        ? <p class="note"><b class="p-date">Prices as of {pricesUpdated.en}.</b> Prices are indicative; call or message for current prices. <a href={`${base}/fiyat-listesi/`} hreflang="tr" data-track="fiyat-karti">Printable price list (Turkish) →</a> <a href={howHref}>How your visit goes →</a> <a href={`${base}/en/styles/`}>Haircut styles →</a></p>
+        : <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a> <a href={howHref}>Randevunuz nasıl geçer →</a> <a href={`${base}/stiller/`}>Kesim stilleri →</a></p>}
       <a class="btn btn-wa" href={waAsk} target="_blank" rel="noopener" data-track={en ? 'ask-price' : 'fiyat-sor'}><svg><use href="#i-wa"/></svg>{en ? 'Ask on WhatsApp' : "WhatsApp'tan sorun"}</a>
     </div>
   </div>

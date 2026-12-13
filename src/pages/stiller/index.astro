@@ -1,0 +1,32 @@
+---
+// Kesim stilleri kataloğu (/stiller/). İçerik styles.ts'den; genel bilgi, stil başına fiyat yok.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import StyleCatalog from '../../components/StyleCatalog.astro';
+import Reminder from '../../components/Reminder.astro';
+import { site } from '../../data/site';
+import { styles } from '../../data/styles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = new URL(`${base}/stiller/`, Astro.site).toString();
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Erkek saç ve sakal stilleri | ${site.name}`,
+  itemListElement: styles.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${pageUrl}#${s.slug}` })),
+};
+---
+<Base
+  title="Erkek Saç ve Sakal Stilleri: Fade, Taper, Undercut | Savaş Yel"
+  description="Fade, taper, crew cut, undercut, quiff, kirli sakal ve daha fazlası: her stilin kısaca ne olduğu, ne sıklıkla tazelendiği ve kuaföre nasıl tarif edileceği."
+  crumbs={[{ name: 'Kesim stilleri', path: `${base}/stiller/` }]}
+  schema={[listSchema]}
+>
+  <PageHead crumb="Kesim stilleri" eyebrow="Saç ve sakal" lead="Yaygın erkek saç ve sakal stillerinin kısa tanımları. Beğendiğiniz stili seçip WhatsApp'tan randevu isteyebilir, kuaföre nasıl tarif edeceğinizi buradan öğrenebilirsiniz.">Kesim <em>stilleri</em></PageHead>
+  <StyleCatalog />
+  <Reminder />
+  <section class="page-next">
+    <div class="wrap">
+      <p class="c-more"><a href={`${base}/ipuclari/yuz-sekline-gore-sac-kesimi/`}>Yüz şekline göre kesim →</a><a href={`${base}/hizmetler/`}>Hizmetler ve fiyatlar →</a><a href={`${base}/ipuclari/`}>Bakım ipuçları →</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+// /stiller/ sayfasının İngilizcesi. İçerik styles.ts'deki stylesEn listesinden.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StyleCatalog from '../../../components/StyleCatalog.astro';
+import Reminder from '../../../components/Reminder.astro';
+import { site } from '../../../data/site';
+import { stylesEn } from '../../../data/styles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = new URL(`${base}/en/styles/`, Astro.site).toString();
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Men's hair and beard styles | ${site.name}`,
+  itemListElement: stylesEn.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${pageUrl}#${s.slug}` })),
+};
+---
+<Base
+  lang="en"
+  title="Men's Hair and Beard Styles: Fade, Taper, Undercut | Savaş Yel"
+  description="Fade, taper, crew cut, undercut, quiff, stubble and more: what each style is, how often it needs a refresh and how to describe it to your barber."
+  crumbs={[{ name: 'Haircut styles', path: `${base}/en/styles/` }]}
+  schema={[listSchema]}
+>
+  <PageHead lang="en" crumb="Haircut styles" eyebrow="Hair and beard" lead="Short descriptions of common men's hair and beard styles. Pick one you like to ask for it on WhatsApp, and learn how to describe it to your barber.">Haircut <em>styles</em></PageHead>
+  <StyleCatalog lang="en" />
+  <Reminder lang="en" />
+  <section class="page-next">
+    <div class="wrap">
+      <p class="c-more"><a href={`${base}/en/tips/haircut-for-face-shape/`}>Haircuts for your face shape →</a><a href={`${base}/en/services/`}>Services and prices →</a><a href={`${base}/en/tips/`}>Grooming tips →</a></p>
+    </div>
+  </section>
+</Base>
