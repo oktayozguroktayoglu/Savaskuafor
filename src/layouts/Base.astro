@@ -2,9 +2,12 @@
 import '@fontsource/oswald/500.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import '@fontsource/michroma/400.css';
 import '../styles/noir.css';
 import '../styles/global.css';
+import '../styles/app.css';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/img/hero.jpg';
 import { site, hours, services, servicesEn, waLink, waLinkEn, telLink, googleDirUrl, appleMapsUrl } from '../data/site';
@@ -94,7 +97,7 @@ const crumbSchema = crumbs.length ? {
   <script is:inline define:vars={{ def: site.theme }}>
     (function () {
       var t = def, q = new URLSearchParams(location.search).get('tema');
-      try { if (q === 'noir' || q === 'gece') sessionStorage.setItem('sy:tema', q); t = sessionStorage.getItem('sy:tema') || t; } catch (e) { if (q) t = q; }
+      try { if (q === 'noir' || q === 'gece' || q === 'uygulama') sessionStorage.setItem('sy:tema', q); t = sessionStorage.getItem('sy:tema') || t; } catch (e) { if (q) t = q; }
       document.documentElement.dataset.theme = t;
       if (q || (function(){ try { return sessionStorage.getItem('sy:tema'); } catch (e) { return null; } })()) document.documentElement.dataset.preview = '1';
       if (t === 'noir') { try { if (!sessionStorage.getItem('sy:loaded')) document.documentElement.classList.add('preloading'); } catch (e) {} }
@@ -120,14 +123,14 @@ const crumbSchema = crumbs.length ? {
     <link rel="alternate" hreflang="en" href={alternates.en}>
     <link rel="alternate" hreflang="x-default" href={alternates.tr}>
   </>}
-  <meta name="theme-color" content={site.theme === 'noir' ? '#000000' : '#0f1420'}>
+  <meta name="theme-color" content={site.theme === 'noir' ? '#000000' : site.theme === 'uygulama' ? '#ffffff' : '#0f1420'}>
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
   <link rel="icon" href={`${base}/icons/icon-192.png`} type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`}>
   <link rel="manifest" href={`${base}/manifest.webmanifest`}>
   <meta name="apple-mobile-web-app-title" content="Savaş Yel">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content={site.theme === 'uygulama' ? 'default' : 'black-translucent'}>
   <link rel="sitemap" href={`${base}/sitemap-index.xml`}>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={lang === 'en' ? "Savaş Yel Men's Barber" : site.name}>
@@ -154,6 +157,7 @@ const crumbSchema = crumbs.length ? {
   </div>
   <aside class="theme-switch" aria-label={lang === 'en' ? 'Design preview' : 'Tasarım önizleme'}>
     <span>{lang === 'en' ? 'Theme' : 'Tema'}</span>
+    <button type="button" data-set-theme="uygulama">{lang === 'en' ? 'App' : 'Uygulama'}</button>
     <button type="button" data-set-theme="gece">Gece vitrini</button>
     <button type="button" data-set-theme="noir">Noir</button>
   </aside>

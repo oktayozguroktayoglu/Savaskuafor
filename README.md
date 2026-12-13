@@ -29,10 +29,11 @@ Repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçilmeli.
 - **İngilizce sayfa:** `/en/` — hizmet adları `servicesEn` listesinde; fiyat ve süreler Türkçe listeden gelir.
 
 ## Temalar
-- **Gece vitrini** (varsayılan): lacivert, lamba sarısı, halı kırmızısı.
+- **Uygulama** (varsayılan): randevu uygulamalarına benzeyen açık görünüm; üstte büyük dükkân fotoğrafı, puan ve "Şu an açık" etiketiyle bilgi kartı, hizmetler fiyatıyla tek satır ve yanında "Randevu al" (`src/styles/app.css`).
+- **Gece vitrini**: lacivert, lamba sarısı, halı kırmızısı.
 - **Noir** (airrived.ai esinli): siyah, beyaz, gri, mercan vurgu; Michroma başlıklar, ortalanmış bölümler, açılış ekranı.
-- Önizleme: adresin sonuna `?tema=noir` ya da `?tema=gece`. Önizlemede sol altta tema düğmesi çıkar.
-- Varsayılanı değiştirmek: `src/data/site.ts` → `theme: 'noir'`.
+- Önizleme: adresin sonuna `?tema=uygulama`, `?tema=gece` ya da `?tema=noir`. Önizlemede sol altta tema düğmesi çıkar.
+- Varsayılanı değiştirmek: `src/data/site.ts` → `theme: 'gece'` (ya da `'noir'`, `'uygulama'`).
 
 ## 21st.dev'den uyarlanan bileşenler
 - Galeri: [Hover Expand Gallery](https://21st.dev/r/kedhareswer/hover-expand-gallery) (kedhareswer) — React/Tailwind'den Astro + site CSS'ine çevrildi (`src/components/Gallery.astro`).

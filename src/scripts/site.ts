@@ -6,7 +6,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => 
     document.documentElement.dataset.theme = t;
     try { sessionStorage.setItem('sy:tema', t); } catch {}
     document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'noir' ? '#000000' : '#0f1420');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'noir' ? '#000000' : t === 'uygulama' ? '#ffffff' : '#0f1420');
   });
 });
 (() => {
