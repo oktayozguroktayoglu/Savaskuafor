@@ -41,7 +41,9 @@ addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // ——— Bölüm rayı + aktif bölüm vurgusu (masaüstü menüde de) ———
-const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.rail a, .desk-nav a')];
+// Yalnızca bu sayfadaki bir bölüme giden bağlantılar izlenir; başka sayfaya gidenler (ör. /hizmetler/) sabit kalır.
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.rail a, .desk-nav a')]
+  .filter((a) => a.hash && a.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, ''));
 const sections = [...new Set(navLinks.map((a) => a.hash))].map((h) => document.querySelector<HTMLElement>(h)).filter(Boolean) as HTMLElement[];
 const railTrack = document.querySelector<HTMLElement>('.rail-track');
 let activeId = '';
@@ -66,6 +68,9 @@ const spy = () => {
 let spyTick = false;
 addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; spy(); }); } }, { passive: true });
 spy();
+
+const pageLink = document.querySelector<HTMLAnchorElement>('.rail a[aria-current="page"]');
+if (pageLink && railTrack) railTrack.scrollLeft = pageLink.offsetLeft - (railTrack.clientWidth - pageLink.offsetWidth) / 2;
 
 // ——— Ray okları: kaydırılabilecek yön varsa ok görünür ———
 const rail = document.querySelector<HTMLElement>('.rail');

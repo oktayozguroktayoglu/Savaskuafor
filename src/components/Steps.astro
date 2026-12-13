@@ -1,5 +1,6 @@
 ---
 // Randevu nasıl geçer: üç adım (rakip sitelerden esinlenen "süreç" bölümü)
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const steps = [
   { n: '01', t: 'Önce dinler', d: 'Koltuğa oturduğunuzda ne istediğinizi, saçınızı nasıl taşıdığınızı konuşursunuz.' },
   { n: '02', t: 'Birlikte karar verirsiniz', d: 'Yüz hattınıza ve tarzınıza uyan kesim, sakal şekli ve uzunluk birlikte belirlenir.' },
@@ -21,6 +22,6 @@ const steps = [
         </li>
       ))}
     </ol>
-    <p class="steps-more reveal"><a href="#hizmetler">Hizmet ve fiyatlara bakın →</a><a href="#iletisim">Randevu alın →</a></p>
+    <p class="steps-more reveal"><a href={`${base}/hizmetler/`}>Tüm hizmet ve fiyatlara bakın →</a><a href="#iletisim">Randevu alın →</a></p>
   </div>
 </section>

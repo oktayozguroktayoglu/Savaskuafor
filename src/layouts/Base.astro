@@ -7,12 +7,13 @@ import '../styles/noir.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/img/hero.jpg';
-import { site, hours, waLink, waLinkEn, telLink } from '../data/site';
+import { site, hours, services, servicesEn, waLink, waLinkEn, telLink } from '../data/site';
 import { t, type Lang } from '../data/i18n';
 import OpenBadge from '../components/OpenBadge.astro';
 
-interface Props { title: string; description: string; lang?: Lang; noindex?: boolean; }
-const { title, description, lang = 'tr', noindex = false } = Astro.props;
+// crumbs: alt sayfalar için yol (ana sayfa hariç), BreadcrumbList şemasına yazılır. schema: sayfaya özel ek yapısal veri.
+interface Props { title: string; description: string; lang?: Lang; noindex?: boolean; crumbs?: { name: string; path: string }[]; schema?: object[]; }
+const { title, description, lang = 'tr', noindex = false, crumbs = [], schema: extraSchema = [] } = Astro.props;
 const L = t[lang];
 const wa = lang === 'en' ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -45,6 +46,14 @@ const schema = {
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
   hasMap: site.googleMapsUrl,
   areaServed: site.areas,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: lang === 'en' ? 'Services' : 'Hizmetler',
+    itemListElement: services.map((s, i) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: lang === 'en' ? servicesEn[i]?.name ?? s.name : s.name },
+    })),
+  },
   openingHoursSpecification: hours.map((h) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.open, closes: h.close,
   })),
@@ -53,6 +62,20 @@ const firstSection = L.nav[0][0];
 const homePath = base + (lang === 'en' ? '/en/' : '/');
 const isHome = Astro.url.pathname === homePath || Astro.url.pathname === homePath.replace(/\/$/, '');
 const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
+// Menü öğesi: sayfası varsa o sayfaya (ör. /hizmetler/), yoksa ana sayfadaki bölüme gider.
+const navItems = L.nav.map((n) => {
+  const [id, label, page] = n as readonly string[];
+  const href = page ? base + page : sec(id);
+  const current = !!page && (Astro.url.pathname === base + page || Astro.url.pathname === base + page.replace(/\/$/, ''));
+  return { id, label, href, current };
+});
+const crumbSchema = crumbs.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: L.home, path: homePath }, ...crumbs].map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, Astro.site).toString(),
+  })),
+} : null;
 ---
 <!DOCTYPE html>
 <html lang={lang} data-theme={site.theme}>
@@ -71,9 +94,11 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
   <title>{title}</title>
   <meta name="description" content={description}>
   {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
-  <link rel="alternate" hreflang="tr" href={trUrl}>
-  <link rel="alternate" hreflang="en" href={enUrl}>
-  <link rel="alternate" hreflang="x-default" href={trUrl}>
+  {isHome && <>
+    <link rel="alternate" hreflang="tr" href={trUrl}>
+    <link rel="alternate" hreflang="en" href={enUrl}>
+    <link rel="alternate" hreflang="x-default" href={trUrl}>
+  </>}
   <meta name="theme-color" content={site.theme === 'noir' ? '#000000' : '#0f1420'}>
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
   <link rel="icon" href={`${base}/icons/icon-192.png`} type="image/png" sizes="192x192">
@@ -90,6 +115,8 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
   <meta property="og:image" content={ogUrl}>
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'tr_TR'}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {crumbSchema && <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />}
+  {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
   {site.goatcounter && <script data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
 </head>
 <body data-base={base} data-copied={L.copied} data-share-text={L.shareText}>
@@ -121,7 +148,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
     <div class="wrap nav">
       <a href={`${base}${lang === 'en' ? '/en/' : '/'}`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>{L.tagline}</span></span></a>
       <ul class="desk-nav">
-        {L.nav.map(([id, label]) => <li><a href={sec(id)}>{label}</a></li>)}
+        {navItems.map((n) => <li><a href={n.href} class={n.current ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
       <div class="nav-right">
         <a class="lang-switch" href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
@@ -130,7 +157,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
     </div>
     <nav class="rail" aria-label={L.railLabel}>
       <div class="rail-track">
-        {L.nav.map(([id, label]) => <a href={sec(id)}>{label}</a>)}
+        {navItems.map((n) => <a href={n.href} class={n.current ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
       </div>
       <button class="rail-arrow l" tabindex="-1" aria-hidden="true">‹</button>
       <button class="rail-arrow r" tabindex="-1" aria-hidden="true">›</button>
@@ -148,8 +175,9 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
       <nav class="f-nav" aria-label={L.menu}>
         <h3>{L.menu}</h3>
         <ul>
-          {L.nav.map(([id, label]) => <li><a href={sec(id)}>{label}</a></li>)}
+          {navItems.map((n) => <li><a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
           {L.howTo && <li><a href={sec('nasil')}>{L.howTo}</a></li>}
+          {L.faq && <li><a href={`${base}/iletisim/#sss`}>{L.faq}</a></li>}
           <li><a href={`${base}/fiyat-listesi/`} hreflang={lang === 'en' ? 'tr' : undefined}>{L.priceList}</a></li>
           <li><a href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} lang={lang === 'en' ? 'tr' : 'en'}>{L.otherLang.title}</a></li>
         </ul>

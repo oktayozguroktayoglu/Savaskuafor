@@ -5,11 +5,12 @@ export const t = {
   tr: {
     skip: 'İçeriğe geç',
     nav: [
-      ['hizmetler', 'Hizmetler'],
+      // Üçüncü değer varsa bağlantı o sayfaya gider (ör. /hizmetler/); yoksa ana sayfadaki bölüme.
+      ['hizmetler', 'Hizmetler', '/hizmetler/'],
       ['hakkimizda', 'Hakkımızda'],
       ['galeri', 'Galeri'],
       ['yorumlar', 'Yorumlar'],
-      ['iletisim', 'İletişim'],
+      ['iletisim', 'İletişim', '/iletisim/'],
     ],
     railLabel: 'Bölümler',
     tagline: 'Erkek kuaförü',
@@ -38,6 +39,8 @@ export const t = {
     menu: 'Menü',
     howTo: 'Randevunuz nasıl geçer',
     priceList: 'Fiyat listesi',
+    faq: 'Sık sorulan sorular',
+    home: 'Ana sayfa',
   },
   en: {
     skip: 'Skip to content',
@@ -73,5 +76,7 @@ export const t = {
     menu: 'Menu',
     howTo: '',
     priceList: 'Price list (Turkish)',
+    faq: '',
+    home: 'Home',
   },
 } as const;

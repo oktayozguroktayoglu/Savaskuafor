@@ -1,0 +1,23 @@
+---
+// Sık sorulan sorular: açılır kapanır liste. Veriler src/data/faq.ts'de (yalnız sitede yazan bilgilerden).
+import type { Faq } from '../data/faq';
+interface Props { items: Faq[]; id?: string; title?: string; more?: { href: string; label: string } }
+const { items, id = 'sss', title, more } = Astro.props;
+---
+<section class="faq" id={id}>
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">Sık sorulan sorular</span>
+      <h2>{title ? title : <>Merak <em>edilenler</em></>}</h2>
+      {more && <p class="faq-more"><a href={more.href}>{more.label}</a></p>}
+    </div>
+    <div class="faq-list reveal">
+      {items.map((f, i) => (
+        <details id={`sss-${f.id}`} open={i === 0}>
+          <summary>{f.q}</summary>
+          <p set:html={f.html} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

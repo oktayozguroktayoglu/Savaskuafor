@@ -2,8 +2,9 @@
 import { site, hours, waLink, waLinkEn, telLink, googleDirUrl, appleMapsUrl, yandexDirUrl } from '../data/site';
 import { t, type Lang } from '../data/i18n';
 import OpenBadge from './OpenBadge.astro';
-interface Props { lang?: Lang; id?: string }
-const { lang = 'tr', id = 'iletisim' } = Astro.props;
+// onHome: ana sayfadaki kısa bağlantılar; /iletisim/ sayfasında hizmet bağlantısı sayfaya gider.
+interface Props { lang?: Lang; id?: string; onHome?: boolean }
+const { lang = 'tr', id = 'iletisim', onHome = true } = Astro.props;
 const en = lang === 'en';
 const L = t[lang];
 const wa = en ? waLinkEn : waLink;
@@ -48,7 +49,7 @@ const dayEn: Record<string, string> = { Pazartesi: 'Monday', Salı: 'Tuesday', �
         : `${site.areas.slice(0, -1).join(', ')} ve ${site.areas.at(-1)}'den kolayca ulaşabilirsiniz.`}</p>
       <p class="c-more">{en
         ? <><a href="#services">Services &amp; prices →</a><a href={`${base}/fiyat-listesi/`} hreflang="tr">Printable price list (Turkish) →</a></>
-        : <><a href="#hizmetler">Hizmetler ve fiyatlar →</a><a href={`${base}/fiyat-listesi/`} data-track="fiyat-karti">Fiyat listesini yazdır →</a></>}</p>
+        : <><a href={`${base}/hizmetler/`}>Hizmetler ve fiyatlar →</a>{onHome && <a href={`${base}/iletisim/#sss`}>Sık sorulan sorular →</a>}<a href={`${base}/fiyat-listesi/`} data-track="fiyat-karti">Fiyat listesini yazdır →</a></>}</p>
     </div>
     <div class="reveal">
       <div class="map-ph" data-src={mapSrc} data-title={`${site.name} ${en ? 'location' : 'konumu'}`}>

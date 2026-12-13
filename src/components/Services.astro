@@ -1,8 +1,14 @@
 ---
 import { services, waFor, site, pricesUpdated } from '../data/site';
 import BookPicker from './BookPicker.astro';
+// limit: ana sayfada ilk birkaç hizmet + "tüm hizmetler" kartı; /hizmetler/ sayfasında hepsi (limit yok).
+interface Props { limit?: number; onHome?: boolean }
+const { limit, onHome = true } = Astro.props;
 const mins = (t: string) => parseInt(t) || 30;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shown = limit ? services.slice(0, limit) : services;
+const rest = limit ? services.slice(limit) : [];
+const howHref = onHome ? '#nasil' : `${base}/#nasil`;
 const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba, hizmetleriniz ve güncel fiyatlar hakkında bilgi alabilir miyim?')}`;
 ---
 <section class="services" id="hizmetler">
@@ -15,7 +21,7 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba
       <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır. Bir hizmete dokunun, gün ve saati seçin; WhatsApp'tan randevu mesajı hazır gelsin.</p>
     </div>
     <div class="price-grid stagger">
-      {services.map((s, i) => (
+      {shown.map((s, i) => (
         <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(s.name)} target="_blank" rel="noopener" data-book={s.name} data-dur={mins(s.time)} aria-label={`${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`}>
           <h3>{s.name}{s.featured && <span class="tag">En çok tercih edilen</span>}</h3>
           <span class="tl">{s.price}</span>
@@ -23,9 +29,16 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba
           <span class="book" aria-hidden="true">Randevu al →</span>
         </a>
       ))}
+      {rest.length > 0 && (
+        <a class="price-more reveal" style={`--i:${shown.length}`} href={`${base}/hizmetler/`} data-track="tum-hizmetler">
+          <span class="pm-t">Tüm hizmetler ve fiyatlar <b>({services.length})</b></span>
+          <span class="pm-d">{rest.map((s) => s.name).join(' · ')}</span>
+          <span class="book" aria-hidden="true">Hepsini görün →</span>
+        </a>
+      )}
     </div>
     <div class="svc-foot">
-      <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a> <a href="#nasil">Randevunuz nasıl geçer →</a></p>
+      <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a> <a href={howHref}>Randevunuz nasıl geçer →</a></p>
       <a class="btn btn-wa" href={waAsk} target="_blank" rel="noopener" data-track="fiyat-sor"><svg><use href="#i-wa"/></svg>WhatsApp'tan sorun</a>
     </div>
   </div>

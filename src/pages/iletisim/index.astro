@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Contact from '../../components/Contact.astro';
+import Faq from '../../components/Faq.astro';
+import { faqs } from '../../data/faq';
+import { site, hours } from '../../data/site';
+const wk = hours.find((h) => h.day === 1)!, su = hours.find((h) => h.day === 0)!;
+const desc = `Erkek Kuaförü Savaş Yel: ${site.address.street}, ${site.address.district}. Pzt–Cmt ${wk.open}–${wk.close}, Pazar ${su.open}–${su.close}. Harita, yol tarifi ve sık sorulan sorular.`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = faqs(base).map((f) => ({ ...f, html: f.html.replaceAll(`href="${base}/iletisim/#adres"`, 'href="#adres"') }));
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.text } })),
+};
+---
+<Base
+  title="Adres, Çalışma Saatleri ve Yol Tarifi | Erkek Kuaförü Savaş Yel"
+  description={desc}
+  crumbs={[{ name: 'İletişim', path: `${base}/iletisim/` }]}
+  schema={[faqSchema]}
+>
+  <PageHead crumb="İletişim" eyebrow="İletişim & yol tarifi" lead="Merdivenköy'de, Dolmabahçe Sokağı'ndayız. Adres, harita, çalışma saatleri ve sık sorulan sorular bu sayfada.">Adres <em>ve saatler</em></PageHead>
+  <Contact id="adres" onHome={false} />
+  <Faq items={items} />
+</Base>

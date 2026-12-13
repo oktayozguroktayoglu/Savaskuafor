@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Services from '../../components/Services.astro';
+import Faq from '../../components/Faq.astro';
+import { faqs } from '../../data/faq';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = faqs(base).filter((f) => ['randevu', 'fiyat', 'cocuk', 'damat'].includes(f.id))
+  // Bu sayfada "hizmetler sayfasında" bağlantısı kendine dönmesin diye sayfa içi bölüme gider.
+  .map((f) => ({ ...f, html: f.html.replaceAll(`href="${base}/hizmetler/"`, 'href="#hizmetler"') }));
+---
+<Base
+  title="Hizmetler ve Fiyatlar | Erkek Kuaförü Savaş Yel, Merdivenköy"
+  description="Erkek Kuaförü Savaş Yel hizmetleri ve fiyatları: saç kesimi, sakal tıraşı, komple bakım, çocuk saç kesimi, damat paketi. Merdivenköy, Kadıköy. Randevu telefon veya WhatsApp."
+  crumbs={[{ name: 'Hizmetler ve fiyatlar', path: `${base}/hizmetler/` }]}
+>
+  <PageHead crumb="Hizmetler ve fiyatlar" eyebrow="Merdivenköy · Kadıköy" lead="Tüm hizmetlerin fiyatı ve yaklaşık süresi aşağıda. Bir hizmete dokunun, gün ve saati seçin; WhatsApp randevu mesajınız hazır gelsin.">Hizmetler <em>ve fiyatlar</em></PageHead>
+  <Services onHome={false} />
+  <Faq items={items} title="Randevu ve fiyat" more={{ href: `${base}/iletisim/#sss`, label: 'Tüm sorular ve adres →' }} />
+</Base>
