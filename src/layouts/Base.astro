@@ -75,7 +75,9 @@ const navItems = L.nav.map((n) => {
   const [id, label, page] = n as readonly string[];
   const href = page ? base + page : sec(id);
   const current = !!page && (Astro.url.pathname === base + page || Astro.url.pathname === base + page.replace(/\/$/, ''));
-  return { id, label, href, current };
+  // Alt sayfada (ör. /ipuclari/sakal-bakimi/) üst menü öğesi vurgulanır; aria-current yalnız tam eşleşmede.
+  const inside = !!page && page !== '/' && !current && Astro.url.pathname.startsWith(base + page);
+  return { id, label, href, current, active: current || inside };
 });
 const crumbSchema = crumbs.length ? {
   '@context': 'https://schema.org',
@@ -162,7 +164,7 @@ const crumbSchema = crumbs.length ? {
     <div class="wrap nav">
       <a href={`${base}${lang === 'en' ? '/en/' : '/'}`} class="logo-wrap"><span class="pole" aria-hidden="true"><i></i></span><span class="logo"><b class="neon">Savaş Yel</b><span>{L.tagline}</span></span></a>
       <ul class="desk-nav">
-        {navItems.map((n) => <li><a href={n.href} data-section={n.id} class={n.current ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
+        {navItems.map((n) => <li><a href={n.href} data-section={n.id} class={n.active ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
       <div class="nav-right">
         <a class="lang-switch" href={otherHref} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
@@ -171,7 +173,7 @@ const crumbSchema = crumbs.length ? {
     </div>
     <nav class="rail" aria-label={L.railLabel}>
       <div class="rail-track">
-        {navItems.map((n) => <a href={n.href} data-section={n.id} class={n.current ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+        {navItems.map((n) => <a href={n.href} data-section={n.id} class={n.active ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
       </div>
       <button class="rail-arrow l" tabindex="-1" aria-hidden="true">‹</button>
       <button class="rail-arrow r" tabindex="-1" aria-hidden="true">›</button>

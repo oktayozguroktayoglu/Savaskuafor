@@ -1,4 +1,5 @@
 // Arayüz metinleri (Türkçe / İngilizce). İçerik verisi site.ts'de.
+import { tipPairs } from './tips';
 export type Lang = 'tr' | 'en';
 
 // Türkçe sayfa ↔ İngilizce karşılığı (dil düğmesi, hreflang ve site haritası için). Yeni sayfa çifti eklenince buraya yazın.
@@ -8,6 +9,7 @@ export const pagePairs: [tr: string, en: string][] = [
   ['/hakkimizda/', '/en/about/'],
   ['/galeri/', '/en/gallery/'],
   ['/iletisim/', '/en/contact/'],
+  ...tipPairs, // bakım ipuçları dizini ve yazıları (tips.ts)
 ];
 
 export const t = {
@@ -19,6 +21,7 @@ export const t = {
       ['hakkimizda', 'Hakkımızda', '/hakkimizda/'],
       ['galeri', 'Galeri', '/galeri/'],
       ['yorumlar', 'Yorumlar'],
+      ['ipuclari', 'İpuçları', '/ipuclari/'],
       ['iletisim', 'İletişim', '/iletisim/'],
     ],
     railLabel: 'Bölümler',
@@ -60,6 +63,7 @@ export const t = {
       ['services', 'Services', '/en/services/'],
       ['about', 'About', '/en/about/'],
       ['gallery', 'Gallery', '/en/gallery/'],
+      ['tips', 'Tips', '/en/tips/'],
       ['find-us', 'Contact', '/en/contact/'],
     ],
     railLabel: 'Sections',

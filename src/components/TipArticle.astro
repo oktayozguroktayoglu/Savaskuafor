@@ -1,0 +1,47 @@
+---
+// Tek bir bakım ipucu yazısı: metin + ilgili hizmet kutusu (fiyat, süre, WhatsApp randevu) + diğer ipuçları.
+// Metinler tips.ts'den gelir; hizmet bilgisi site.ts'den (işletme hakkında yeni bilgi eklenmez).
+import { services, servicesEn, waFor, waForEn, pricesUpdated } from '../data/site';
+import type { Tip } from '../data/tips';
+import type { Lang } from '../data/i18n';
+import TipsList from './TipsList.astro';
+interface Props { tip: Tip; lang?: Lang }
+const { tip, lang = 'tr' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const si = tip.service ? services.findIndex((s) => s.name === tip.service) : -1;
+const s = si >= 0 ? services[si] : undefined;
+const sName = s ? (en ? servicesEn[si]?.name ?? s.name : s.name) : '';
+const sInc = s ? (en ? servicesEn[si]?.includes : s.includes) : undefined;
+const sDesc = s ? (en ? servicesEn[si]?.desc ?? s.desc : s.desc) : '';
+const svcPage = `${base}${en ? '/en/services/' : '/hizmetler/'}`;
+---
+<section class="tip-body">
+  <div class="wrap tip-layout">
+    <article class="prose">
+      {tip.sections.map((sec) => (
+        <>
+          <h2>{sec.h}</h2>
+          {sec.p?.map((p) => <p>{p}</p>)}
+          {sec.list && <ul>{sec.list.map((li) => <li>{li}</li>)}</ul>}
+        </>
+      ))}
+      <p class="tip-note">{en
+        ? 'This is general grooming information. For a skin or scalp problem, see a dermatologist.'
+        : 'Bu yazı genel bakım bilgisidir. Cilt ya da saç derisiyle ilgili bir sorun için dermatoloğa danışın.'}</p>
+    </article>
+    {s && (
+      <aside class="tip-svc" aria-label={en ? 'Related service' : 'İlgili hizmet'}>
+        <span class="eyebrow">{en ? 'Related service' : 'İlgili hizmet'}</span>
+        <h2>{sName}</h2>
+        <p class="tip-svc-m"><b>{s.price}</b><span>{en ? s.time.replace('dk', 'min') : s.time}</span></p>
+        {sInc?.length
+          ? <ul class="tip-svc-inc" aria-label={en ? 'Included' : 'Dahil'}>{sInc.map((x) => <li>{x}</li>)}</ul>
+          : <p class="tip-svc-d">{sDesc}</p>}
+        <a class="btn btn-wa" href={en ? waForEn(sName) : waFor(s.name)} target="_blank" rel="noopener" data-cta="wa" data-track={en ? 'tip-book-en' : 'ipucu-randevu'}><svg><use href="#i-wa"/></svg><span class="lbl">{en ? 'Book on WhatsApp' : "WhatsApp'tan randevu"}</span></a>
+        <p class="tip-svc-f">{en ? `Prices as of ${pricesUpdated.en}.` : `Fiyatlar ${pricesUpdated.tr} itibarıyla.`} <a href={svcPage}>{en ? 'All services and prices →' : 'Tüm hizmetler ve fiyatlar →'}</a></p>
+      </aside>
+    )}
+  </div>
+</section>
+<TipsList lang={lang} exclude={tip.slug} title={en ? 'More <em>tips</em>' : 'Diğer <em>ipuçları</em>'} more />

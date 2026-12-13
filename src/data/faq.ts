@@ -44,13 +44,13 @@ export const faqs = (base: string): Faq[] => {
     id: 'cocuk',
     q: 'Çocuk saç kesimi yapıyor musunuz?',
     text: `Evet, ${kid.desc.toLocaleLowerCase('tr')} çocuklar için çocuk saç kesimi yapıyoruz.`,
-    html: `Evet, ${kid.desc.toLocaleLowerCase('tr')} çocuklar için <a href="${svcUrl}">çocuk saç kesimi</a> yapıyoruz.`,
+    html: `Evet, ${kid.desc.toLocaleLowerCase('tr')} çocuklar için <a href="${svcUrl}">çocuk saç kesimi</a> yapıyoruz. Kesimin rahat geçmesi için <a href="${base}/ipuclari/cocuk-ilk-sac-kesimi/">çocuklar için ipuçlarına</a> göz atabilirsiniz.`,
   });
   if (groom) list.push({
     id: 'damat',
     q: 'Damat tıraşı ya da özel gün bakımı var mı?',
     text: `Evet, Damat Paketi var: ${groom.desc.toLocaleLowerCase('tr')}. Randevu için telefonla ya da WhatsApp'tan yazabilirsiniz.`,
-    html: `Evet, <a href="${svcUrl}">Damat Paketi</a> var: ${groom.desc.toLocaleLowerCase('tr')}. Randevu için telefonla ya da WhatsApp'tan yazabilirsiniz.`,
+    html: `Evet, <a href="${svcUrl}">Damat Paketi</a> var: ${groom.desc.toLocaleLowerCase('tr')}. Randevu için telefonla ya da WhatsApp'tan yazabilirsiniz. Hazırlık için <a href="${base}/ipuclari/damat-bakimi/">düğün öncesi bakım takvimine</a> bakabilirsiniz.`,
   });
   list.push({
     id: 'nerede',
@@ -100,13 +100,13 @@ export const faqsEn = (base: string): Faq[] => {
     id: 'kids',
     q: "Do you cut children's hair?",
     text: `Yes, we do kids' haircuts for children ${k.en.desc.toLowerCase()}.`,
-    html: `Yes, we do <a href="${svcUrl}">kids' haircuts</a> for children ${k.en.desc.toLowerCase()}.`,
+    html: `Yes, we do <a href="${svcUrl}">kids' haircuts</a> for children ${k.en.desc.toLowerCase()}. See our <a href="${base}/en/tips/kids-first-haircut/">tips for a calm kids' haircut</a>.`,
   });
   if (g) list.push({
     id: 'groom',
     q: 'Do you offer grooming for a wedding or special day?',
     text: `Yes, there is a Groom package: ${g.en.desc.toLowerCase()}. Call or send a WhatsApp message to book.`,
-    html: `Yes, there is a <a href="${svcUrl}">Groom package</a>: ${g.en.desc.toLowerCase()}. Call or send a WhatsApp message to book.`,
+    html: `Yes, there is a <a href="${svcUrl}">Groom package</a>: ${g.en.desc.toLowerCase()}. Call or send a WhatsApp message to book. To plan ahead, see the <a href="${base}/en/tips/groom-grooming-timeline/">wedding grooming timeline</a>.`,
   });
   list.push({
     id: 'where',

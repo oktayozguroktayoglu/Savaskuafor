@@ -4,6 +4,7 @@ import type { Lang } from '../data/i18n';
 import BookPicker from './BookPicker.astro';
 // limit: ana sayfada ilk birkaç hizmet + "tüm hizmetler" kartı; /hizmetler/ sayfasında hepsi (limit yok).
 // lang: 'en' ise İngilizce adlar ve metinler (fiyat ve süre aynı listeden).
+// Kartta "neler dahil" kalemleri (includes) ✓ ile görünür; hizmetin includes'u yoksa kısa açıklama (desc) yazar.
 interface Props { limit?: number; onHome?: boolean; lang?: Lang }
 const { limit, onHome = true, lang = 'tr' } = Astro.props;
 const en = lang === 'en';
@@ -13,6 +14,7 @@ const all = services.map((s, i) => ({
   ...s,
   label: en ? servicesEn[i]?.name ?? s.name : s.name,
   info: en ? servicesEn[i]?.desc ?? s.desc : s.desc,
+  inc: en ? servicesEn[i]?.includes : s.includes,
   dur: en ? s.time.replace('dk', 'min') : s.time,
 }));
 const shown = limit ? all.slice(0, limit) : all;
@@ -38,7 +40,9 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(en
         <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={en ? waForEn(s.label) : waFor(s.name)} target="_blank" rel="noopener" data-book={s.label} data-dur={mins(s.time)} aria-label={en ? `${s.label}, ${s.price}, ${s.dur} — book on WhatsApp` : `${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`} data-track={en ? `en-${i}` : undefined}>
           <h3>{s.label}{s.featured && <span class="tag">{en ? 'Most popular' : 'En çok tercih edilen'}</span>}</h3>
           <span class="tl">{s.price}</span>
-          <small><i>{s.dur}</i>{s.info}</small>
+          <small><i>{s.dur}</i>{s.inc?.length
+            ? <span class="inc"><span class="sr-only">{en ? 'Included: ' : 'Dahil: '}</span>{s.inc.map((x) => <span class="inc-i">{x}</span>)}</span>
+            : s.info}</small>
           <span class="book" aria-hidden="true">{en ? 'Book →' : 'Randevu al →'}</span>
         </a>
       ))}

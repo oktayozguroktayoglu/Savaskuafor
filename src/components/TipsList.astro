@@ -1,0 +1,35 @@
+---
+// Bakım ipuçları kartları (/ipuclari/ dizini, yazı sonları ve hizmetler sayfası). exclude: o anki yazının slug'ı.
+// limit: yalnız ilk birkaç yazı. heading: false ise başlıksız (yalnız kartlar).
+import { tips, tipsEn } from '../data/tips';
+import type { Lang } from '../data/i18n';
+interface Props { lang?: Lang; exclude?: string; limit?: number; heading?: boolean; title?: string; eyebrow?: string; more?: boolean }
+const { lang = 'tr', exclude, limit, heading = true, title, eyebrow, more = false } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dir = en ? '/en/tips/' : '/ipuclari/';
+const list = (en ? tipsEn : tips).filter((t) => t.slug !== exclude).slice(0, limit);
+---
+<section class="tips-list">
+  <div class="wrap">
+    {heading && (
+      <div class="reveal">
+        <span class="eyebrow">{eyebrow ?? (en ? 'Grooming tips' : 'Bakım ipuçları')}</span>
+        <h2>{title ? <Fragment set:html={title} /> : en ? <>Good to <em>know</em></> : <>Bilmekte <em>fayda var</em></>}</h2>
+      </div>
+    )}
+    <ul class="tip-grid stagger">
+      {list.map((t, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <a class="tip-card" href={`${base}${dir}${t.slug}/`}>
+            <span class="tip-k">{en ? `${t.minutes} min read` : `${t.minutes} dk okuma`}</span>
+            <b>{t.title}</b>
+            <span class="tip-d">{t.lead}</span>
+            <span class="tip-go" aria-hidden="true">{en ? 'Read →' : 'Oku →'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {more && <p class="c-more"><a href={`${base}${dir}`}>{en ? 'All grooming tips →' : 'Tüm bakım ipuçları →'}</a></p>}
+  </div>
+</section>

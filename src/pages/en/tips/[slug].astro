@@ -1,0 +1,37 @@
+---
+// One grooming tip (/en/tips/<slug>/). Turkish pair via tipPairs (i18n.ts pagePairs).
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import TipArticle from '../../../components/TipArticle.astro';
+import { site } from '../../../data/site';
+import { tipsEn, tipsPublished, type Tip } from '../../../data/tips';
+export function getStaticPaths() {
+  return tipsEn.map((tip) => ({ params: { slug: tip.slug }, props: { tip } }));
+}
+const { tip } = Astro.props as { tip: Tip };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(`${base}/en/tips/${tip.slug}/`, Astro.site).toString();
+const org = { '@type': 'HairSalon', name: site.name, url: new URL(`${base}/`, Astro.site).toString() };
+const postSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: tip.title,
+  description: tip.description,
+  inLanguage: 'en',
+  url,
+  mainEntityOfPage: url,
+  datePublished: tipsPublished,
+  author: org,
+  publisher: org,
+};
+---
+<Base
+  lang="en"
+  title={`${tip.seoTitle} | Savaş Yel`}
+  description={tip.description}
+  crumbs={[{ name: 'Grooming tips', path: `${base}/en/tips/` }, { name: tip.title, path: `${base}/en/tips/${tip.slug}/` }]}
+  schema={[postSchema]}
+>
+  <PageHead lang="en" small crumb={tip.title} parent={{ name: 'Grooming tips', href: `${base}/en/tips/` }} eyebrow={`Grooming tips · ${tip.minutes} min read`} lead={tip.lead}>{tip.title}</PageHead>
+  <TipArticle tip={tip} lang="en" />
+</Base>

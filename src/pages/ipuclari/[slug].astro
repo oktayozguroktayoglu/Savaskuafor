@@ -1,0 +1,36 @@
+---
+// Tek ipucu yazısı (/ipuclari/<slug>/). İçerik tips.ts'den; dil karşılığı tipPairs ile (i18n.ts pagePairs).
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import TipArticle from '../../components/TipArticle.astro';
+import { site } from '../../data/site';
+import { tips, tipsPublished, type Tip } from '../../data/tips';
+export function getStaticPaths() {
+  return tips.map((tip) => ({ params: { slug: tip.slug }, props: { tip } }));
+}
+const { tip } = Astro.props as { tip: Tip };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(`${base}/ipuclari/${tip.slug}/`, Astro.site).toString();
+const org = { '@type': 'HairSalon', name: site.name, url: new URL(`${base}/`, Astro.site).toString() };
+const postSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: tip.title,
+  description: tip.description,
+  inLanguage: 'tr',
+  url,
+  mainEntityOfPage: url,
+  datePublished: tipsPublished,
+  author: org,
+  publisher: org,
+};
+---
+<Base
+  title={`${tip.seoTitle} | Savaş Yel`}
+  description={tip.description}
+  crumbs={[{ name: 'Bakım ipuçları', path: `${base}/ipuclari/` }, { name: tip.title, path: `${base}/ipuclari/${tip.slug}/` }]}
+  schema={[postSchema]}
+>
+  <PageHead small crumb={tip.title} parent={{ name: 'Bakım ipuçları', href: `${base}/ipuclari/` }} eyebrow={`Bakım ipuçları · ${tip.minutes} dk okuma`} lead={tip.lead}>{tip.title}</PageHead>
+  <TipArticle tip={tip} />
+</Base>

@@ -64,25 +64,26 @@ export const pricesUpdated = { tr: 'Aralık 2026', en: 'December 2026' };
 
 // FİYATLAR VE SÜRELER GEÇİCİDİR — Savaş Bey onaylayınca güncellenecek.
 // featured: true olan hizmet koyu kartla "En çok tercih edilen" olarak öne çıkar.
-// İngilizce sayfa için hizmet adları (fiyat ve süre yukarıdaki listeden gelir, aynı sırada).
-export const servicesEn = [
-  { name: 'Haircut', desc: 'Wash and styling included' },
-  { name: 'Beard trim', desc: 'Straight-razor line-up, hot towel' },
-  { name: 'Full grooming', desc: 'Haircut + beard + wash' },
+// İngilizce sayfa için hizmet adları (fiyat ve süre aşağıdaki listeden gelir, aynı sırada).
+// includes: hizmet kartında ✓ ile gösterilen "neler dahil" kalemleri (yalnız desc'te zaten yazanlar). Yoksa desc görünür.
+export const servicesEn: { name: string; desc: string; includes?: string[] }[] = [
+  { name: 'Haircut', desc: 'Wash and styling included', includes: ['Wash', 'Styling'] },
+  { name: 'Beard trim', desc: 'Straight-razor line-up, hot towel', includes: ['Straight-razor line-up', 'Hot towel'] },
+  { name: 'Full grooming', desc: 'Haircut + beard + wash', includes: ['Haircut', 'Beard', 'Wash'] },
   { name: "Kids' haircut", desc: 'Under 12' },
-  { name: 'Wash & blow-dry', desc: 'With styling products' },
-  { name: 'Facial care', desc: 'Cleansing and mask' },
+  { name: 'Wash & blow-dry', desc: 'With styling products', includes: ['Styling products'] },
+  { name: 'Facial care', desc: 'Cleansing and mask', includes: ['Cleansing', 'Mask'] },
   { name: 'Brow & ear wax', desc: 'Quick tidy-up' },
   { name: 'Groom package', desc: 'Special-day grooming, by appointment' },
 ];
 
-export const services = [
-  { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', time: '30 dk', price: '600 ₺' },
-  { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', time: '20 dk', price: '350 ₺' },
-  { name: 'Komple Bakım', desc: 'Saç + sakal + yıkama', time: '50 dk', price: '850 ₺', featured: true },
+export const services: { name: string; desc: string; includes?: string[]; time: string; price: string; featured?: boolean }[] = [
+  { name: 'Saç Kesimi', desc: 'Yıkama ve şekillendirme dahil', includes: ['Yıkama', 'Şekillendirme'], time: '30 dk', price: '600 ₺' },
+  { name: 'Sakal Tıraşı', desc: 'Ustura ile kontür, sıcak havlu', includes: ['Ustura ile kontür', 'Sıcak havlu'], time: '20 dk', price: '350 ₺' },
+  { name: 'Komple Bakım', desc: 'Saç + sakal + yıkama', includes: ['Saç kesimi', 'Sakal', 'Yıkama'], time: '50 dk', price: '850 ₺', featured: true },
   { name: 'Çocuk Saç Kesimi', desc: '12 yaş altı', time: '20 dk', price: '450 ₺' },
-  { name: 'Saç Yıkama & Fön', desc: 'Şekillendirme ürünleriyle', time: '15 dk', price: '200 ₺' },
-  { name: 'Cilt Bakımı', desc: 'Temizlik ve maske', time: '25 dk', price: '400 ₺' },
+  { name: 'Saç Yıkama & Fön', desc: 'Şekillendirme ürünleriyle', includes: ['Şekillendirme ürünleri'], time: '15 dk', price: '200 ₺' },
+  { name: 'Cilt Bakımı', desc: 'Temizlik ve maske', includes: ['Temizlik', 'Maske'], time: '25 dk', price: '400 ₺' },
   { name: 'Kaş & Kulak Ağda', desc: 'Hızlı bakım', time: '10 dk', price: '150 ₺' },
   { name: 'Damat Paketi', desc: 'Özel gün bakımı, randevu ile', time: '90 dk', price: '2.000 ₺' },
 ];
