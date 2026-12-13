@@ -145,6 +145,15 @@ const sec = (id: string) => (isHome ? `#${id}` : `${homePath}#${id}`);
       <div><h3>{L.address}</h3><p><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="harita">{site.address.line1}<br>{site.address.line2}</a></p></div>
       <div><h3>{L.booking}</h3><p><a href={telLink} data-track="ara">{site.phoneDisplay}</a><br><a href={wa} target="_blank" rel="noopener" data-track="whatsapp">{L.waLong}</a></p></div>
       <div><h3>{L.hoursTitle}</h3><p>{L.hoursShort[0]}<br>{L.hoursShort[1]}</p></div>
+      <nav class="f-nav" aria-label={L.menu}>
+        <h3>{L.menu}</h3>
+        <ul>
+          {L.nav.map(([id, label]) => <li><a href={sec(id)}>{label}</a></li>)}
+          {L.howTo && <li><a href={sec('nasil')}>{L.howTo}</a></li>}
+          <li><a href={`${base}/fiyat-listesi/`} hreflang={lang === 'en' ? 'tr' : undefined}>{L.priceList}</a></li>
+          <li><a href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} lang={lang === 'en' ? 'tr' : 'en'}>{L.otherLang.title}</a></li>
+        </ul>
+      </nav>
     </div>
     <div class="wrap f-actions">
       <a class="chip" href={`${base}/savas-yel.vcf`} download="Savas-Yel-Kuafor.vcf" data-track="rehber"><svg><use href="#i-user"/></svg>{L.saveContact}</a>

@@ -607,3 +607,20 @@ html[data-theme="noir"] .mq-card p{color:#e6e7ea}
 @media print{.mq{display:block}.mq-group[aria-hidden]{display:none}.mq-group{animation:none;flex-wrap:wrap}.mq::before,.mq::after{display:none}}
 .hx-label{color:rgba(244,239,230,.62)}
 html[data-theme="noir"] .hx-label{color:rgba(255,255,255,.6)}
+
+/* İç linkler: metin içi bölüm bağlantıları ve alt bilgi menüsü */
+.hero .lead a,.features a,.hx-hint a{color:inherit;text-decoration:underline;text-decoration-color:var(--lamp);text-decoration-thickness:1px;text-underline-offset:4px}
+.hero .lead a:hover,.features a:hover,.hx-hint a:hover{color:var(--lamp)}
+.hero-meta a{display:block;color:inherit;text-decoration:none}
+.hero-meta a:hover b{color:var(--lamp)}
+.note a+a{margin-left:.8rem}
+.steps-more,.c-more{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin-top:2rem}
+.steps-more a,.c-more a{color:var(--lamp);font-weight:500;letter-spacing:.04em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.c-more{margin-top:1rem;font-size:.9rem}
+.steps-more a:hover,.c-more a:hover{text-decoration:underline;text-underline-offset:4px}
+.f-grid{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr}
+@media(max-width:1060px){.f-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.f-grid{grid-template-columns:1fr}}
+.f-nav ul{list-style:none;font-size:.9rem;line-height:1.7}
+@media print{.f-nav,.steps-more,.c-more{display:none!important}}

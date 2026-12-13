@@ -35,6 +35,9 @@ export const t = {
     waAria: "WhatsApp'tan yazın",
     otherLang: { href: '/en/', label: 'EN', title: 'English' },
     dismiss: 'Duyuruyu kapat',
+    menu: 'Menü',
+    howTo: 'Randevunuz nasıl geçer',
+    priceList: 'Fiyat listesi',
   },
   en: {
     skip: 'Skip to content',
@@ -67,5 +70,8 @@ export const t = {
     waAria: 'Message on WhatsApp',
     otherLang: { href: '/', label: 'TR', title: 'Türkçe' },
     dismiss: 'Dismiss notice',
+    menu: 'Menu',
+    howTo: '',
+    priceList: 'Price list (Turkish)',
   },
 } as const;

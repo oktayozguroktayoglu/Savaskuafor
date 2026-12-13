@@ -46,6 +46,9 @@ const dayEn: Record<string, string> = { Pazartesi: 'Monday', Salı: 'Tuesday', �
       <p class="areas">{en
         ? `Easy to reach from ${site.areas.join(', ')}.`
         : `${site.areas.slice(0, -1).join(', ')} ve ${site.areas.at(-1)}'den kolayca ulaşabilirsiniz.`}</p>
+      <p class="c-more">{en
+        ? <><a href="#services">Services &amp; prices →</a><a href={`${base}/fiyat-listesi/`} hreflang="tr">Printable price list (Turkish) →</a></>
+        : <><a href="#hizmetler">Hizmetler ve fiyatlar →</a><a href={`${base}/fiyat-listesi/`} data-track="fiyat-karti">Fiyat listesini yazdır →</a></>}</p>
     </div>
     <div class="reveal">
       <div class="map-ph" data-src={mapSrc} data-title={`${site.name} ${en ? 'location' : 'konumu'}`}>
