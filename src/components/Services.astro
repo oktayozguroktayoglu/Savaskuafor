@@ -1,46 +1,61 @@
 ---
-import { services, waFor, site, pricesUpdated } from '../data/site';
+import { services, servicesEn, waFor, waForEn, site, pricesUpdated } from '../data/site';
+import type { Lang } from '../data/i18n';
 import BookPicker from './BookPicker.astro';
 // limit: ana sayfada ilk birkaç hizmet + "tüm hizmetler" kartı; /hizmetler/ sayfasında hepsi (limit yok).
-interface Props { limit?: number; onHome?: boolean }
-const { limit, onHome = true } = Astro.props;
+// lang: 'en' ise İngilizce adlar ve metinler (fiyat ve süre aynı listeden).
+interface Props { limit?: number; onHome?: boolean; lang?: Lang }
+const { limit, onHome = true, lang = 'tr' } = Astro.props;
+const en = lang === 'en';
 const mins = (t: string) => parseInt(t) || 30;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const shown = limit ? services.slice(0, limit) : services;
-const rest = limit ? services.slice(limit) : [];
-const howHref = onHome ? '#nasil' : `${base}/#nasil`;
-const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba, hizmetleriniz ve güncel fiyatlar hakkında bilgi alabilir miyim?')}`;
+const all = services.map((s, i) => ({
+  ...s,
+  label: en ? servicesEn[i]?.name ?? s.name : s.name,
+  info: en ? servicesEn[i]?.desc ?? s.desc : s.desc,
+  dur: en ? s.time.replace('dk', 'min') : s.time,
+}));
+const shown = limit ? all.slice(0, limit) : all;
+const rest = limit ? all.slice(limit) : [];
+const howHref = en ? `${base}/en/about/#how` : onHome ? '#nasil' : `${base}/#nasil`;
+const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(en
+  ? 'Hello, could I get information about your services and current prices?'
+  : 'Merhaba, hizmetleriniz ve güncel fiyatlar hakkında bilgi alabilir miyim?')}`;
 ---
-<section class="services" id="hizmetler">
+<section class="services" id={en ? 'services' : 'hizmetler'}>
   <div class="wrap">
     <div class="services-head reveal">
       <div>
-        <span class="eyebrow">Hizmetler &amp; fiyatlar</span>
-        <h2>Ne <em>istersiniz?</em></h2>
+        <span class="eyebrow">{en ? 'Services & prices' : 'Hizmetler & fiyatlar'}</span>
+        <h2>{en ? <>What can we <em>do for you?</em></> : <>Ne <em>istersiniz?</em></>}</h2>
       </div>
-      <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır. Bir hizmete dokunun, gün ve saati seçin; WhatsApp'tan randevu mesajı hazır gelsin.</p>
+      <p>{en
+        ? 'Prices in Turkish lira, times are approximate. Tap a service, pick a day and time, and book it on WhatsApp — we speak basic English, and messages are easiest.'
+        : "Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır. Bir hizmete dokunun, gün ve saati seçin; WhatsApp'tan randevu mesajı hazır gelsin."}</p>
     </div>
     <div class="price-grid stagger">
       {shown.map((s, i) => (
-        <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(s.name)} target="_blank" rel="noopener" data-book={s.name} data-dur={mins(s.time)} aria-label={`${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`}>
-          <h3>{s.name}{s.featured && <span class="tag">En çok tercih edilen</span>}</h3>
+        <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={en ? waForEn(s.label) : waFor(s.name)} target="_blank" rel="noopener" data-book={s.label} data-dur={mins(s.time)} aria-label={en ? `${s.label}, ${s.price}, ${s.dur} — book on WhatsApp` : `${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`} data-track={en ? `en-${i}` : undefined}>
+          <h3>{s.label}{s.featured && <span class="tag">{en ? 'Most popular' : 'En çok tercih edilen'}</span>}</h3>
           <span class="tl">{s.price}</span>
-          <small><i>{s.time}</i>{s.desc}</small>
-          <span class="book" aria-hidden="true">Randevu al →</span>
+          <small><i>{s.dur}</i>{s.info}</small>
+          <span class="book" aria-hidden="true">{en ? 'Book →' : 'Randevu al →'}</span>
         </a>
       ))}
       {rest.length > 0 && (
-        <a class="price-more reveal" style={`--i:${shown.length}`} href={`${base}/hizmetler/`} data-track="tum-hizmetler">
-          <span class="pm-t">Tüm hizmetler ve fiyatlar <b>({services.length})</b></span>
-          <span class="pm-d">{rest.map((s) => s.name).join(' · ')}</span>
-          <span class="book" aria-hidden="true">Hepsini görün →</span>
+        <a class="price-more reveal" style={`--i:${shown.length}`} href={`${base}${en ? '/en/services/' : '/hizmetler/'}`} data-track={en ? 'all-services' : 'tum-hizmetler'}>
+          <span class="pm-t">{en ? 'All services & prices' : 'Tüm hizmetler ve fiyatlar'} <b>({all.length})</b></span>
+          <span class="pm-d">{rest.map((s) => s.label).join(' · ')}</span>
+          <span class="book" aria-hidden="true">{en ? 'See them all →' : 'Hepsini görün →'}</span>
         </a>
       )}
     </div>
     <div class="svc-foot">
-      <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a> <a href={howHref}>Randevunuz nasıl geçer →</a></p>
-      <a class="btn btn-wa" href={waAsk} target="_blank" rel="noopener" data-track="fiyat-sor"><svg><use href="#i-wa"/></svg>WhatsApp'tan sorun</a>
+      {en
+        ? <p class="note"><b class="p-date">Prices as of {pricesUpdated.en}.</b> Prices are indicative; call or message for current prices. <a href={`${base}/fiyat-listesi/`} hreflang="tr" data-track="fiyat-karti">Printable price list (Turkish) →</a> <a href={howHref}>How your visit goes →</a></p>
+        : <p class="note"><b class="p-date">Fiyatlar {pricesUpdated.tr} itibarıyla.</b> Hizmet detayları ve güncel fiyatlar için bize yazın. <a href={`${base}/fiyat-listesi/`} class="p-card-link" data-track="fiyat-karti">Fiyat listesini kaydet veya yazdır →</a> <a href={howHref}>Randevunuz nasıl geçer →</a></p>}
+      <a class="btn btn-wa" href={waAsk} target="_blank" rel="noopener" data-track={en ? 'ask-price' : 'fiyat-sor'}><svg><use href="#i-wa"/></svg>{en ? 'Ask on WhatsApp' : "WhatsApp'tan sorun"}</a>
     </div>
   </div>
-  <BookPicker />
+  <BookPicker lang={lang} />
 </section>

@@ -13,7 +13,8 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jp
 const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
 const total = metas.length;
 const imgs = await Promise.all((limit ? metas.slice(0, limit) : metas).map(async (src, i) => ({
-  panel: await getImage({ src, width: 900, format: 'webp' }),
+  panel: await getImage({ src, widths: [400, 700, 900], format: 'webp' }),
+  w: src.width, h: src.height,
   full: await getImage({ src, width: 1600, format: 'webp' }),
   alt: galleryAlts[i] ?? `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
   title: galleryLabels[i]?.title ?? `Fotoğraf ${i + 1}`,
@@ -31,7 +32,7 @@ const imgs = await Promise.all((limit ? metas.slice(0, limit) : metas).map(async
         <li class={`hx-item${i === 0 ? ' is-active' : ''}`}>
           <button type="button" class="m-item hx-btn" data-index={i} data-full={im.full.src} aria-expanded={i === 0 ? 'true' : 'false'} aria-label={`${im.title}: ${im.alt}`}>
             <span class="hx-img">
-              <img src={im.panel.src} alt={im.alt} loading="lazy" decoding="async" draggable="false" />
+              <img src={im.panel.src} srcset={im.panel.srcSet.attribute} sizes="(max-width:1024px) 92vw, 600px" width={im.w} height={im.h} alt={im.alt} loading="lazy" decoding="async" draggable="false" />
               <span class="hx-zoom" aria-hidden="true">Büyüt ↗</span>
             </span>
             <span class="hx-label">

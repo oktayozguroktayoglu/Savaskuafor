@@ -368,7 +368,17 @@ if (slides.length > 1) {
   const cap = document.querySelector('.slide-cap');
   const num = document.querySelector('.slide-num b');
   let cur = 0, timer = 0;
+  // Gizli fotoğraflar sayfa yüklenince (ya da ilk geçişte) yüklenir; ilk fotoğrafı yavaşlatmasınlar diye.
+  const loadLater = () => {
+    for (const img of document.querySelectorAll<HTMLImageElement>('.hero-bg img[data-src]')) {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src!;
+      img.removeAttribute('data-src');
+    }
+  };
+  if (document.readyState === 'complete') loadLater(); else addEventListener('load', loadLater, { once: true });
   const go = (i: number) => {
+    loadLater();
     slides[cur].classList.remove('active');
     cur = (i + slides.length) % slides.length;
     slides[cur].classList.add('active');

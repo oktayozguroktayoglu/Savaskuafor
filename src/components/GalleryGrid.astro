@@ -3,7 +3,14 @@
 // Fotoğrafa dokununca ana sayfadaki aynı tam ekran görüntüleyici açılır (site.ts "Galeri büyütme").
 // Fotoğraflar src/assets/img/g1.jpg, g2.jpg ... ; açıklamalar ve etiketler site.ts'de (galleryAlts, galleryLabels).
 import { getImage } from 'astro:assets';
-import { galleryAlts, galleryLabels } from '../data/site';
+// lang: 'en' ise İngilizce açıklamalar ve düğme metinleri (galleryAltsEn, galleryLabelsEn).
+import { galleryAlts, galleryLabels, galleryAltsEn, galleryLabelsEn } from '../data/site';
+import type { Lang } from '../data/i18n';
+interface Props { lang?: Lang }
+const { lang = 'tr' } = Astro.props;
+const en = lang === 'en';
+const alts = en ? galleryAltsEn : galleryAlts;
+const labels = en ? galleryLabelsEn : galleryLabels;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
 const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
 const sizes = '(max-width:620px) 92vw, (max-width:1000px) 46vw, 380px';
@@ -13,34 +20,34 @@ const imgs = await Promise.all(metas.map(async (src, i) => {
     thumb,
     full: await getImage({ src, width: 1600, format: 'webp' }),
     w: src.width, h: src.height,
-    alt: galleryAlts[i] ?? `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
-    title: galleryLabels[i]?.title ?? `Fotoğraf ${i + 1}`,
-    meta: galleryLabels[i]?.meta ?? '',
+    alt: alts[i] ?? (en ? `Photo ${i + 1} from the Savaş Yel barber shop` : `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`),
+    title: labels[i]?.title ?? `${en ? 'Photo' : 'Fotoğraf'} ${i + 1}`,
+    meta: labels[i]?.meta ?? '',
   };
 }));
 ---
-<section class="gpage" id="galeri">
+<section class="gpage" id={en ? 'gallery' : 'galeri'}>
   <div class="wrap">
     <ul class="g-grid">
       {imgs.map((im, i) => (
         <li class="g-cell reveal">
           <figure>
-            <button type="button" class="m-item g-btn" data-index={i} data-full={im.full.src} aria-label={`${im.title}: ${im.alt}. Tam boy aç`}>
+            <button type="button" class="m-item g-btn" data-index={i} data-full={im.full.src} aria-label={`${im.title}: ${im.alt}. ${en ? 'Open full size' : 'Tam boy aç'}`}>
               <img src={im.thumb.src} srcset={im.thumb.srcSet.attribute} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-              <span class="hx-zoom" aria-hidden="true">Büyüt ↗</span>
+              <span class="hx-zoom" aria-hidden="true">{en ? 'Zoom ↗' : 'Büyüt ↗'}</span>
             </button>
             <figcaption><b>{im.title}</b>{im.meta && <span>{im.meta}</span>}</figcaption>
           </figure>
         </li>
       ))}
     </ul>
-    <p class="hx-hint">Fotoğrafa dokunun ya da tıklayın, tam boy açılsın. Oklarla ya da kaydırarak diğerlerine geçebilirsiniz.</p>
+    <p class="hx-hint">{en ? 'Tap or click a photo to open it full size. Use the arrows or swipe to see the others.' : 'Fotoğrafa dokunun ya da tıklayın, tam boy açılsın. Oklarla ya da kaydırarak diğerlerine geçebilirsiniz.'}</p>
   </div>
-  <dialog class="lightbox" aria-label="Fotoğraf görüntüleyici">
-    <button class="lb-close" aria-label="Kapat">×</button>
-    <button class="lb-prev" aria-label="Önceki">‹</button>
+  <dialog class="lightbox" aria-label={en ? 'Photo viewer' : 'Fotoğraf görüntüleyici'}>
+    <button class="lb-close" aria-label={en ? 'Close' : 'Kapat'}>×</button>
+    <button class="lb-prev" aria-label={en ? 'Previous' : 'Önceki'}>‹</button>
     <img alt="" />
-    <button class="lb-next" aria-label="Sonraki">›</button>
+    <button class="lb-next" aria-label={en ? 'Next' : 'Sonraki'}>›</button>
     <span class="lb-count"></span>
   </dialog>
 </section>

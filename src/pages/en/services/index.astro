@@ -1,0 +1,21 @@
+---
+// /hizmetler/ sayfasının İngilizcesi. Fiyat ve süreler site.ts'deki aynı listeden gelir.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Services from '../../../components/Services.astro';
+import Faq from '../../../components/Faq.astro';
+import { faqsEn } from '../../../data/faq';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = faqsEn(base).filter((f) => ['booking', 'prices', 'kids', 'groom'].includes(f.id))
+  .map((f) => ({ ...f, html: f.html.replaceAll(`href="${base}/en/services/"`, 'href="#services"') }));
+---
+<Base
+  lang="en"
+  title="Services & Prices | Savaş Yel Men's Barber, Kadıköy"
+  description="Savaş Yel men's barber services and prices: haircut, beard trim, full grooming, kids' haircut, groom package. Merdivenköy, Kadıköy. Book by phone or WhatsApp."
+  crumbs={[{ name: 'Services and prices', path: `${base}/en/services/` }]}
+>
+  <PageHead lang="en" crumb="Services and prices" eyebrow="Merdivenköy · Kadıköy" lead="Every service with its price and approximate time. Tap a service, pick a day and time, and your WhatsApp booking message is ready to send.">Services <em>and prices</em></PageHead>
+  <Services lang="en" onHome={false} />
+  <Faq lang="en" items={items} title="Booking and prices" more={{ href: `${base}/en/contact/#faq`, label: 'All questions and the address →' }} />
+</Base>

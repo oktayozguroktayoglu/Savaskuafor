@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import { getImage } from 'astro:assets';
+import g1 from '../../assets/img/g1.jpg';
 import { site, galleryAlts } from '../../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
@@ -26,6 +27,8 @@ const gallerySchema = {
   description={`Erkek Kuaförü Savaş Yel'in salonundan ${metas.length} gerçek fotoğraf: dükkân, salonun içi, ayna ve tezgâh, kesim anları. Merdivenköy, Kadıköy.`}
   crumbs={[{ name: 'Galeri', path: `${base}/galeri/` }]}
   schema={[gallerySchema]}
+  ogImage={g1}
+  ogAlt={galleryAlts[0]}
 >
   <PageHead crumb="Galeri" eyebrow="Salondan gerçek kareler" lead={`Gelmeden önce salonu tanıyın: dükkânın önü, içerisi ve kesim anlarından ${metas.length} fotoğraf. Bir fotoğrafa dokunun, tam boy açılsın.`}>Salondan <em>kareler</em></PageHead>
   <GalleryGrid />

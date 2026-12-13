@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import hero from '../assets/img/hero.jpg';
 import day from '../assets/img/g8.jpg';
 import inside from '../assets/img/g2.jpg';
@@ -13,12 +13,19 @@ const en = lang === 'en';
 const wa = en ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hoursData = JSON.stringify(hours.map((h) => ({ d: h.day, o: h.open, c: h.close })));
+// 2. ve 3. fotoğraf ilk açılışta görünmez; ilk fotoğrafla yarışmasın diye adresleri data-* ile yazılır,
+// sayfa yüklendikten sonra site.ts yükler ("Giriş fotoğraf gösterisi").
+const later = async (src: ImageMetadata) => {
+  const im = await getImage({ src, widths: [640, 1024, 1600], format: 'webp' });
+  return { src: im.src, srcset: im.srcSet.attribute, w: src.width, h: src.height };
+};
+const dayImg = await later(day), insideImg = await later(inside);
 ---
 <section class="hero">
   <div class="hero-bg">
     <div class="kb slide active" data-cap={en ? 'Evening · Merdivenköy' : 'Akşam · Merdivenköy'}><Image src={hero} alt={en ? 'Savaş Yel barber shop at night' : 'Erkek Kuaförü Savaş Yel dükkânının akşam görünümü'} widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />{site.heroVideo && <video src={`${base}/${site.heroVideo}`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>}<span class="glow g1"></span><span class="glow g2"></span></div>
-    <div class="kb slide s-day" data-cap={en ? 'By day · Dolmabahçe Sk. No:7' : 'Gündüz · Dolmabahçe Sk. No:7'}><Image src={day} alt={en ? 'Savaş Yel shop front by day' : 'Gündüz Savaş Yel dükkân önü ve tabela'} widths={[640, 1024, 1600]} sizes="100vw" loading="lazy" /></div>
-    <div class="kb slide s-in" data-cap={en ? 'Inside the shop' : 'Salonun içi'}><Image src={inside} alt={en ? 'Inside the shop: mirror and station' : 'Salonun içi: ayna ve çalışma tezgâhı'} widths={[640, 1024, 1600]} sizes="100vw" loading="lazy" /></div>
+    <div class="kb slide s-day" data-cap={en ? 'By day · Dolmabahçe Sk. No:7' : 'Gündüz · Dolmabahçe Sk. No:7'}><img data-src={dayImg.src} data-srcset={dayImg.srcset} sizes="100vw" width={dayImg.w} height={dayImg.h} alt={en ? 'Savaş Yel shop front by day' : 'Gündüz Savaş Yel dükkân önü ve tabela'} decoding="async" /></div>
+    <div class="kb slide s-in" data-cap={en ? 'Inside the shop' : 'Salonun içi'}><img data-src={insideImg.src} data-srcset={insideImg.srcset} sizes="100vw" width={insideImg.w} height={insideImg.h} alt={en ? 'Inside the shop: mirror and station' : 'Salonun içi: ayna ve çalışma tezgâhı'} decoding="async" /></div>
   </div>
   <div class="slide-ctrl" aria-label={en ? 'Photos' : 'Fotoğraflar'}>
     <span class="slide-cap">{en ? 'Evening · Merdivenköy' : 'Akşam · Merdivenköy'}</span>

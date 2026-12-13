@@ -1,6 +1,15 @@
 // Arayüz metinleri (Türkçe / İngilizce). İçerik verisi site.ts'de.
 export type Lang = 'tr' | 'en';
 
+// Türkçe sayfa ↔ İngilizce karşılığı (dil düğmesi, hreflang ve site haritası için). Yeni sayfa çifti eklenince buraya yazın.
+export const pagePairs: [tr: string, en: string][] = [
+  ['/', '/en/'],
+  ['/hizmetler/', '/en/services/'],
+  ['/hakkimizda/', '/en/about/'],
+  ['/galeri/', '/en/gallery/'],
+  ['/iletisim/', '/en/contact/'],
+];
+
 export const t = {
   tr: {
     skip: 'İçeriğe geç',
@@ -40,14 +49,18 @@ export const t = {
     howTo: 'Randevunuz nasıl geçer',
     priceList: 'Fiyat listesi',
     faq: 'Sık sorulan sorular',
+    faqHref: '/iletisim/#sss',
     home: 'Ana sayfa',
+    crumbs: 'Sayfa yolu',
+    directions: 'Yol tarifi al',
   },
   en: {
     skip: 'Skip to content',
     nav: [
-      ['services', 'Services'],
-      ['about', 'About'],
-      ['find-us', 'Find us'],
+      ['services', 'Services', '/en/services/'],
+      ['about', 'About', '/en/about/'],
+      ['gallery', 'Gallery', '/en/gallery/'],
+      ['find-us', 'Contact', '/en/contact/'],
     ],
     railLabel: 'Sections',
     tagline: "Men's barber",
@@ -76,7 +89,10 @@ export const t = {
     menu: 'Menu',
     howTo: '',
     priceList: 'Price list (Turkish)',
-    faq: '',
+    faq: 'Frequently asked questions',
+    faqHref: '/en/contact/#faq',
     home: 'Home',
+    crumbs: 'Breadcrumb',
+    directions: 'Get directions',
   },
 } as const;

@@ -1,10 +1,11 @@
 ---
+// Bulunamayan her adreste GitHub Pages bu sayfayı gösterir (dist/404.html). Türkçe + kısa İngilizce bölüm.
 import Base from '../layouts/Base.astro';
 import OpenBadge from '../components/OpenBadge.astro';
-import { site, waLink, telLink } from '../data/site';
+import { site, waLink, waLinkEn, telLink, googleDirUrl, appleMapsUrl, phoneIntl } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="Sayfa bulunamadı | Erkek Kuaförü Savaş Yel" description="Aradığınız sayfa bulunamadı." noindex>
+<Base title="Sayfa bulunamadı | Erkek Kuaförü Savaş Yel" description="Aradığınız sayfa bulunamadı. Randevu için arayın ya da WhatsApp'tan yazın." noindex>
   <section class="nf">
     <div class="wrap">
       <span class="eyebrow">Hata 404</span>
@@ -14,6 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="hero-actions">
         <a class="btn btn-brass" href={telLink} data-cta="tel" data-track="404-ara"><svg><use href="#i-phone"/></svg><span class="lbl">{site.phoneDisplay}</span></a>
         <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener" data-cta="wa" data-track="404-whatsapp"><svg><use href="#i-wa"/></svg><span class="lbl" data-open="WhatsApp'tan yaz" data-closed="Mesaj bırakın">WhatsApp'tan yaz</span></a>
+        <a class="btn btn-ghost" href={googleDirUrl} target="_blank" rel="noopener" data-dir data-apple={appleMapsUrl} data-track="404-yol-tarifi"><svg><use href="#i-pin"/></svg><span class="lbl">Yol tarifi al</span></a>
       </div>
       <nav class="nf-links" aria-label="Sık kullanılan sayfalar">
         <a href={`${base}/`}>Ana sayfa</a>
@@ -24,8 +26,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <a href={`${base}/iletisim/`}>Adres ve saatler</a>
         <a href={`${base}/iletisim/#sss`}>Sık sorulan sorular</a>
         <a href={`${base}/fiyat-listesi/`}>Fiyat listesi</a>
-        <a href={`${base}/en/`} hreflang="en" lang="en">English</a>
       </nav>
+      <div class="nf-en" lang="en">
+        <h2>Page not found</h2>
+        <p>This page may have moved. You can still book in one tap: call <a href={telLink}>{phoneIntl}</a> or <a href={waLinkEn} target="_blank" rel="noopener" data-track="404-whatsapp-en">message us on WhatsApp</a>.</p>
+        <nav class="nf-links" aria-label="Pages in English">
+          <a href={`${base}/en/`} hreflang="en">Home</a>
+          <a href={`${base}/en/services/`} hreflang="en">Services and prices</a>
+          <a href={`${base}/en/about/`} hreflang="en">About</a>
+          <a href={`${base}/en/gallery/`} hreflang="en">Gallery</a>
+          <a href={`${base}/en/contact/`} hreflang="en">Address and hours</a>
+        </nav>
+      </div>
     </div>
   </section>
 </Base>

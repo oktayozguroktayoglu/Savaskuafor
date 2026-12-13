@@ -1,0 +1,102 @@
+---
+// /hakkimizda/ sayfasının İngilizcesi. Yalnızca Türkçe sayfada zaten yazan bilgiler kullanılır.
+// Google yorumları Türkçe olduğu için çevrilmedi; İngilizce ana sayfadaki Michael F. alıntısı kullanılır.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Steps from '../../../components/Steps.astro';
+import { Image } from 'astro:assets';
+import about from '../../../assets/img/about.jpg';
+import g1 from '../../../assets/img/g1.jpg';
+import g3 from '../../../assets/img/g3.jpg';
+import g4 from '../../../assets/img/g4.jpg';
+import { site, services, servicesEn, hours, galleryAltsEn, phoneIntl } from '../../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wk = hours.find((h) => h.day === 1)!, su = hours.find((h) => h.day === 0)!;
+const kidIdx = services.findIndex((s) => s.name === 'Çocuk Saç Kesimi');
+const near = site.areas.filter((a) => a !== 'Merdivenköy' && a !== site.address.district);
+const rating = site.rating.value.replace(',', '.');
+const peek = [{ src: g1, alt: galleryAltsEn[0] }, { src: g4, alt: galleryAltsEn[3] }, { src: g3, alt: galleryAltsEn[2] }];
+const pageUrl = new URL(`${base}/en/about/`, Astro.site).toString();
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: "About | Savaş Yel Men's Barber",
+  inLanguage: 'en',
+  url: pageUrl,
+  about: { '@type': 'HairSalon', name: site.name, url: new URL(`${base}/en/`, Astro.site).toString() },
+};
+const facts = [
+  { k: 'Location', v: `Merdivenköy, ${site.address.district}`, href: `${base}/en/contact/#address` },
+  { k: 'Open', v: '7 days a week', sub: `Mon–Sat ${wk.open}–${wk.close} · Sun ${su.open}–${su.close}`, href: `${base}/en/contact/` },
+  { k: 'Google rating', v: `${rating} ★`, sub: `${site.rating.count} reviews`, href: site.googleMapsUrl, ext: true },
+  { k: 'Services', v: `${services.length} services`, sub: kidIdx >= 0 ? `Including kids' cuts (${servicesEn[kidIdx].desc.toLowerCase()})` : undefined, href: `${base}/en/services/` },
+  { k: 'Booking', v: 'Phone and WhatsApp', sub: phoneIntl, href: `tel:${site.phone}` },
+  { k: 'Nearby areas', v: near.join(', '), href: `${base}/en/contact/#address` },
+];
+---
+<Base
+  lang="en"
+  title="About | Savaş Yel Men's Barber, Merdivenköy Kadıköy"
+  description={`Savaş Yel, a men's barber in Merdivenköy, Kadıköy: hair and beard care. Rated ${rating} on Google (${site.rating.count} reviews). Open 7 days, book by phone or WhatsApp.`}
+  crumbs={[{ name: 'About', path: `${base}/en/about/` }]}
+  schema={[aboutSchema]}
+  ogImage={about}
+  ogAlt="Savaş Yel barber shop by day"
+>
+  <PageHead lang="en" crumb="About" eyebrow="Merdivenköy · Kadıköy" lead="A men's barber on Dolmabahçe Sokağı in Merdivenköy. A barber who listens without rushing and finishes the job with care, in a clean shop.">Savaş <em>Yel</em></PageHead>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-img reveal">
+        <Image src={about} alt="Savaş Yel barber shop by day" widths={[400, 800]} sizes="(max-width:860px) 92vw, 540px" />
+        <div class="badge"><b>{rating} ★</b>{site.rating.count} Google reviews</div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">The shop</span>
+        <h2>Merdivenköy's <em>men's barber</em></h2>
+        <p>Erkek Kuaförü Savaş Yel is a men's barber on Dolmabahçe Sokağı in Merdivenköy, Kadıköy, on the Asian side of Istanbul. It does men's hair and beard care.</p>
+        <p>Savaş listens to every customer without rushing, understands what they want and finishes the job in a clean, tidy shop. From classic cuts to modern styles, from beard shaping to kids' cuts, every job gets the same care.</p>
+        <p>The shop is open seven days a week. Prices and approximate times are clearly listed on the <a href={`${base}/en/services/`}>services page</a>, and you book by phone or WhatsApp.</p>
+        <blockquote>“I received a great haircut at a fair price. The barber is very professional and you can tell he enjoys the work.”<cite>Michael F. · Google review</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <Steps lang="en" onHome={false} />
+
+  <section class="facts">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">In short</span>
+        <h2>Savaş Yel <em>at a glance</em></h2>
+      </div>
+      <ul class="fact-grid stagger">
+        {facts.map((f, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            <a class="fact" href={f.href} {...(f.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="fact-k">{f.k}</span>
+              <b>{f.v}</b>
+              {f.sub && <span class="fact-s">{f.sub}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="c-more"><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="yorumlar">Read all reviews on Google →</a></p>
+    </div>
+  </section>
+
+  <section class="about-peek">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Photos from the shop</span>
+        <h2>Take a look <em>before you come</em></h2>
+      </div>
+      <ul class="peek-grid">
+        {peek.map((p) => (
+          <li class="reveal"><a href={`${base}/en/gallery/`} aria-label={`Go to the gallery: ${p.alt}`}><Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(max-width:700px) 92vw, 370px" /></a></li>
+        ))}
+      </ul>
+      <p class="c-more"><a href={`${base}/en/gallery/`}>Full gallery →</a><a href={`${base}/en/services/`}>Services and prices →</a><a href={`${base}/en/contact/`}>Address and hours →</a></p>
+    </div>
+  </section>
+</Base>

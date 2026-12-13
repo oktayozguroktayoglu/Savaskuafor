@@ -1,19 +1,23 @@
 ---
 // Sık sorulan sorular: açılır kapanır liste. Veriler src/data/faq.ts'de (yalnız sitede yazan bilgilerden).
+// lang: 'en' ise İngilizce başlık; sorular items ile gelir (faqsEn).
 import type { Faq } from '../data/faq';
-interface Props { items: Faq[]; id?: string; title?: string; more?: { href: string; label: string } }
-const { items, id = 'sss', title, more } = Astro.props;
+import type { Lang } from '../data/i18n';
+interface Props { items: Faq[]; id?: string; title?: string; more?: { href: string; label: string }; lang?: Lang }
+const { items, lang = 'tr', id = lang === 'en' ? 'faq' : 'sss', title, more } = Astro.props;
+const en = lang === 'en';
+const pre = en ? 'faq' : 'sss';
 ---
 <section class="faq" id={id}>
   <div class="wrap faq-grid">
     <div class="reveal">
-      <span class="eyebrow">Sık sorulan sorular</span>
-      <h2>{title ? title : <>Merak <em>edilenler</em></>}</h2>
+      <span class="eyebrow">{en ? 'Frequently asked questions' : 'Sık sorulan sorular'}</span>
+      <h2>{title ? title : en ? <>Good to <em>know</em></> : <>Merak <em>edilenler</em></>}</h2>
       {more && <p class="faq-more"><a href={more.href}>{more.label}</a></p>}
     </div>
     <div class="faq-list reveal">
       {items.map((f, i) => (
-        <details id={`sss-${f.id}`} open={i === 0}>
+        <details id={`${pre}-${f.id}`} open={i === 0}>
           <summary>{f.q}</summary>
           <p set:html={f.html} />
         </details>

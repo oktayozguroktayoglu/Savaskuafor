@@ -1,0 +1,30 @@
+---
+// /iletisim/ sayfasının İngilizcesi: adres, harita, saatler, yol tarifi ve sık sorulan sorular.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Contact from '../../../components/Contact.astro';
+import Faq from '../../../components/Faq.astro';
+import { faqsEn } from '../../../data/faq';
+import { site, hours } from '../../../data/site';
+const wk = hours.find((h) => h.day === 1)!, su = hours.find((h) => h.day === 0)!;
+const desc = `Savaş Yel men's barber: Dolmabahçe Sokağı, Merdivenköy, Kadıköy. Mon–Sat ${wk.open}–${wk.close}, Sun ${su.open}–${su.close}. Map, directions and FAQ.`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = faqsEn(base).map((f) => ({ ...f, html: f.html.replaceAll(`href="${base}/en/contact/#address"`, 'href="#address"') }));
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'en',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.text } })),
+};
+---
+<Base
+  lang="en"
+  title="Address, Hours & Directions | Savaş Yel Men's Barber"
+  description={desc}
+  crumbs={[{ name: 'Contact', path: `${base}/en/contact/` }]}
+  schema={[faqSchema]}
+>
+  <PageHead lang="en" dir crumb="Contact" eyebrow="Contact & directions" lead={`We are on Dolmabahçe Sokağı in Merdivenköy, ${site.address.district}. Address, map, opening hours and answers to common questions are on this page.`}>Address <em>and hours</em></PageHead>
+  <Contact lang="en" id="address" onHome={false} />
+  <Faq lang="en" items={items} />
+</Base>

@@ -7,21 +7,29 @@ import '../styles/noir.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/img/hero.jpg';
-import { site, hours, services, servicesEn, waLink, waLinkEn, telLink } from '../data/site';
-import { t, type Lang } from '../data/i18n';
+import { site, hours, services, servicesEn, waLink, waLinkEn, telLink, googleDirUrl, appleMapsUrl } from '../data/site';
+import { t, pagePairs, type Lang } from '../data/i18n';
 import OpenBadge from '../components/OpenBadge.astro';
 
 // crumbs: alt sayfalar için yol (ana sayfa hariç), BreadcrumbList şemasına yazılır. schema: sayfaya özel ek yapısal veri.
-interface Props { title: string; description: string; lang?: Lang; noindex?: boolean; crumbs?: { name: string; path: string }[]; schema?: object[]; }
-const { title, description, lang = 'tr', noindex = false, crumbs = [], schema: extraSchema = [] } = Astro.props;
+// ogImage: paylaşımda görünecek fotoğraf (verilmezse giriş fotoğrafı); ogAlt: onun açıklaması.
+interface Props { title: string; description: string; lang?: Lang; noindex?: boolean; crumbs?: { name: string; path: string }[]; schema?: object[]; ogImage?: ImageMetadata; ogAlt?: string; }
+const { title, description, lang = 'tr', noindex = false, crumbs = [], schema: extraSchema = [], ogImage, ogAlt } = Astro.props;
 const L = t[lang];
 const wa = lang === 'en' ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const trUrl = new URL(base + '/', Astro.site);
-const enUrl = new URL(base + '/en/', Astro.site);
-const og = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
+const og = await getImage({ src: ogImage ?? heroImg, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
+const ogW = Math.min(1200, (ogImage ?? heroImg).width);
+const ogH = Math.round(ogW * (ogImage ?? heroImg).height / (ogImage ?? heroImg).width);
+const ogAltText = ogAlt ?? (lang === 'en' ? 'Savaş Yel barber shop in Merdivenköy at night' : 'Erkek Kuaförü Savaş Yel dükkânının akşam görünümü');
+// Bu sayfanın diğer dildeki karşılığı (yoksa diğer dilin ana sayfası). hreflang yalnız gerçek çiftlerde yazılır.
+const relPath = (Astro.url.pathname.slice(base.length) || '/').replace(/([^/])$/, '$1/');
+const pair = pagePairs.find(([tr, en]) => (lang === 'en' ? en : tr) === relPath);
+const otherHref = base + (pair ? (lang === 'en' ? pair[0] : pair[1]) : L.otherLang.href);
+const alternates = pair && !noindex ? { tr: new URL(base + pair[0], Astro.site), en: new URL(base + pair[1], Astro.site) } : null;
 
 const ann = site.announcement;
 const annText = ann[lang];
@@ -94,10 +102,10 @@ const crumbSchema = crumbs.length ? {
   <title>{title}</title>
   <meta name="description" content={description}>
   {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
-  {isHome && <>
-    <link rel="alternate" hreflang="tr" href={trUrl}>
-    <link rel="alternate" hreflang="en" href={enUrl}>
-    <link rel="alternate" hreflang="x-default" href={trUrl}>
+  {alternates && <>
+    <link rel="alternate" hreflang="tr" href={alternates.tr}>
+    <link rel="alternate" hreflang="en" href={alternates.en}>
+    <link rel="alternate" hreflang="x-default" href={alternates.tr}>
   </>}
   <meta name="theme-color" content={site.theme === 'noir' ? '#000000' : '#0f1420'}>
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
@@ -109,11 +117,17 @@ const crumbSchema = crumbs.length ? {
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="sitemap" href={`${base}/sitemap-index.xml`}>
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content={lang === 'en' ? "Savaş Yel Men's Barber" : site.name}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogUrl}>
+  <meta property="og:image:width" content={String(ogW)}>
+  <meta property="og:image:height" content={String(ogH)}>
+  <meta property="og:image:alt" content={ogAltText}>
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'tr_TR'}>
+  {alternates && <meta property="og:locale:alternate" content={lang === 'en' ? 'tr_TR' : 'en_US'}>}
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   {crumbSchema && <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />}
   {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
@@ -151,7 +165,7 @@ const crumbSchema = crumbs.length ? {
         {navItems.map((n) => <li><a href={n.href} data-section={n.id} class={n.current ? 'active' : undefined} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
       <div class="nav-right">
-        <a class="lang-switch" href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
+        <a class="lang-switch" href={otherHref} hreflang={lang === 'en' ? 'tr' : 'en'} title={L.otherLang.title}>{L.otherLang.label}</a>
         <a class="btn btn-brass nav-call" href={telLink} data-cta="tel"><svg><use href="#i-phone"/></svg><span class="lbl">{L.call}</span></a>
       </div>
     </div>
@@ -169,7 +183,7 @@ const crumbSchema = crumbs.length ? {
   <footer>
     <div class="wrap f-grid">
       <div><b class="f-logo">Savaş Yel</b><p>{L.footerTag}</p><OpenBadge /></div>
-      <div><h3>{L.address}</h3><p><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="harita">{site.address.line1}<br>{site.address.line2}</a></p></div>
+      <div><h3>{L.address}</h3><p><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="harita">{site.address.line1}<br>{site.address.line2}</a></p><p><a class="f-dir" href={googleDirUrl} target="_blank" rel="noopener" data-dir data-apple={appleMapsUrl} data-track="yol-tarifi-alt"><svg><use href="#i-pin"/></svg>{L.directions} →</a></p></div>
       <div><h3>{L.booking}</h3><p><a href={telLink} data-track="ara">{site.phoneDisplay}</a><br><a href={wa} target="_blank" rel="noopener" data-track="whatsapp">{L.waLong}</a></p></div>
       <div><h3>{L.hoursTitle}</h3><p>{L.hoursShort[0]}<br>{L.hoursShort[1]}</p></div>
       <nav class="f-nav" aria-label={L.menu}>
@@ -177,9 +191,9 @@ const crumbSchema = crumbs.length ? {
         <ul>
           {navItems.map((n) => <li><a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
           {L.howTo && <li><a href={sec('nasil')}>{L.howTo}</a></li>}
-          {L.faq && <li><a href={`${base}/iletisim/#sss`}>{L.faq}</a></li>}
+          {L.faq && <li><a href={`${base}${L.faqHref}`}>{L.faq}</a></li>}
           <li><a href={`${base}/fiyat-listesi/`} hreflang={lang === 'en' ? 'tr' : undefined}>{L.priceList}</a></li>
-          <li><a href={`${base}${L.otherLang.href}`} hreflang={lang === 'en' ? 'tr' : 'en'} lang={lang === 'en' ? 'tr' : 'en'}>{L.otherLang.title}</a></li>
+          <li><a href={otherHref} hreflang={lang === 'en' ? 'tr' : 'en'} lang={lang === 'en' ? 'tr' : 'en'}>{L.otherLang.title}</a></li>
         </ul>
       </nav>
     </div>

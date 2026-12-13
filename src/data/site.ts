@@ -41,6 +41,11 @@ export const yandexDirUrl = `https://yandex.com.tr/maps/?rtext=~${site.geo.lat},
 // Belirli bir hizmet için hazır mesajlı WhatsApp linki
 export const waFor = (service: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Merhaba Savaş Bey, ${service} için randevu almak istiyorum.\nGün/saat: `)}`;
+// İngilizce sayfalar için aynı hazır mesaj
+export const waForEn = (service: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I'd like to book: ${service}.\nDay/time: `)}`;
+// İngilizce sayfalarda uluslararası biçimde telefon (+90 532 ...)
+export const phoneIntl = '+90 ' + site.phoneDisplay.replace(/^0/, '');
 export const telLink = `tel:${site.phone}`;
 
 // day: 0 = Pazar, 1 = Pazartesi ... (JS getDay ile aynı)
@@ -110,6 +115,18 @@ export const galleryAlts = [
   'Gündüz Erkek Kuaförü Savaş Yel tabelası ve vitrin',
 ];
 
+// İngilizce sayfalar için aynı açıklamalar (aynı sıra)
+export const galleryAltsEn = [
+  'Erkek Kuaförü Savaş Yel shop with its lit sign in the evening',
+  'Inside the shop: lit mirror, basin and barber chair',
+  'Back view of a customer during a haircut',
+  'Inside the shop: barber chairs, mirrors and equipment',
+  'Lit mirror and grooming products',
+  'Back view after a haircut',
+  'Shop front in the evening: red carpet and waiting chairs',
+  'Erkek Kuaförü Savaş Yel sign and shop window by day',
+];
+
 // Galeri paneli başlıkları (21st "Hover Expand Gallery" düzeni için kısa etiket + üst bilgi). Sıra: g1, g2, ...
 export const galleryLabels = [
   { title: 'Akşam vitrini', meta: 'Dükkân' },
@@ -120,4 +137,15 @@ export const galleryLabels = [
   { title: 'Kesim sonrası', meta: 'İş' },
   { title: 'Kapı önü', meta: 'Dükkân' },
   { title: 'Gündüz tabela', meta: 'Dükkân' },
+];
+
+export const galleryLabelsEn = [
+  { title: 'Evening window', meta: 'Shop' },
+  { title: 'Mirror and station', meta: 'Inside' },
+  { title: 'Mid-cut', meta: 'Work' },
+  { title: 'Inside the shop', meta: 'Inside' },
+  { title: 'Grooming corner', meta: 'Inside' },
+  { title: 'After the cut', meta: 'Work' },
+  { title: 'At the door', meta: 'Shop' },
+  { title: 'Sign by day', meta: 'Shop' },
 ];

@@ -1,0 +1,43 @@
+---
+// /galeri/ sayfasının İngilizcesi. Fotoğraflar ve sıra aynı; açıklamalar site.ts → galleryAltsEn.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import GalleryGrid from '../../../components/GalleryGrid.astro';
+import { getImage } from 'astro:assets';
+import g1 from '../../../assets/img/g1.jpg';
+import { site, galleryAltsEn } from '../../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
+const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
+const pageUrl = new URL(`${base}/en/gallery/`, Astro.site).toString();
+const gallerySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: "Savaş Yel Men's Barber photo gallery",
+  inLanguage: 'en',
+  url: pageUrl,
+  about: { '@type': 'HairSalon', name: site.name },
+  image: await Promise.all(metas.map(async (src, i) => ({
+    '@type': 'ImageObject',
+    contentUrl: new URL((await getImage({ src, width: 1600, format: 'webp' })).src, Astro.site).toString(),
+    caption: galleryAltsEn[i] ?? `Photo ${i + 1}`,
+  }))),
+};
+---
+<Base
+  lang="en"
+  title="Gallery | Savaş Yel Men's Barber, Merdivenköy Kadıköy"
+  description={`${metas.length} real photos from Savaş Yel men's barber: the shop front, inside the shop, the mirror and station, haircuts in progress. Merdivenköy, Kadıköy.`}
+  crumbs={[{ name: 'Gallery', path: `${base}/en/gallery/` }]}
+  schema={[gallerySchema]}
+  ogImage={g1}
+  ogAlt={galleryAltsEn[0]}
+>
+  <PageHead lang="en" crumb="Gallery" eyebrow="Real photos from the shop" lead={`See the shop before you come: ${metas.length} photos of the shop front, the inside and haircuts in progress. Tap a photo to open it full size.`}>Inside <em>the shop</em></PageHead>
+  <GalleryGrid lang="en" />
+  <section class="page-next">
+    <div class="wrap">
+      <p class="c-more"><a href={`${base}/en/about/`}>Meet Savaş Yel →</a><a href={`${base}/en/services/`}>Services and prices →</a><a href={`${base}/en/contact/#address`}>Address and directions →</a></p>
+    </div>
+  </section>
+</Base>

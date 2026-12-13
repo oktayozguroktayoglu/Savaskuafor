@@ -35,6 +35,8 @@ h2 em,h1 em{font-style:normal;color:var(--lamp)}
 .btn-brass:hover{background:var(--lamp-2)}
 .btn-wa{background:var(--carpet);color:#fff}
 .btn-wa:hover{background:var(--carpet-2)}
+.btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,239,230,.35)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--lamp);color:var(--lamp)}
 
 /* üst menü */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
@@ -742,3 +744,12 @@ html[data-theme="noir"] .g-btn,html[data-theme="noir"] .fact,html[data-theme="no
 html[data-theme="noir"] .g-cell figcaption{font-family:var(--head);text-transform:none;font-size:.85rem}
 html[data-theme="noir"] .fact b{text-transform:none;font-weight:400;font-size:1.15rem}
 @media print{.gpage .hx-zoom,.peek-grid,.about-peek,.page-next{display:none!important}}
+
+/* alt bilgide yol tarifi ve 404 İngilizce kısa not */
+.f-grid p+p{margin-top:.4rem}
+.f-grid a.f-dir{display:inline-flex;align-items:center;gap:.4rem;color:var(--lamp);min-height:40px}
+.f-dir svg{width:15px;height:15px;flex:none}
+.nf-en{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line);max-width:60ch}
+.nf-en h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 .6rem}
+.nf-en p{color:#d7d2c8}
+.nf-en .nf-links{margin-top:.8rem}
