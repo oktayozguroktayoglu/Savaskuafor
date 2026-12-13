@@ -10,20 +10,20 @@ const sets = [0, 1];
     <div class="reveal">
       <span class="eyebrow">Müşteri yorumları</span>
       <div class="r-top">
-        <span class="score" data-count={site.rating.value.replace(',', '.')}>{site.rating.value}</span>
-        <div><div class="stars" style="font-size:1.3rem">★★★★★</div><span>Google'da <b data-count={site.rating.count}>{site.rating.count}</b> değerlendirme</span></div>
+        <span class="score">{site.rating.value}</span>
+        <div><div class="stars" style="font-size:1.3rem" aria-hidden="true">★★★★★</div><span>Google'da <b data-count={site.rating.count}>{site.rating.count}</b> değerlendirme</span></div>
       </div>
     </div>
   </div>
   <div class="mq reveal" role="region" aria-label="Google yorumları" tabindex="0">
     {[0, 1].map((g) => (
       <ul class="mq-group" aria-hidden={g === 1 ? 'true' : undefined}>
-        {sets.map(() => reviews.map((r) => (
-          <li class="mq-card">
+        {sets.map((k) => reviews.map((r) => (
+          <li class="mq-card" aria-hidden={g === 0 && k === 0 ? undefined : 'true'}>
             <div class="mq-head">
               <span class="mq-av" aria-hidden="true">{initials(r.author)}</span>
               <span><b>{r.author}</b><small>Google yorumu</small></span>
-              <span class="stars" aria-label="5 yıldız">★★★★★</span>
+              <span class="stars" role="img" aria-label="5 yıldız">★★★★★</span>
             </div>
             <p>“{r.text}”</p>
           </li>

@@ -1,5 +1,7 @@
 ---
 import { services, waFor, site, pricesUpdated } from '../data/site';
+import BookPicker from './BookPicker.astro';
+const mins = (t: string) => parseInt(t) || 30;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba, hizmetleriniz ve güncel fiyatlar hakkında bilgi alabilir miyim?')}`;
 ---
@@ -10,11 +12,11 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba
         <span class="eyebrow">Hizmetler &amp; fiyatlar</span>
         <h2>Ne <em>istersiniz?</em></h2>
       </div>
-      <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır. Bir hizmete dokunun, WhatsApp'tan o hizmet için randevu mesajı hazır gelsin.</p>
+      <p>Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyoruz. Süreler yaklaşıktır. Bir hizmete dokunun, gün ve saati seçin; WhatsApp'tan randevu mesajı hazır gelsin.</p>
     </div>
     <div class="price-grid stagger">
       {services.map((s, i) => (
-        <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(s.name)} target="_blank" rel="noopener" aria-label={`${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`}>
+        <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(s.name)} target="_blank" rel="noopener" data-book={s.name} data-dur={mins(s.time)} aria-label={`${s.name}, ${s.price}, ${s.time} — WhatsApp'tan randevu al`}>
           <h3>{s.name}{s.featured && <span class="tag">En çok tercih edilen</span>}</h3>
           <span class="tl">{s.price}</span>
           <small><i>{s.time}</i>{s.desc}</small>
@@ -27,4 +29,5 @@ const waAsk = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba
       <a class="btn btn-wa" href={waAsk} target="_blank" rel="noopener" data-track="fiyat-sor"><svg><use href="#i-wa"/></svg>WhatsApp'tan sorun</a>
     </div>
   </div>
+  <BookPicker />
 </section>

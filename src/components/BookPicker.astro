@@ -1,0 +1,28 @@
+---
+// Hizmet kartına dokununca açılan gün/saat seçici. Seçilen gün ve saat WhatsApp mesajına yazılır.
+// JS yoksa kartlar eskisi gibi doğrudan WhatsApp'ı açar. Günler ve saatler çalışma saatlerinden (site.ts → hours) üretilir.
+import { hours } from '../data/site';
+import type { Lang } from '../data/i18n';
+interface Props { lang?: Lang }
+const { lang = 'tr' } = Astro.props;
+const en = lang === 'en';
+const data = JSON.stringify(hours.map((h) => ({ d: h.day, o: h.open, c: h.close })));
+---
+<dialog class="bk" aria-labelledby="bk-title" data-hours={data}>
+  <div class="bk-in">
+    <button type="button" class="bk-x" aria-label={en ? 'Close' : 'Kapat'}>×</button>
+    <span class="eyebrow">{en ? 'Book on WhatsApp' : 'WhatsApp randevu mesajı'}</span>
+    <h2 id="bk-title" class="bk-svc"></h2>
+    <fieldset class="bk-days">
+      <legend>{en ? 'Day' : 'Gün'}</legend>
+      <div class="bk-chips"></div>
+    </fieldset>
+    <fieldset class="bk-times">
+      <legend>{en ? 'Time' : 'Saat'}</legend>
+      <div class="bk-chips"></div>
+    </fieldset>
+    <p class="bk-preview" aria-live="polite"></p>
+    <a class="btn btn-wa bk-go" href="#" target="_blank" rel="noopener" data-track="randevu-secici"><svg><use href="#i-wa"/></svg>{en ? 'Open WhatsApp' : "WhatsApp'ta aç"}</a>
+    <a class="bk-skip" href="#" target="_blank" rel="noopener" data-track="randevu-secici-atla">{en ? 'Message without a day/time →' : 'Gün/saat seçmeden yaz →'}</a>
+  </div>
+</dialog>

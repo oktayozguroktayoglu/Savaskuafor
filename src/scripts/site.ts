@@ -101,6 +101,12 @@ const countIO = new IntersectionObserver((entries) => {
     const dec = (el.dataset.count || '').includes('.') ? 1 : 0;
     const fmt = (v: number) => { const x = v.toFixed(dec); return document.documentElement.lang === 'en' ? x : x.replace('.', ','); };
     if (reduce) { el.textContent = fmt(to); continue; }
+    // Ekran okuyucu yükselen ara sayıları değil, gerçek sayıyı okusun
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = fmt(to);
+    el.setAttribute('aria-hidden', 'true');
+    el.after(sr);
     el.textContent = fmt(0);
     let t0 = 0;
     const dur = 1400;
@@ -166,8 +172,35 @@ function updateOpen() {
   });
   document.querySelectorAll<HTMLElement>('.closed-note').forEach((n) => { n.hidden = !closed; });
 }
+
+// ——— Girişte bugünün saati (JS yoksa haftalık saatler kalır) ———
+const hmHours = document.querySelector<HTMLElement>('.hm-hours');
+const hmOther = document.querySelector<HTMLElement>('.hm-other');
+const hmOrig = [hmHours, hmOther].map((el) => el?.querySelector('a')?.innerHTML || '');
+let hmDay = -1;
+function updateTodayHours() {
+  if (!hmHours) return;
+  const { day } = nowIst();
+  if (day === hmDay) return;
+  hmDay = day;
+  const hrs: { d: number; o: string; c: string }[] = JSON.parse(hmHours.dataset.hours || '[]');
+  const today = hrs.find((h) => h.d === day);
+  const short = (t: string) => (t.endsWith(':00') ? t.slice(0, 2) : t);
+  const val = today ? `${short(today.o)}–${short(today.c)}` : (EN ? 'Closed' : 'Kapalı');
+  const a = hmHours.querySelector('a')!;
+  a.querySelector('b')!.textContent = val;
+  a.querySelector('.hm-lbl')!.textContent = `${EN ? 'Today' : 'Bugün'} · ${dayNames[day]}`;
+  // Diğer kutu bugünle aynı saati gösteriyorsa (ör. Pazar), haftanın diğer saatlerini göstersin
+  const oa = hmOther?.querySelector('a');
+  if (oa) {
+    oa.innerHTML = hmOrig[1];
+    if (oa.querySelector('b')?.textContent === val) oa.innerHTML = hmOrig[0];
+  }
+}
+
 updateOpen();
-setInterval(updateOpen, 60_000);
+updateTodayHours();
+setInterval(() => { updateOpen(); updateTodayHours(); }, 60_000);
 
 // ——— Makas çizgisi: kaydırdıkça keser ———
 const lines = [...document.querySelectorAll<HTMLElement>('.scissor-line')];
@@ -383,4 +416,84 @@ if (hxItems.length) {
     btn.addEventListener('focus', () => openHx(i));
     btn.addEventListener('click', () => openHx(i));
   });
+}
+
+// ——— Randevu: hizmete dokununca gün/saat seç, WhatsApp mesajı dolu gelsin ———
+// Günler ve saatler İstanbul saatine ve çalışma saatlerine göre üretilir; geçmiş ya da kapanışa sığmayan saat önerilmez.
+const bk = document.querySelector<HTMLDialogElement>('dialog.bk');
+if (bk && typeof bk.showModal === 'function') {
+  const hrs: { d: number; o: string; c: string }[] = JSON.parse(bk.dataset.hours || '[]');
+  const dayBox = bk.querySelector<HTMLElement>('.bk-days .bk-chips')!;
+  const timeBox = bk.querySelector<HTMLElement>('.bk-times .bk-chips')!;
+  const svcEl = bk.querySelector<HTMLElement>('.bk-svc')!;
+  const preview = bk.querySelector<HTMLElement>('.bk-preview')!;
+  const go = bk.querySelector<HTMLAnchorElement>('.bk-go')!;
+  const skip = bk.querySelector<HTMLAnchorElement>('.bk-skip')!;
+  const loc = EN ? 'en-GB' : 'tr-TR';
+  const W = EN
+    ? { today: 'Today', tomorrow: 'Tomorrow', any: 'Any time', anyMsg: 'any time', pick: 'Pick a time, or send with the day only.' }
+    : { today: 'Bugün', tomorrow: 'Yarın', any: 'Fark etmez', anyMsg: 'saat fark etmez', pick: 'Bir saat seçin ya da sadece günle gönderin.' };
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const hm = (m: number) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+  let baseText = '', baseUrl = '', dur = 30;
+  let days: { label: string; short: string; full: string; slots: string[] }[] = [];
+  let selDay = 0, selTime = '';
+
+  const build = () => {
+    const ist = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+    const { min: nowMin } = nowIst();
+    days = [];
+    for (let i = 0; days.length < 7 && i < 14; i++) {
+      const dt = new Date(Date.UTC(ist[0], ist[1] - 1, ist[2] + i));
+      const h = hrs.find((x) => x.d === dt.getUTCDay());
+      if (!h) continue;
+      const from = i === 0 ? Math.max(toMin(h.o), Math.ceil((nowMin + 30) / 30) * 30) : toMin(h.o);
+      const slots: string[] = [];
+      for (let m = from; m + dur <= toMin(h.c); m += 30) slots.push(hm(m));
+      if (!slots.length) continue;
+      const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(loc, { timeZone: 'UTC', ...o }).format(dt);
+      const full = EN ? `${f({ weekday: 'long' })} ${f({ day: 'numeric', month: 'long' })}` : `${f({ day: 'numeric', month: 'long' })} ${f({ weekday: 'long' })}`;
+      days.push({ label: i === 0 ? W.today : i === 1 ? W.tomorrow : f({ weekday: 'short' }), short: f({ day: 'numeric', month: 'short' }), full, slots });
+    }
+  };
+  const chip = (name: string, value: string, html: string, checked: boolean) =>
+    `<label class="bk-chip"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${html}</span></label>`;
+  const renderTimes = () => {
+    const d = days[selDay];
+    timeBox.innerHTML = (d ? d.slots : []).map((s) => chip('bk-t', s, s, s === selTime)).join('') + chip('bk-t', 'any', W.any, selTime === 'any');
+  };
+  const update = () => {
+    const d = days[selDay];
+    let when = '';
+    if (d) when = d.full + (selTime === 'any' ? `, ${W.anyMsg}` : selTime ? `, ${selTime}` : '');
+    const text = baseText + when;
+    go.href = `${baseUrl}?text=${encodeURIComponent(text)}`;
+    preview.textContent = d ? (EN ? 'Day/time: ' : 'Gün/saat: ') + when + (selTime ? '' : ` · ${W.pick}`) : '';
+  };
+  dayBox.addEventListener('change', (e) => {
+    selDay = +(e.target as HTMLInputElement).value;
+    if (selTime && selTime !== 'any' && !days[selDay]?.slots.includes(selTime)) selTime = '';
+    renderTimes(); update();
+  });
+  timeBox.addEventListener('change', (e) => { selTime = (e.target as HTMLInputElement).value; update(); });
+
+  document.querySelectorAll<HTMLAnchorElement>('a.price[data-book]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    const u = new URL(a.href);
+    baseUrl = u.origin + u.pathname;
+    baseText = u.searchParams.get('text') || '';
+    dur = +(a.dataset.dur || 30) || 30;
+    build();
+    if (!days.length) return; // hiçbir gün uygun değilse eski davranış: doğrudan WhatsApp
+    e.preventDefault();
+    selDay = 0; selTime = '';
+    svcEl.textContent = a.dataset.book || '';
+    skip.href = a.href;
+    dayBox.innerHTML = days.map((d, i) => chip('bk-d', String(i), `<b>${d.label}</b><small>${d.short}</small>`, i === 0)).join('');
+    renderTimes(); update();
+    bk.showModal();
+  }));
+  bk.querySelector('.bk-x')!.addEventListener('click', () => bk.close());
+  bk.addEventListener('click', (e) => { if (e.target === bk) bk.close(); });
+  [go, skip].forEach((l) => l.addEventListener('click', () => setTimeout(() => bk.close(), 50)));
 }

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Contact from '../../components/Contact.astro';
+import BookPicker from '../../components/BookPicker.astro';
 import about from '../../assets/img/about.jpg';
 import { site, services, servicesEn, pricesUpdated } from '../../data/site';
 const waFor = (s: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I'd like to book: ${s}.\nDay/time: `)}`;
@@ -22,11 +23,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Services &amp; prices</span>
           <h2>What can we <em>do for you?</em></h2>
         </div>
-        <p>Prices in Turkish lira, times are approximate. Tap a service to book it on WhatsApp — we speak basic English, and messages are easiest.</p>
+        <p>Prices in Turkish lira, times are approximate. Tap a service, pick a day and time, and book it on WhatsApp — we speak basic English, and messages are easiest.</p>
       </div>
       <div class="price-grid stagger">
         {services.map((s, i) => (
-          <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(servicesEn[i].name)} target="_blank" rel="noopener" aria-label={`${servicesEn[i].name}, ${s.price}, ${s.time} — book on WhatsApp`} data-track={`en-${i}`}>
+          <a class={`price reveal${s.featured ? ' featured' : ''}`} style={`--i:${i}`} href={waFor(servicesEn[i].name)} target="_blank" rel="noopener" data-book={servicesEn[i].name} data-dur={parseInt(s.time) || 30} aria-label={`${servicesEn[i].name}, ${s.price}, ${s.time} — book on WhatsApp`} data-track={`en-${i}`}>
             <h3>{servicesEn[i].name}{s.featured && <span class="tag">Most popular</span>}</h3>
             <span class="tl">{s.price}</span>
             <small><i>{s.time.replace('dk', 'min')}</i>{servicesEn[i].desc}</small>
@@ -36,6 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
       <p class="note"><b class="p-date">Prices as of {pricesUpdated.en}.</b> Prices are indicative; call or message for current prices. <a href={`${base}/`} hreflang="tr" lang="tr">Türkçe sayfa →</a></p>
     </div>
+    <BookPicker lang="en" />
   </section>
 
   <section class="about" id="about">

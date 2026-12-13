@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import hero from '../assets/img/hero.jpg';
 import day from '../assets/img/g8.jpg';
 import inside from '../assets/img/g2.jpg';
-import { site, waLink, waLinkEn, telLink } from '../data/site';
+import { site, waLink, waLinkEn, telLink, hours } from '../data/site';
 import { t, type Lang } from '../data/i18n';
 import OpenBadge from './OpenBadge.astro';
 interface Props { lang?: Lang }
@@ -12,6 +12,7 @@ const L = t[lang];
 const en = lang === 'en';
 const wa = en ? waLinkEn : waLink;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hoursData = JSON.stringify(hours.map((h) => ({ d: h.day, o: h.open, c: h.close })));
 ---
 <section class="hero">
   <div class="hero-bg">
@@ -44,9 +45,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
     <p class="closed-note" hidden>{en ? 'We are closed right now — leave a message and we will reply when we open.' : 'Şu an kapalıyız. WhatsApp\'tan mesaj bırakırsanız açılınca dönüş yaparız.'}</p>
     <div class="hero-meta">
-      <div><a href={en ? '#about' : '#yorumlar'}><b><span data-count={site.rating.value.replace(',', '.')}>{en ? site.rating.value.replace(',', '.') : site.rating.value}</span> <span class="stars">★</span></b>{en ? 'Google rating' : 'Google puanı'}</a></div>
-      <div><a href={en ? '#find-us' : '#iletisim'}><b>09–20</b>{en ? 'Monday – Saturday' : 'Pazartesi – Cumartesi'}</a></div>
-      <div><a href={en ? '#find-us' : '#iletisim'}><b>12–17</b>{en ? 'Sunday' : 'Pazar'}</a></div>
+      <div><a href={en ? '#about' : '#yorumlar'}><b>{en ? site.rating.value.replace(',', '.') : site.rating.value} <span class="stars" aria-hidden="true">★</span></b>{en ? 'Google rating' : 'Google puanı'}</a></div>
+      <div class="hm-hours" data-hours={hoursData}><a href={en ? '#find-us' : '#iletisim'}><b>09–20</b><span class="hm-lbl">{en ? 'Monday – Saturday' : 'Pazartesi – Cumartesi'}</span></a></div>
+      <div class="hm-other"><a href={en ? '#find-us' : '#iletisim'}><b>12–17</b><span class="hm-lbl">{en ? 'Sunday' : 'Pazar'}</span></a></div>
     </div>
   </div>
 </section>
