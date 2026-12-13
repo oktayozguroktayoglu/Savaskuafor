@@ -41,17 +41,18 @@ addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // ——— Bölüm rayı + aktif bölüm vurgusu (masaüstü menüde de) ———
-// Yalnızca bu sayfadaki bir bölüme giden bağlantılar izlenir; başka sayfaya gidenler (ör. /hizmetler/) sabit kalır.
-const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.rail a, .desk-nav a')]
-  .filter((a) => a.hash && a.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, ''));
-const sections = [...new Set(navLinks.map((a) => a.hash))].map((h) => document.querySelector<HTMLElement>(h)).filter(Boolean) as HTMLElement[];
+// Bağlantının bölümü (data-section) bu sayfada varsa izlenir. Ana sayfada "Hizmetler" ayrı sayfaya gitse de
+// #hizmetler bölümüne gelince vurgulanır. Bulunulan sayfanın bağlantısı (aria-current="page") sabit kalır.
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.rail a[data-section], .desk-nav a[data-section]')]
+  .filter((a) => a.getAttribute('aria-current') !== 'page' && document.getElementById(a.dataset.section!));
+const sections = [...new Set(navLinks.map((a) => a.dataset.section!))].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
 const railTrack = document.querySelector<HTMLElement>('.rail-track');
 let activeId = '';
 const setActive = (id: string) => {
   if (id === activeId) return;
   activeId = id;
   for (const a of navLinks) {
-    const on = a.hash === '#' + id;
+    const on = a.dataset.section === id;
     a.classList.toggle('active', on);
     on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
     if (on && railTrack && a.closest('.rail')) {
