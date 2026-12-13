@@ -5,9 +5,14 @@
 // Açık panele tıklayınca fotoğraf kırpılmadan tam ekran açılır.
 import { getImage } from 'astro:assets';
 import { galleryAlts, galleryLabels } from '../data/site';
+// limit: ana sayfada ilk birkaç fotoğraf + "Tüm galeri" bağlantısı; tamamı /galeri/ sayfasında.
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
 const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
-const imgs = await Promise.all(metas.map(async (src, i) => ({
+const total = metas.length;
+const imgs = await Promise.all((limit ? metas.slice(0, limit) : metas).map(async (src, i) => ({
   panel: await getImage({ src, width: 900, format: 'webp' }),
   full: await getImage({ src, width: 1600, format: 'webp' }),
   alt: galleryAlts[i] ?? `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
@@ -37,7 +42,8 @@ const imgs = await Promise.all(metas.map(async (src, i) => ({
         </li>
       ))}
     </ul>
-    <p class="hx-hint"><span class="h-hover">Fotoğrafların üzerinde gezinin; açık olana tıklayınca tam boy açılır.</span><span class="h-touch">Bir fotoğrafa dokunarak açın; açık olana tekrar dokununca tam boy açılır.</span> <a href="#iletisim">Salonun adresi ve yol tarifi →</a></p>
+    <p class="hx-hint"><span class="h-hover">Fotoğrafların üzerinde gezinin; açık olana tıklayınca tam boy açılır.</span><span class="h-touch">Bir fotoğrafa dokunarak açın; açık olana tekrar dokununca tam boy açılır.</span>{!limit && <> <a href="#iletisim">Salonun adresi ve yol tarifi →</a></>}</p>
+    {limit && <p class="c-more"><a href={`${base}/galeri/`}>Tüm galeri ({total} fotoğraf) →</a><a href="#iletisim">Salonun adresi ve yol tarifi →</a></p>}
   </div>
   <dialog class="lightbox" aria-label="Fotoğraf görüntüleyici">
     <button class="lb-close" aria-label="Kapat">×</button>

@@ -1,0 +1,121 @@
+---
+// Hakkımızda: ana sayfadaki bölümün genişletilmiş hâli. Yalnızca sitede zaten yazan bilgiler (site.ts) kullanılır.
+// İşletmeden öğrenilince eklenebilir: açılış yılı (site.since), Savaş Bey'in mesleğe başlangıcı/hikâyesi, ekip,
+// ödeme yöntemleri, kendi sözleriyle kısa bir tanıtım ve gerçek Google yorumlarının güncel metinleri.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Steps from '../../components/Steps.astro';
+import { Image } from 'astro:assets';
+import about from '../../assets/img/about.jpg';
+import g1 from '../../assets/img/g1.jpg';
+import g3 from '../../assets/img/g3.jpg';
+import g4 from '../../assets/img/g4.jpg';
+import { site, services, hours, reviews, galleryAlts } from '../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wk = hours.find((h) => h.day === 1)!, su = hours.find((h) => h.day === 0)!;
+const kid = services.find((s) => s.name === 'Çocuk Saç Kesimi');
+const near = site.areas.filter((a) => a !== 'Merdivenköy' && a !== site.address.district);
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const peek = [{ src: g1, alt: galleryAlts[0] }, { src: g4, alt: galleryAlts[3] }, { src: g3, alt: galleryAlts[2] }];
+const pageUrl = new URL(`${base}/hakkimizda/`, Astro.site).toString();
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Hakkımızda | ${site.name}`,
+  url: pageUrl,
+  about: { '@type': 'HairSalon', name: site.name, url: new URL(`${base}/`, Astro.site).toString() },
+};
+const facts = [
+  { k: 'Konum', v: `Merdivenköy, ${site.address.district}`, href: `${base}/iletisim/#adres` },
+  { k: 'Açık günler', v: `Haftanın 7 günü`, sub: `Pzt–Cmt ${wk.open}–${wk.close} · Pazar ${su.open}–${su.close}`, href: `${base}/iletisim/` },
+  { k: 'Google puanı', v: `${site.rating.value} ★`, sub: `${site.rating.count} değerlendirme`, href: site.googleMapsUrl, ext: true },
+  { k: 'Hizmetler', v: `${services.length} hizmet`, sub: kid ? `${kid.desc} çocuk kesimi dahil` : undefined, href: `${base}/hizmetler/` },
+  { k: 'Randevu', v: 'Telefon ve WhatsApp', sub: site.phoneDisplay, href: `tel:${site.phone}` },
+  { k: 'Yakın semtler', v: near.join(', '), href: `${base}/iletisim/#adres` },
+];
+---
+<Base
+  title="Hakkımızda | Erkek Kuaförü Savaş Yel, Merdivenköy Kadıköy"
+  description={`Erkek Kuaförü Savaş Yel: Merdivenköy'de saç ve sakal bakımı. Google'da ${site.rating.value} puan, ${site.rating.count} yorum. Haftanın 7 günü açık, randevu telefon veya WhatsApp.`}
+  crumbs={[{ name: 'Hakkımızda', path: `${base}/hakkimizda/` }]}
+  schema={[aboutSchema]}
+>
+  <PageHead crumb="Hakkımızda" eyebrow="Merdivenköy · Kadıköy" lead="Merdivenköy'de, Dolmabahçe Sokağı'nda bir erkek kuaförü. Acele etmeden dinleyen, işi özenle bitiren bir usta ve temiz bir salon.">Savaş <em>Yel</em></PageHead>
+
+  <section class="about" id="hakkimizda">
+    <div class="wrap about-grid">
+      <div class="about-img reveal">
+        <Image src={about} alt="Erkek Kuaförü Savaş Yel dükkânının gündüz görünümü" widths={[400, 800]} sizes="(max-width:860px) 92vw, 540px" />
+        <div class="badge">{site.since ? <><b>{site.since}</b>'den beri</> : <><b>{site.rating.value} ★</b>Google'da {site.rating.count} yorum</>}</div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Salon</span>
+        <h2>Merdivenköy'ün <em>erkek kuaförü</em></h2>
+        <p>Erkek Kuaförü Savaş Yel, Kadıköy Merdivenköy'de, Dolmabahçe Sokağı'ndaki salonunda erkek saç ve sakal bakımı yapıyor.</p>
+        <p>Savaş Bey her müşteriyi acele etmeden dinliyor, ne istediğini anlıyor ve işi temiz, özenli bir ortamda bitiriyor. Klasik kesimden modern stillere, sakal şekillendirmeden çocuk tıraşına kadar her işi aynı özenle yapıyor.</p>
+        <p>Salon haftanın yedi günü açık. Fiyatlar ve yaklaşık süreler <a href={`${base}/hizmetler/`}>hizmetler sayfasında</a> açıkça yazıyor; randevu telefonla ya da WhatsApp'tan alınıyor.</p>
+        <blockquote>“Yıllarca İzmir'deki kuaförüme gidip geldim, ta ki Savaş Bey'le tanışana kadar.”<cite>Nihat U. · Google yorumu</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <Steps onHome={false} />
+
+  <section class="facts">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Kısaca</span>
+        <h2>Bir bakışta <em>Savaş Yel</em></h2>
+      </div>
+      <ul class="fact-grid stagger">
+        {facts.map((f, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            <a class="fact" href={f.href} {...(f.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="fact-k">{f.k}</span>
+              <b>{f.v}</b>
+              {f.sub && <span class="fact-s">{f.sub}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="about-rv">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Müşteriler ne diyor</span>
+        <h2>Google'da <em>{site.rating.value} puan</em></h2>
+      </div>
+      <ul class="rv-grid stagger">
+        {reviews.map((r, i) => (
+          <li class="mq-card reveal" style={`--i:${i}`}>
+            <div class="mq-head">
+              <span class="mq-av" aria-hidden="true">{initials(r.author)}</span>
+              <span><b>{r.author}</b><small>Google yorumu</small></span>
+              <span class="stars" role="img" aria-label="5 yıldız">★★★★★</span>
+            </div>
+            <p>“{r.text}”</p>
+          </li>
+        ))}
+      </ul>
+      <p class="c-more"><a href={site.googleMapsUrl} target="_blank" rel="noopener" data-track="yorumlar">Tüm yorumları Google'da gör →</a><a href={`${base}/#yorumlar`}>Ana sayfadaki yorumlar →</a></p>
+    </div>
+  </section>
+
+  <section class="about-peek">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Salondan kareler</span>
+        <h2>Gelmeden <em>bir göz atın</em></h2>
+      </div>
+      <ul class="peek-grid">
+        {peek.map((p) => (
+          <li class="reveal"><a href={`${base}/galeri/`} aria-label={`Galeriye git: ${p.alt}`}><Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(max-width:700px) 92vw, 370px" /></a></li>
+        ))}
+      </ul>
+      <p class="c-more"><a href={`${base}/galeri/`}>Tüm galeri →</a><a href={`${base}/hizmetler/`}>Hizmetler ve fiyatlar →</a><a href={`${base}/iletisim/`}>Adres ve saatler →</a></p>
+    </div>
+  </section>
+</Base>

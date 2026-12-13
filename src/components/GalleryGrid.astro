@@ -1,0 +1,46 @@
+---
+// /galeri/ sayfasının fotoğraf ızgarası: tüm fotoğraflar kırpılmadan, kendi oranlarıyla (sütunlu düzen).
+// Fotoğrafa dokununca ana sayfadaki aynı tam ekran görüntüleyici açılır (site.ts "Galeri büyütme").
+// Fotoğraflar src/assets/img/g1.jpg, g2.jpg ... ; açıklamalar ve etiketler site.ts'de (galleryAlts, galleryLabels).
+import { getImage } from 'astro:assets';
+import { galleryAlts, galleryLabels } from '../data/site';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/g*.{jpg,jpeg,png,webp}', { eager: true });
+const metas = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'tr', { numeric: true })).map(([, m]) => m.default);
+const sizes = '(max-width:620px) 92vw, (max-width:1000px) 46vw, 380px';
+const imgs = await Promise.all(metas.map(async (src, i) => {
+  const thumb = await getImage({ src, widths: [400, 700], format: 'webp' });
+  return {
+    thumb,
+    full: await getImage({ src, width: 1600, format: 'webp' }),
+    w: src.width, h: src.height,
+    alt: galleryAlts[i] ?? `Erkek Kuaförü Savaş Yel salonundan fotoğraf ${i + 1}`,
+    title: galleryLabels[i]?.title ?? `Fotoğraf ${i + 1}`,
+    meta: galleryLabels[i]?.meta ?? '',
+  };
+}));
+---
+<section class="gpage" id="galeri">
+  <div class="wrap">
+    <ul class="g-grid">
+      {imgs.map((im, i) => (
+        <li class="g-cell reveal">
+          <figure>
+            <button type="button" class="m-item g-btn" data-index={i} data-full={im.full.src} aria-label={`${im.title}: ${im.alt}. Tam boy aç`}>
+              <img src={im.thumb.src} srcset={im.thumb.srcSet.attribute} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="hx-zoom" aria-hidden="true">Büyüt ↗</span>
+            </button>
+            <figcaption><b>{im.title}</b>{im.meta && <span>{im.meta}</span>}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="hx-hint">Fotoğrafa dokunun ya da tıklayın, tam boy açılsın. Oklarla ya da kaydırarak diğerlerine geçebilirsiniz.</p>
+  </div>
+  <dialog class="lightbox" aria-label="Fotoğraf görüntüleyici">
+    <button class="lb-close" aria-label="Kapat">×</button>
+    <button class="lb-prev" aria-label="Önceki">‹</button>
+    <img alt="" />
+    <button class="lb-next" aria-label="Sonraki">›</button>
+    <span class="lb-count"></span>
+  </dialog>
+</section>

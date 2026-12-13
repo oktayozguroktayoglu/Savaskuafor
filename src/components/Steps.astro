@@ -1,5 +1,8 @@
 ---
 // Randevu nasıl geçer: üç adım (rakip sitelerden esinlenen "süreç" bölümü)
+// onHome: ana sayfada "Randevu alın" aynı sayfadaki iletişim bölümüne, diğer sayfalarda /iletisim/ sayfasına gider.
+interface Props { onHome?: boolean }
+const { onHome = true } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const steps = [
   { n: '01', t: 'Önce dinler', d: 'Koltuğa oturduğunuzda ne istediğinizi, saçınızı nasıl taşıdığınızı konuşursunuz.' },
@@ -22,6 +25,6 @@ const steps = [
         </li>
       ))}
     </ol>
-    <p class="steps-more reveal"><a href={`${base}/hizmetler/`}>Tüm hizmet ve fiyatlara bakın →</a><a href="#iletisim">Randevu alın →</a></p>
+    <p class="steps-more reveal"><a href={`${base}/hizmetler/`}>Tüm hizmet ve fiyatlara bakın →</a><a href={onHome ? '#iletisim' : `${base}/iletisim/`}>Randevu alın →</a></p>
   </div>
 </section>

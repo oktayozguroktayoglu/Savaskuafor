@@ -7,8 +7,8 @@ export const t = {
     nav: [
       // Üçüncü değer varsa bağlantı o sayfaya gider (ör. /hizmetler/); yoksa ana sayfadaki bölüme.
       ['hizmetler', 'Hizmetler', '/hizmetler/'],
-      ['hakkimizda', 'Hakkımızda'],
-      ['galeri', 'Galeri'],
+      ['hakkimizda', 'Hakkımızda', '/hakkimizda/'],
+      ['galeri', 'Galeri', '/galeri/'],
       ['yorumlar', 'Yorumlar'],
       ['iletisim', 'İletişim', '/iletisim/'],
     ],

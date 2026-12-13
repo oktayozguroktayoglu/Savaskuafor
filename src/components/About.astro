@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import about from '../assets/img/about.jpg';
 import { site } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="about" id="hakkimizda">
   <div class="wrap about-grid">
@@ -20,6 +21,7 @@ import { site } from '../data/site';
         <li><a href="#hizmetler">Uygun ve şeffaf fiyat</a></li>
         <li><a href="#iletisim">Telefon ve WhatsApp ile randevu</a></li>
       </ul>
+      <p class="c-more"><a href={`${base}/hakkimizda/`}>Savaş Yel'i daha yakından tanıyın →</a></p>
     </div>
   </div>
 </section>
