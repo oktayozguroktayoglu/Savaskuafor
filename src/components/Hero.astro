@@ -60,18 +60,18 @@ const dayImg = { ...(await pic(day)), alt: dayAlt };
     </script>
   </div>
   <div class="wrap">
-    <span class="eyebrow">Kadıköy · {en ? 'Istanbul' : 'İstanbul'}{site.since && (en ? ` · since ${site.since}` : ` · ${site.since}'den beri`)}</span>
+    <span class="eyebrow">{en ? "Boutique men's barber · Kadıköy" : 'Butik erkek kuaförü · Kadıköy'}{site.since && (en ? ` · since ${site.since}` : ` · ${site.since}'den beri`)}</span>
     {en
-      ? <h1><small>Merdivenköy's</small>Men's barber <em class="neon">Savaş Yel</em></h1>
-      : <h1><small>Merdivenköy'ün</small>Erkek kuaförü <em class="neon">Savaş Yel</em></h1>}
+      ? <h1><small>Merdivenköy's boutique</small>Men's barber <em class="neon">Savaş Yel</em></h1>
+      : <h1><small>Merdivenköy'ün butik</small>Erkek kuaförü <em class="neon">Savaş Yel</em></h1>}
     <OpenBadge />
     <div class="again" hidden>
       <a href="#" data-track="tekrar-randevu"><svg><use href="#i-wa"/></svg><span>{en ? 'Book again:' : 'Yine aynısı mı?'} <b class="again-name"></b></span><span class="arr">→</span></a>
       <button type="button" aria-label={en ? 'Forget' : 'Unut'}>×</button>
     </div>
     <p class="lead">{en
-      ? <>Careful <a href="#services">haircuts and beard trims</a> from a barber who loves his work. Book by phone or WhatsApp.</>
-      : <>İşini severek yapan bir kuaförden özenli <a href="#hizmetler">saç ve sakal kesimi</a>. Randevunuzu telefonla ya da WhatsApp'tan alın.</>}</p>
+      ? <>Not a busy salon but a boutique barber: Savaş is in the chair every time. He looks after your <a href="#services">hair and beard</a> with care, never in a rush. Book by phone or WhatsApp.</>
+      : <>Kalabalık bir salon değil, butik bir kuaför: koltukta her seferinde Savaş Bey var. <a href="#hizmetler">Saç ve sakalınızla</a> acele etmeden, özenle ilgilenir. Randevunuzu telefonla ya da WhatsApp'tan alın.</>}</p>
     <div class="hero-actions">
       <a class="btn btn-brass" href={telLink} data-cta="tel" data-track="ara"><svg><use href="#i-phone"/></svg><span class="lbl">{site.phoneDisplay}</span></a>
       <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="wa" data-track="whatsapp"><svg><use href="#i-wa"/></svg><span class="lbl" data-open={en ? 'Message on WhatsApp' : "WhatsApp'tan yaz"} data-closed={en ? 'Leave a WhatsApp message' : 'Mesaj bırakın, dönelim'}>{en ? 'Message on WhatsApp' : "WhatsApp'tan yaz"}</span></a>
@@ -86,8 +86,8 @@ const dayImg = { ...(await pic(day)), alt: dayAlt };
 </section>
 <div class="strip" aria-hidden="true"><div class="track">
   {[0,1].map(() => en ? <>
-    <span>Careful cuts</span><span>Clean shop</span><span>Fair prices</span><span>Your style, your way</span><span>Book by phone or WhatsApp</span>
+    <span>Boutique men's barber</span><span>One barber, personal attention</span><span>Careful cuts</span><span>Clean shop</span><span>Book by phone or WhatsApp</span>
   </> : <>
-    <span>Özenli kesim</span><span>Temiz salon</span><span>Uygun fiyat</span><span>Size uygun stil</span><span>Telefonla ya da WhatsApp'tan randevu</span>
+    <span>Butik erkek kuaförü</span><span>Tek usta, birebir ilgi</span><span>Özenli kesim</span><span>Temiz salon</span><span>Telefonla ya da WhatsApp'tan randevu</span>
   </>)}
 </div></div>
