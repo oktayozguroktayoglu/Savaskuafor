@@ -7,6 +7,8 @@
   --lamp-2:#f3c66d;
   --carpet:#c8102e;     /* kırmızı halı */
   --carpet-2:#a80d26;
+  --wa:#1f6b45;         /* WhatsApp düğmeleri (koyu yeşil, beyaz yazı 6,5:1) */
+  --wa-2:#185737;
   --cream:#f4efe6;
   --cream-2:#e9e1d3;
   --mute:#9aa1b2;
@@ -33,8 +35,8 @@ h2 em,h1 em{font-style:normal;color:var(--lamp)}
 .btn svg{width:19px;height:19px;flex:none}
 .btn-brass{background:var(--lamp);color:var(--night)}
 .btn-brass:hover{background:var(--lamp-2)}
-.btn-wa{background:var(--carpet);color:#fff}
-.btn-wa:hover{background:var(--carpet-2)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-2)}
 .btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,239,230,.35)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--lamp);color:var(--lamp)}
 
@@ -165,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:0}
 .mbar a{flex:1;justify-content:center;padding:1.05rem;transform:none!important}
 @media(max-width:860px){.mbar{display:flex}}
-.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;background:var(--carpet);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);color:#fff}
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);color:#fff}
 .fab svg{width:28px;height:28px}
 @media(max-width:860px){.fab{display:none}}
 
@@ -247,7 +249,7 @@ html,body{overflow-x:clip}
 body.nudge .wa-nudge{opacity:1;transform:none;pointer-events:auto}
 @media(prefers-reduced-motion:no-preference){body.nudge .fab{animation:bounce 1s ease 2}body.nudge .mbar .btn-wa{animation:flash 1s ease 3}}
 @keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}55%{transform:translateY(0)}72%{transform:translateY(-6px)}}
-@keyframes flash{0%,100%{background:var(--carpet)}50%{background:#e8304c}}
+@keyframes flash{0%,100%{background:var(--wa)}50%{background:#24774d}}
 @media(max-width:860px){.wa-nudge{right:12px;left:12px;bottom:72px;justify-content:space-between}.wa-nudge::after{right:auto;left:75%;top:auto;bottom:-7px;margin:0;border:7px solid transparent;border-bottom:0;border-top-color:var(--cream)}}
 
 /* 7 — Galeri: kırpılmadan, kolonlu */
