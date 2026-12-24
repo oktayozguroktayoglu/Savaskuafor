@@ -932,3 +932,8 @@ html.hc .st-bar i{background:rgba(244,239,230,.3)}
 .remind-note a{color:var(--cream)}
 html.hc .remind-txt p{color:#fff}
 @media print{.remind,.a11y,.st-filter,.st-actions{display:none!important}}
+
+/* Gündüz/gece giriş fotoğrafı (Hero.astro): gündüz fotoğrafında lamba parıltısı yok, kadraj tabelaya göre */
+.is-day .glow{display:none}
+.is-day img{object-position:50% 30%}
+@media(max-width:899px){.is-day img{object-position:42% 30%!important}}
